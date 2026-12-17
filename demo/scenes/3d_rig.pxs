@@ -1,0 +1,60 @@
+// Pixel Foundry .pxs sample — 3D hierarchical rig:
+// two slice-stack models assembled into a bot rig with animated part yaw,
+// placed on a plinth under orbit camera + material lighting.
+palette theme {
+  ink #1a1c2c  dark #333c57  slate #566c86  steel #94b0c2  white #f4f4f4
+  navy #29346f  blue #3b5dc9  cyan #41a6f6  ice #73eff7
+  red #b13e53  orange #ef7d57  yellow #ffcd75  green #38b764  lime #a7f070
+  shadow #14121f
+}
+
+material chrome {
+  specular=0.55
+  shine=18
+  rim=0.22
+  bands=0
+}
+
+model plinth {
+  box w=13 h=13 slices=2 colors=(dark,slate,steel,steel)
+  normals
+  material specular=0.06 shine=5 rim=0.08 bands=3
+}
+
+model torso {
+  box w=5 h=5 slices=4 colors=(navy,blue,cyan,ice)
+  normals
+  material=chrome
+}
+
+model head {
+  sphere size=5 slices=5 colors=(orange,yellow,white,white) style=metal
+  normals
+  material specular=0.45 shine=12 rim=0.18
+}
+
+model arm {
+  cylinder size=3 slices=4 colors=(dark,slate,steel,white)
+  normals
+  material specular=0.20 shine=8 rim=0.12
+}
+
+rig bot {
+  part body model=torso offset=(0,0,2) pivot=(0,0) yaw="sin(t*1.2)*0.25"
+  part head model=head parent=body offset=(0,0,4) pivot=(0,0) yaw="sin(t*2.0)*0.35"
+  part arm_l model=arm parent=body offset=(-4,0,2) pivot=(0,0) yaw="0.6+sin(t*2.4)*0.5"
+  part arm_r model=arm parent=body offset=(4,0,2) pivot=(0,0) yaw="-0.6-sin(t*2.4)*0.5"
+}
+
+scene bot_stage 320x180 space=3d {
+  camera orbit origin=160,118 yaw="0.25+0.35*sin(t*0.45)" elevation="0.72+0.03*sin(t*0.5)" zoom=1 target=0,0
+  light dir=(-0.4,-0.32,0.86) ambient=0.40
+
+  backdrop gradient from=#10162b to=#2a1830
+  backdrop stars count=70 seed=17 y_max=70 color=white alpha=170
+  backdrop glow cx=160 cy=150 rx=110 ry=24 color=#1f1535 alpha=120
+  backdrop ellipse cx=160 cy=158 rx=78 ry=20 color=shadow alpha=90
+
+  entity plinth model=plinth at=(0,0,0) scale=2 spacing=1 sort_bias=-10000 shadow=0 outline=false
+  entity bot rig=bot at=(0,0,2) scale=2 spacing=1 shadow=10 shadow_alpha=110 outline=true
+}

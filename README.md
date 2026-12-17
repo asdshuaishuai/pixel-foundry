@@ -19,7 +19,7 @@
 | `*.mbt` | **MoonBit 引擎库 + `.pxs` 编译器/运行时 + 原生能力样例**：像素核心、切片/四视图/形状建模、Stage/相机/材质、时间轴/物理、DSL AST/词法/解析/编译/运行时、WASM 导出；`*_wbtest.mbt` 为白盒单测 |
 | `pkg/pixel_foundry.wasm` | **唯一最终编译产物**（自包含、零 import）；`pkg/index.js` + `pkg/index.d.ts` 是可选极薄 JS 封装（不含 DSL 解析/绘图） |
 | `docs/DSL.md` | `.pxs` DSL 完整规格：语法、背景操作、三空间、表达式、错误限制、WASM 导出 |
-| `demo/dsl.html` + `demo/scenes/*.pxs` | `.pxs` DSL 场景展厅（2D / 2.5D / 3D / 3D physics 四个样例） |
+| `demo/dsl.html` + `demo/scenes/*.pxs` | `.pxs` DSL 场景展厅（2D / 2.5D / 3D / physics / rig 五个样例） |
 | `demo/showcase.html` | 原生 3D 能力样例（编译进 wasm 的 8 个自动播放场景） |
 | `demo/index.html` | 引擎 Labs（原 9 面板：绘图/切片/精灵/Forge/Rig/Blend/Pattern/Snapshot/Animation） |
 | `docs/`、`DESIGN.md` | 引擎设计与 DSL 规格 |
@@ -72,11 +72,12 @@ scene demo 160x90 space=2d {
 }
 ```
 
-完整语法见 [`docs/DSL.md`](docs/DSL.md)。四个完整样例在 `demo/scenes/`：
+完整语法见 [`docs/DSL.md`](docs/DSL.md)。五个完整样例在 `demo/scenes/`：
 - `2d_garden.pxs` — 2D 视差草地：layer 视差、stars/glow/ellipse/polygon、pattern 瓦片、字符画 clip、track 帧事件（`event_text`）；
 - `2.5d_harbor.pxs` — 2.5D 斜视港湾：`slices` 精灵切片小屋（`emissive y` 发光窗）、`cone` 屋顶、`carve` 四视图板条箱、billboard 角色 clip、灯塔与 y-sort/阴影；
 - `3d_studio.pxs` — 3D 切片影棚：`sphere/torus/cylinder/box` 形状 + `StackMaterial` 扫掠 + OrbitCamera 转台 + 投影软影；
 - `3d_bouncer.pxs` — 3D `physics` 块：8 颗不同材质切片球在 60Hz 固定步长 `PhysicsWorld` 中下落、碰撞、回弹。
+- `3d_rig.pxs` — 3D `rig` 层级绑定：多部件切片机器人，part yaw 表达式驱动动画。
 
 ## 在 JS 中使用 wasm
 
@@ -118,6 +119,6 @@ ctx.putImageData(new ImageData(rgba, w, h), 0, 0);
 ## 验证
 
 - `moon check --target wasm`：0 warning / 0 error。
-- `moon test --target wasm`：**32 项全过**（既有 24 项 + DSL 表达式/解析诊断/2D/2.5D/3D 场景/Stage billboard/Physics/slice shapes/DSL physics 块）。
-- `node scripts/smoke.mjs`：原生 8 表面 + canvas API + 句柄 SDK + 四个 `.pxs` 场景（2D / 2.5D / 3D / 3D physics）直接经 wasm 加载渲染（全不透明、颜色数断言）+ 非法 `.pxs` 行列号诊断。
-- headless Chromium：`/demo/dsl.html` 加载 4 个 `.pxs` 场景正常、无 console 异常；截图见 `screenshots/dsl.png`（1280×2420）；原生能力样例 `screenshots/showcase.png`（1280×1700）与 Labs 截图 `screenshots/demo.png`（1280×4750）均已更新。
+- `moon test --target wasm`：**33 项全过**（既有 24 项 + DSL 表达式/解析诊断/2D/2.5D/3D 场景/Stage billboard/Physics/slice shapes/DSL physics 块 + rig DSL 解析/编译/动画/诊断）。
+- `node scripts/smoke.mjs`：原生 8 表面 + canvas API + 句柄 SDK + 五个 `.pxs` 场景（2D / 2.5D / 3D / physics / rig）直接经 wasm 加载渲染（全不透明、颜色数断言）+ 非法 `.pxs` 行列号诊断。
+- headless Chromium：`/demo/dsl.html` 加载 5 个 `.pxs` 场景正常、无 console 异常；截图见 `screenshots/dsl.png`（1280×2420）；原生能力样例 `screenshots/showcase.png`（1280×1700）与 Labs 截图 `screenshots/demo.png`（1280×4750）均已更新。

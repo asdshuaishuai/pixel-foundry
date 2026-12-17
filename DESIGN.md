@@ -78,11 +78,11 @@ node scripts/smoke.mjs         # 原生表面 + 句柄 SDK + .pxs 2d/2.5d/3d/phy
 # 浏览器：python3 -m http.server 8898 → /demo/dsl.html（3 个 .pxs 场景）
 ```
 
-测试覆盖（32 项）：颜色/裁剪/图元/洪水填充/抖动、精灵/翻转/切图、动画 loop/once/pingpong/step、切片层序/抬升/旋转、四视图 carving、外描边/blit/倾斜、slice-bloom、位图字体、法线/光照/自发光、层级 rig、混合模式、调色板、图案笔刷、快照 RLE、句柄 SDK、时间轴事件/回调/多轨/倍速、混合交叉淡化、`slice_shapes` 生成器、`Stage` billboard/y-sort/阴影/轨道相机投影、`PhysicsWorld` 重力/回弹/碰撞/确定性、`dsl_expr` 优先级/函数/错误、`pxs` 解析/编译诊断（行列号/未知引用/颜色键/行宽）、2D/2.5D/3D DSL 场景像素断言与 track 帧事件、DSL `physics` 块校验/固定步长模拟/边界约束。
+测试覆盖（33 项）：颜色/裁剪/图元/洪水填充/抖动、精灵/翻转/切图、动画 loop/once/pingpong/step、切片层序/抬升/旋转、四视图 carving、外描边/blit/倾斜、slice-bloom、位图字体、法线/光照/自发光、层级 rig、混合模式、调色板、图案笔刷、快照 RLE、句柄 SDK、时间轴事件/回调/多轨/倍速、混合交叉淡化、`slice_shapes` 生成器、`Stage` billboard/y-sort/阴影/轨道相机投影、`PhysicsWorld` 重力/回弹/碰撞/确定性、`dsl_expr` 优先级/函数/错误、`pxs` 解析/编译诊断（行列号/未知引用/颜色键/行宽）、2D/2.5D/3D DSL 场景像素断言与 track 帧事件、DSL `physics` 块校验/固定步长模拟/边界约束、DSL `rig` 层级绑定解析/编译/动画偏航/诊断。
 
 ## 6. 演示页面
 
-- **`demo/dsl.html`**：`.pxs` 展厅（4 个真实 `.pxs` 源码：`demo/scenes/2d_garden.pxs`、`2.5d_harbor.pxs`、`3d_studio.pxs`、`3d_bouncer.pxs`）；无交互自动播放，极薄内联壳从 wasm 读取帧缓冲。
+- **`demo/dsl.html`**：`.pxs` 展厅（5 个真实 `.pxs` 源码：`demo/scenes/2d_garden.pxs`、`2.5d_harbor.pxs`、`3d_studio.pxs`、`3d_bouncer.pxs`、`3d_rig.pxs`）；无交互自动播放，极薄内联壳从 wasm 读取帧缓冲。
 - **`demo/showcase.html`**：原生 3D 能力样例（8 个编译进 wasm 的自动播放画布）。
 - **`demo/index.html`**：引擎 Labs（绘图原语、切片、精灵、Rig、Palette/Blend、Pattern、Snapshot、Animation）。
 
@@ -90,4 +90,5 @@ node scripts/smoke.mjs         # 原生表面 + 句柄 SDK + .pxs 2d/2.5d/3d/phy
 
 - 不做 GPU / WebGPU / WebGL / 三角网格 / PBR 着色器 / 体积光追；不做其它 3D 引擎的章节或协议复刻。
 - 不做交互式编辑器/时间轴 GUI；DSL 是文本源。
-- 后续可扩展 DSL：`rig` / `particle` / `effect` 声明块、更多背景操作（云带/水面）、渐变色标、资源复用/导入、错误恢复多诊断、可选 Agent/CLI 预检；`physics` 已在 DSL 中实现。
+- 已在 DSL 中实现：`physics` 块、`rig` 层级绑定声明（part/parent/pivot/yaw 表达式，2.5D/3D）。
+- 后续可扩展 DSL：`particle` / `effect` 声明块、更多背景操作（云带/水面）、渐变色标、资源复用/导入、错误恢复多诊断、可选 Agent/CLI 预检。

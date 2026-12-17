@@ -56,7 +56,7 @@
     <div class="hero-text">
       <div class="eyebrow">PIXEL MODELING · SCENE SHAPING · ANIMATION · .PXS DSL · MOONBIT → WASM</div>
       <h1>Pixel Foundry <span>.pxs 像素建模 / 场景展厅</span></h1>
-      <p>一个面向像素创作的全栈引擎：<b>2D / 2.5D / 3D 经典场景</b>都是一等空间；sprite-stacking skill（四视图 carve、layer sprite 切片、叠层渲染）与精灵动画是核心建模工作流。下面的四个场景全部由 <code>.pxs</code> 文本声明，经 <b>wasm 内</b>的 MoonBit 解析器/编译器/运行时渲染——JS 不解析 DSL、不绘图，最终引擎产物只有一个 <code>pixel_foundry.wasm</code>。</p>
+      <p>一个面向像素创作的全栈引擎：<b>2D / 2.5D / 3D 经典场景</b>都是一等空间；sprite-stacking skill（四视图 carve、layer sprite 切片、叠层渲染）与精灵动画是核心建模工作流。下面的五个场景全部由 <code>.pxs</code> 文本声明，经 <b>wasm 内</b>的 MoonBit 解析器/编译器/运行时渲染——JS 不解析 DSL、不绘图，最终引擎产物只有一个 <code>pixel_foundry.wasm</code>。</p>
     </div>
     <nav class="nav" aria-label="页面">
       <a class="active" href="./dsl.html">.pxs DSL 展厅</a>
@@ -85,6 +85,11 @@
       <div class="canvas-frame" id="scene-bouncer-frame"><canvas id="scene-bouncer" width="320" height="180" aria-label="3D DSL physics bouncer scene"></canvas></div>
       <p class="caption"><b>3D 物理场景：</b><code>physics { gravity bounds ball ... }</code> 在 wasm 内驱动固定步长 60Hz 的 <code>PhysicsWorld</code>；8 颗不同材质切片球在三维容器里下落、碰撞、弹跳休眠，实体位置由物理球实时写入 <code>Stage</code>（含初始 <code>at</code> 与 <code>velocity</code>、半径/弹性）。</p>
     </article>
+    <article class="card fade">
+      <header><span class="num">05</span><h2>Classic 3D · Rig Bot</h2><span class="tag">3d_rig.pxs · 320 × 180</span></header>
+      <div class="canvas-frame" id="scene-rig-frame"><canvas id="scene-rig" width="320" height="180" aria-label="3D DSL rig scene"></canvas></div>
+      <p class="caption"><b>3D 层级绑定：</b><code>rig</code> 把多个 <code>model</code> 组装成多部件切片体（<code>part / parent / offset / pivot / yaw</code>）；part yaw 可用表达式驱动动画，实体持有独立克隆，随 OrbitCamera 与 Stage 光照/阴影/描边一起渲染。</p>
+    </article>
   </section>
   <footer>
     .pxs → pf_dsl_load / pf_dsl_render → pf_dsl_pixels → putImageData<br />
@@ -99,6 +104,7 @@ const defs = [
   { name: '2.5d', file: './scenes/2.5d_harbor.pxs', canvas: document.getElementById('scene-25d'), frame: document.getElementById('scene-25d-frame'), handle: 0 },
   { name: '3d', file: './scenes/3d_studio.pxs', canvas: document.getElementById('scene-3d'), frame: document.getElementById('scene-3d-frame'), handle: 0 },
   { name: 'bouncer', file: './scenes/3d_bouncer.pxs', canvas: document.getElementById('scene-bouncer'), frame: document.getElementById('scene-bouncer-frame'), handle: 0 },
+  { name: 'rig', file: './scenes/3d_rig.pxs', canvas: document.getElementById('scene-rig'), frame: document.getElementById('scene-rig-frame'), handle: 0 },
 ];
 
 const pf = await loadPixelFoundry(new URL('../pkg/pixel_foundry.wasm', import.meta.url));

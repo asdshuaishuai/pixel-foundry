@@ -196,6 +196,7 @@ for (const [file, minColors] of [
   ['../demo/scenes/2.5d_harbor.pxs', 40],
   ['../demo/scenes/3d_studio.pxs', 30],
   ['../demo/scenes/3d_bouncer.pxs', 30],
+  ['../demo/scenes/3d_rig.pxs', 30],
 ]) {
   const h = await loadPxs(file);
   if (raw.pf_dsl_size(h) !== 320 || raw.pf_dsl_height(h) !== 180) throw new Error(`${file}: wrong size`);
@@ -227,4 +228,4 @@ for (const [file, minColors] of [
   }
   console.log('DSL ERROR OK:', msg);
 }
-console.log('SMOKE DSL OK: 2d / 2.5d / 3d / 3d-physics .pxs scenes');
+console.log('SMOKE DSL OK: 2d / 2.5d / 3d / physics / rig .pxs scenes');

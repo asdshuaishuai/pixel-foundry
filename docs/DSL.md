@@ -7,6 +7,7 @@
 - [`demo/scenes/2.5d_harbor.pxs`](../demo/scenes/2.5d_harbor.pxs) — 2.5D 经典：斜视相机、y-sort、layer-sprite 切片小屋、四视图 carve、billboard 角色；
 - [`demo/scenes/3d_studio.pxs`](../demo/scenes/3d_studio.pxs) — 3D 经典：切片球/环/柱/台座、`StackMaterial` 扫掠、OrbitCamera 转台；
 - [`demo/scenes/3d_bouncer.pxs`](../demo/scenes/3d_bouncer.pxs) — 3D `physics` 块：8 颗切片球固定步长下落/碰撞/回弹。
+- [`demo/scenes/3d_rig.pxs`](../demo/scenes/3d_rig.pxs) — 3D `rig` 层级绑定：多部件切片机器人，part yaw 表达式驱动动画。
 
 ## 1. 词法基础
 
@@ -120,6 +121,28 @@ model roof {
 - `style`：`smooth`（默认）、`metal`、`dielectric`、`giant`、`earth`、`rock`。
 - 形状生成器自带法线贴图；`normals` 对 slices/carve 生效。
 
+### 5.4 层级绑定 `rig`
+
+```text
+model torso { box w=5 h=5 slices=4 colors=(ink,steel,steel,white) normals }
+model head  { sphere size=5 slices=5 colors=(orange,yellow,white,white) style=metal normals }
+
+rig bot {
+  part body model=torso offset=(0,0,0) pivot=(0,0) yaw=0
+  part cap  model=head  parent=body offset=(0,0,4) pivot=(0,0) yaw="t*2"
+}
+```
+
+- `rig <name> { part ... }`：把多个已定义 `model` 组装成层级绑定体（每个 part 是一个 `SliceStack`）。
+- `part <name> model=<model> [parent=<part>] offset=(x,y,z) pivot=(px,py) yaw=<expr|number>`：
+  - `parent` 必须是**前面已声明**的 part 名（父先于子）；省略表示根部件。
+  - `offset` 是该 part 枢轴点相对父坐标系的附着位置（世界单位）；根部件相对 rig 原点。
+  - `pivot` 是枢轴在 part 自身局部坐标中的位置（绕竖直轴旋转）。
+  - `yaw` 是 part 自身偏航表达式（可用 `t`/`tick`）；最终朝向 = `父朝向 + yaw`，并随 `OrbitCamera` 的 `camera yaw` 一起转动。
+- 场景中用 `entity <name> rig=<rig> at=(...) ...` 放置（仅 `space=2.5d/3d`；2D 不支持 rig 实体）。
+- 实体的 `material` / `material_ref` / 内联材质字段会整体覆盖 rig 各 part 的材质；`scale/spacing/shadow/outline/lit/sort_bias` 与普通切片实体一致。
+- 每个实体持有 rig 的独立克隆（各自的 `yaw` 动画状态互不干扰）。
+
 ## 6. 动画片段 `clip`
 
 ```text
@@ -219,7 +242,7 @@ entity hero clip=hero_walk at=(14,14,0) scale=3 shadow=7 lit=false
 
 字段：
 
-- 引用：`model=<name>`（切片模型）、`sprite=<name>`（billboard 单帧）、`clip=<name>`（sprite clip → billboard 动画，或 model clip → 切片帧动画）。
+- 引用：`model=<name>`（切片模型）、`sprite=<name>`（billboard 单帧）、`clip=<name>`（sprite clip → billboard 动画，或 model clip → 切片帧动画）、`rig=<name>`（层级绑定切片体，2.5D/3D）。
 - 坐标：`at=(x,y[,z])`、`at=(x=..., y=..., z=...)`，或独立 `x= y= z=`；均为表达式/数值。
 - 变换：`yaw= pitch= roll= sway_x= sway_phase=`（表达式）；`pitch/roll` 仅对切片模型生效（逐片倾斜），billboard 用 `sway_x*sin(sway_phase)*scale` 水平摆动。
 - 缩放：`scale=`（表达式，取整后 ≥1）、`spacing=`（切片逐层抬升，2D 忽略）。

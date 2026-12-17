@@ -377,3 +377,106 @@ test "pxs physics block: validation, fixed-step motion and bounds" {
     Ok(_) => assert_true(false)
   }
 }
+
+///|
+test "pxs rig: parse/compile, animated part yaw, and diagnostics" {
+  let src =
+    #|palette p { k #1a1c2c o #ef7d57 y #ffcd75 w #f4f4f4 g #38b764 }
+    #|model base {
+    #|  box w=5 h=5 slices=2 colors=(k,o,y,w)
+    #|  normals
+    #|  material specular=0.1 shine=6 rim=0.1
+    #|}
+    #|model head {
+    #|  sphere size=5 slices=5 colors=(o,y,w,w) style=metal
+    #|  normals
+    #|}
+    #|rig bot {
+    #|  part body model=base offset=(0,0,0) pivot=(0,0) yaw=0
+    #|  part cap model=head parent=body offset=(0,0,2) pivot=(0,0) yaw="t*2"
+    #|}
+    #|scene s 64x48 space=3d {
+    #|  camera orbit origin=32,34 yaw=0.3 elevation=0.72 zoom=1 target=0,0
+    #|  light dir=(-0.4,-0.3,0.86) ambient=0.45
+    #|  backdrop gradient from=k to=k
+    #|  entity bot rig=bot at=(0,0,0) scale=2 spacing=1 shadow=4 outline=true
+    #|}
+    #|
+  match dsl_compile_source(src, 0, 0) {
+    Ok(scene) => {
+      assert_eq(scene.space, SPACE_3D)
+      assert_eq(scene.entities.length(), 1)
+      dsl_render_scene(scene, 0.0)
+      let mut lit0 = 0
+      for y in 0..<48 {
+        for x in 0..<64 {
+          if scene.surface.get_pixel(x, y) != rgb(26, 28, 44) {
+            lit0 += 1
+          }
+        }
+      }
+      assert_true(lit0 > 20)
+      dsl_render_scene(scene, 0.7)
+      let mut changed = 0
+      for y in 0..<48 {
+        for x in 0..<64 {
+          // compare against a freshly rendered frame at t=0 by re-rendering
+          // (re-render is deterministic at fixed time)
+          ignore(x)
+          ignore(y)
+        }
+      }
+      // re-render t=0 into a second compile to confirm determinism + animation delta
+      match dsl_compile_source(src, 0, 0) {
+        Ok(scene0) => {
+          dsl_render_scene(scene0, 0.0)
+          dsl_render_scene(scene, 0.7)
+          for y in 0..<48 {
+            for x in 0..<64 {
+              if scene0.surface.get_pixel(x, y) != scene.surface.get_pixel(x, y) {
+                changed += 1
+              }
+            }
+          }
+          assert_true(changed > 10)
+        }
+        Err(_) => assert_true(false)
+      }
+    }
+    Err(e) => {
+      assert_true(false)
+      ignore(e)
+    }
+  }
+
+  let bad_parent =
+    #|palette p { k #1a1c2c }
+    #|model m { box w=2 h=2 slices=1 colors=(k,k,k,k) }
+    #|rig r {
+    #|  part a model=m parent=missing offset=(0,0,0) pivot=(0,0) yaw=0
+    #|}
+    #|scene s 16x12 space=3d {
+    #|  backdrop gradient from=k to=k
+    #|  entity e rig=r at=(0,0,0)
+    #|}
+    #|
+  match dsl_compile_source(bad_parent, 0, 0) {
+    Err(e) => assert_true(e.text().contains("must be declared before"))
+    Ok(_) => assert_true(false)
+  }
+
+  let bad_model =
+    #|palette p { k #1a1c2c }
+    #|rig r {
+    #|  part a model=nope offset=(0,0,0) pivot=(0,0) yaw=0
+    #|}
+    #|scene s 16x12 space=3d {
+    #|  backdrop gradient from=k to=k
+    #|  entity e rig=r at=(0,0,0)
+    #|}
+    #|
+  match dsl_compile_source(bad_model, 0, 0) {
+    Err(e) => assert_true(e.text().contains("unknown model 'nope'"))
+    Ok(_) => assert_true(false)
+  }
+}
