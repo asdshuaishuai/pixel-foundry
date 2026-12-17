@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pixel Foundry · MoonBit WASM 像素3D引擎</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231a1c2c'/%3E%3Cpath d='M8 1l4 7-4 7-4-7z' fill='%2341a6f6'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #0a0d18;
+    --card: #111728;
+    --line: #263150;
+    --ink: #f4f4f4;
+    --dim: #8fa0bd;
+    --cyan: #41a6f6;
+    --ice: #73eff7;
+    --yellow: #ffcd75;
+    --orange: #ef7d57;
+    --red: #b13e53;
+    --lime: #a7f070;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1100px 600px at 12% -10%, rgba(65, 166, 246, 0.12), transparent 60%),
+      radial-gradient(900px 520px at 100% 5%, rgba(177, 62, 83, 0.12), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 13px;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 36px 22px 44px; }
+  .eyebrow { color: var(--cyan); letter-spacing: 0.26em; font-size: 11px; text-transform: uppercase; }
+  .hero h1 { margin: 10px 0 8px; font-size: clamp(24px, 3.4vw, 40px); font-weight: 700; letter-spacing: 0.01em; }
+  .hero h1 span { color: var(--yellow); font-weight: 400; font-size: 0.52em; margin-left: 10px; }
+  .hero p { max-width: 90ch; margin: 0; color: var(--dim); }
+  .hero b { color: var(--ice); font-weight: 600; }
+  .stage { margin-top: 26px; display: flex; flex-direction: column; gap: 18px; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 920px) { .duo { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    padding: 12px;
+  }
+  .card > header {
+    display: flex; align-items: center; gap: 10px; padding: 2px 2px 10px;
+    border-bottom: 1px dashed var(--line); margin-bottom: 10px;
+  }
+  .num {
+    color: #0b1020; background: var(--cyan); font-weight: 700; font-size: 11px;
+    padding: 2px 6px; border-radius: 2px; letter-spacing: 0.08em;
+  }
+  .card h2 { margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .tag { margin-left: auto; color: var(--dim); font-size: 11px; }
+  .canvas-frame {
+    background: #0b0f1a; border: 1px solid var(--line); border-radius: 4px;
+    padding: 10px; display: flex; justify-content: center; align-items: center; overflow: auto;
+  }
+  canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .caption { margin: 10px 2px 2px; color: var(--dim); font-size: 12px; }
+  .caption code { color: var(--ice); }
+  footer { margin-top: 26px; color: #566c86; font-size: 11px; text-align: center; line-height: 1.8; }
+  .fade { animation: fade 0.6s ease-out both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero fade">
+    <div class="eyebrow">MOONBIT → WEBASSEMBLY · PIXEL 3D</div>
+    <h1>Pixel Foundry <span>z 轴切片 · 精灵动画引擎</span></h1>
+    <p>用 <b>MoonBit</b> 编写、编译为 WASM 的像素绘图与精灵动画引擎。<a href="./dsl.html" style="color:var(--yellow)">→ 看 .pxs DSL 展厅</a> · <a href="./showcase.html" style="color:var(--steel, #94b0c2)">原生 3D 样例</a>。<br/>每个模型是一叠 <b>z 轴水平切片</b>：逐层绕对称中心旋转、按镜头俯角压扁、按 <code>spacing</code> 向上抬起——经典的 <b>sprite stacking</b> 像素3D；全部在低分辨率 <b>Uint32Array</b> 软件帧缓冲上最近邻光栅化。</p>
+  </header>
+  <section class="stage">
+    <article class="card wide fade">
+      <header><span class="num">01</span><h2>Turntable Showcase</h2><span class="tag">scene · 320 × 180</span></header>
+      <div class="canvas-frame" id="scene-frame"><canvas id="scene" width="320" height="180" aria-label="Turntable showcase"></canvas></div>
+      <p class="caption">26 层切片水晶 + 24 层树 + 20 层蘑菇自动旋转 + 4 帧弹跳史莱姆切片动画；金币 / 飞蛾 2D 帧动画与日落光栅场景同框。</p>
+    </article>
+    <div class="duo">
+      <article class="card fade">
+        <header><span class="num">02</span><h2>Slice Lab</h2><span class="tag">lab · 240 × 144</span></header>
+        <div class="canvas-frame" id="lab-frame"><canvas id="lab" width="240" height="144" aria-label="Slice lab"></canvas></div>
+        <p class="caption">水晶的切片间距随时间展开 / 收拢；右侧色标对应 26 个 z 层，展示 <code>draw_stack</code> 的 <code>spacing</code> 与 <code>squash</code>。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">03</span><h2>Sprite Tokens</h2><span class="tag">tokens · 240 × 72</span></header>
+        <div class="canvas-frame" id="tokens-frame"><canvas id="tokens" width="240" height="72" aria-label="Sprite tokens"></canvas></div>
+        <p class="caption">史莱姆 / 金币 / 飞蛾的帧表动画与时间轴进度条：<code>Animation</code> 的 <code>loop / once / pingpong</code> 与不等长帧时长。</p>
+      </article>
+    </div>
+    <article class="card wide fade">
+      <header><span class="num">04</span><h2>Four-View Forge</h2><span class="tag">forge · 320 × 132</span></header>
+      <div class="canvas-frame" id="forge-frame"><canvas id="forge" width="320" height="132" aria-label="Four-view forge"></canvas></div>
+      <p class="caption">四视图雕刻：左侧为 top / side / front / back 像素画，<code>carve_four_views</code> 按「四视图都覆盖才保留」的 visual hull 规则切出 28 层火箭切片，右侧实时旋转。</p>
+    </article>
+    <article class="card wide fade">
+      <header><span class="num">05</span><h2>Rig Lab</h2><span class="tag">rig · 320 × 132</span></header>
+      <div class="canvas-frame" id="rig-frame"><canvas id="rig" width="320" height="132" aria-label="Rig lab"></canvas></div>
+      <p class="caption">多部件铰接（<code>Rig</code> / <code>draw_rig</code>）：6 个 z 切片子栈组成像素车——车身 root + 4 个独立绕自身 pivot 旋转的车轮（前轮叠加转向摆动）+ 车顶 <code>offset_z=6</code> 的独立旋转雷达；整车主轴 <code>base_yaw</code> 自转，整组合成后一次外描边。</p>
+    </article>
+    <article class="card wide fade">
+      <header><span class="num">06</span><h2>Palette &amp; Blend Lab</h2><span class="tag">blend · 320 × 132</span></header>
+      <div class="canvas-frame" id="blend-frame"><canvas id="blend" width="320" height="132" aria-label="Palette and blend lab"></canvas></div>
+      <p class="caption">左：同一平面调色板法球经 <code>PaletteMap</code> 一次性置换为 AQUA / EMBER / MOSS / ROSE 四种配色；右：橙层通过 <code>BLEND_NORMAL / ADD / MULTIPLY / SCREEN</code> 与蓝底合成（<code>blit_surface_mode</code>）。</p>
+    </article>
+    <article class="card wide fade">
+      <header><span class="num">07</span><h2>Pattern Lab</h2><span class="tag">pattern · 320 × 132</span></header>
+      <div class="canvas-frame" id="pattern-frame"><canvas id="pattern" width="320" height="132" aria-label="Pattern lab"></canvas></div>
+      <p class="caption">图案笔刷（<code>PatternBrush</code>）：左 <code>fill_pattern</code> 8×8 棋盘格滚动填充，中 12×8 砖块瓦片竖向滚动；右 <code>stroke_pattern_line</code>（厚度 3）以透明斜纹瓦片画旋转日芒，图案相位随画布坐标连续。</p>
+    </article>
+    <article class="card wide fade">
+      <header><span class="num">08</span><h2>Snapshot Lab</h2><span class="tag">snapshot · 320 × 132</span></header>
+      <div class="canvas-frame" id="snapshot-frame"><canvas id="snapshot" width="320" height="132" aria-label="Snapshot lab"></canvas></div>
+      <p class="caption">画布快照存取（<code>snapshot_surface</code> / <code>encode_snapshot</code> / <code>decode_snapshot</code> / <code>restore_snapshot</code>）：每 0.75s 对 60×40 实时画面拍快照 → RLE 序列化 → 解码 → 还原到右侧表面（滞后一目了然）；底部位图字体显示 RLE token 数与 <code>MATCH/DIFF</code>。</p>
+    </article>
+    <article class="card wide fade">
+      <header><span class="num">09</span><h2>Animation Lab</h2><span class="tag">timeline · 320 × 132</span></header>
+      <div class="canvas-frame" id="timeline-frame"><canvas id="timeline" width="320" height="132" aria-label="Animation lab"></canvas></div>
+      <p class="caption">时间轴轨道与帧事件（<code>Timeline</code> / <code>AnimTrack</code> / <code>FrameEvent</code>）：SLIME 轨道 loop 播放、SPARK 轨道 pingpong 往返，进入带事件标记的帧会触发回调并累计 CALLBACKS；右侧 <code>blend_sprites</code> 在 AQUA 与 EMBER 法球间做 alpha 感知的交叉淡化（<code>W %</code>）。</p>
+    </article>
+  </section>
+  <footer>
+    engine: Surface · Bresenham · midpoint circle/ellipse · scanline polygon · flood fill · Bayer dither · Sprite2D · Animation · SliceStack · draw_stack · StackClip · carve_four_views · font · draw_stack_lit · Rig / draw_rig · PaletteMap · blend modes · PatternBrush · Snapshot RLE · Timeline events · blend_sprites<br />
+    MoonBit 0.1.20261207 → WebAssembly (linear memory) · zero JS drawing code · no interaction
+  </footer>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

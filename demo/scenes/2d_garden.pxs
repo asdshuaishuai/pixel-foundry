@@ -1,0 +1,135 @@
+// Pixel Foundry .pxs sample — classic 2D parallax meadow with sprite clips,
+// tile/pattern ground, timeline frame events and screen-space entities.
+palette theme {
+  ink #1a1c2c  navy #29346f  plum #5d275d  red #b13e53  orange #ef7d57
+  yellow #ffcd75  lime #a7f070  green #38b764  teal #25797f  cyan #41a6f6
+  ice #73eff7  white #f4f4f4  steel #94b0c2  slate #566c86  dark #333c57
+  grass0 #236b4f  grass1 #2f8a5e
+}
+
+palette art {
+  k #1a1c2c  n #29346f  p #5d275d  r #b13e53  o #ef7d57
+  y #ffcd75  l #a7f070  g #38b764  t #25797f  c #41a6f6
+  i #73eff7  w #f4f4f4  s #94b0c2  d #566c86  b #333c57
+}
+
+sprite slime_a palette=art {
+  ".........."
+  "...gggg..."
+  "..gllllg.."
+  ".gllllllg."
+  ".glkllklg."
+  ".gllllllg."
+  "..gggggg.."
+  ".........."
+}
+
+sprite slime_b palette=art {
+  ".........."
+  ".........."
+  "..gggggg.."
+  ".gllllllg."
+  "gllkllkllg"
+  ".gllllllg."
+  ".gggggggg."
+  ".........."
+}
+
+sprite slime_c palette=art {
+  "...gggg..."
+  "..gllllg.."
+  ".gllllllg."
+  ".glkllklg."
+  ".gllllllg."
+  "..gllllg.."
+  "..gggggg.."
+  ".........."
+}
+
+sprite coin_a palette=art {
+  "........"
+  "..yyyy.."
+  ".yyooyy."
+  ".yowwoy."
+  ".yowwoy."
+  ".yyooyy."
+  "..yyyy.."
+  "........"
+}
+
+sprite coin_b palette=art {
+  "........"
+  "...yy..."
+  "..yoyy.."
+  "..yowy.."
+  "..yowy.."
+  "..yoyy.."
+  "...yy..."
+  "........"
+}
+
+sprite cloud_a palette=art {
+  "...wwww....."
+  "..wiiiw....."
+  ".wwiiiww...."
+  "............"
+}
+
+clip slime_hop {
+  frames slime_a slime_b slime_c
+  durations 0.22 0.10 0.15
+  loop loop
+}
+
+clip coin_spin {
+  frames coin_a coin_b
+  durations 0.16 0.12
+  loop pingpong
+}
+
+scene garden 320x180 space=2d {
+  backdrop gradient from=navy to=orange
+  backdrop glow cx=250 cy=86 rx=44 ry=38 color=orange alpha=70
+  backdrop glow cx=250 cy=86 rx=26 ry=24 color=yellow alpha=78
+  backdrop ellipse cx=250 cy=86 rx=14 ry=14 color=yellow alpha=255
+  backdrop ellipse cx=247 cy=83 rx=8 ry=8 color=white alpha=230
+  backdrop stars count=42 seed=7 y_max=64 color=ice speed=0
+  backdrop text x=8 y=8 text="PIXEL FOUNDRY 2D" color=white scale=1
+  backdrop ellipse cx="161+42*sin(t*0.8)" cy=131 rx=15 ry=4 color=ink alpha=130
+  layer far parallax=0.35 {
+    backdrop glow cx="30+t*10" cy=58 rx=34 ry=10 color=plum alpha=95
+    backdrop glow cx="132+t*10" cy=47 rx=40 ry=11 color=plum alpha=85
+    backdrop glow cx="246+t*10" cy=62 rx=30 ry=9 color=plum alpha=75
+    backdrop stars count=18 seed=11 y_max=50 color=plum speed=2
+  }
+  layer mid parallax=0.7 {
+    backdrop polygon points=(0,114, 0,94, 28,88, 54,98, 86,84, 120,98, 150,90, 184,106, 220,96, 260,108, 320,94, 320,134, 0,134) color=plum alpha=240
+    backdrop polygon points=(0,122, 0,108, 32,102, 62,112, 94,104, 128,116, 164,108, 200,120, 240,111, 286,121, 320,112, 320,142, 0,142) color=navy alpha=240
+  }
+  layer near parallax=1.0 {
+    backdrop ellipse cx=256 cy=153 rx=42 ry=11 color=navy alpha=225
+    backdrop glow cx="232+t*4" cy=150 rx=15 ry=3 color=cyan alpha=95
+    backdrop glow cx="262+t*4" cy=155 rx=18 ry=3 color=ice alpha=70
+  }
+  backdrop pattern kind=checker x=0 y=134 w=320 h=46 color=grass1 color2=grass0 speed=0 scale=4
+  backdrop rect x=0 y=132 w=320 h=3 color=teal alpha=255
+  backdrop rect x=27 y=113 w=6 h=37 color=plum alpha=255
+  backdrop ellipse cx=30 cy=104 rx=22 ry=20 color=teal alpha=255
+  backdrop ellipse cx=25 cy=98 rx=13 ry=11 color=green alpha=255
+  backdrop ellipse cx=38 cy=108 rx=11 ry=9 color=green alpha=255
+  backdrop rect x=284 y=112 w=6 h=38 color=plum alpha=255
+  backdrop ellipse cx=287 cy=102 rx=23 ry=21 color=teal alpha=255
+  backdrop ellipse cx=282 cy=95 rx=14 ry=11 color=green alpha=255
+  backdrop ellipse cx=295 cy=105 rx=12 ry=10 color=green alpha=255
+  backdrop rect x=50 y=144 w=2 h=5 color=lime alpha=255
+  backdrop rect x=48 y=146 w=6 h=2 color=yellow alpha=255
+  backdrop rect x=176 y=151 w=2 h=5 color=lime alpha=255
+  backdrop rect x=174 y=153 w=6 h=2 color=white alpha=255
+  backdrop rect x=228 y=140 w=2 h=4 color=lime alpha=255
+  backdrop rect x=226 y=142 w=6 h=2 color=orange alpha=255
+  backdrop text x=8 y=170 text="TRACK  EVENT" color=steel scale=1
+  backdrop event_text x=86 y=170 color=yellow scale=1
+  entity hero clip=slime_hop at=(x="146+42*sin(t*0.8)", y="107-abs(sin(t*3.0))*11") scale=3 outline=true
+  entity coin clip=coin_spin at=(224, "104+4*sin(t*2.5)") scale=3 outline=true
+  track hero events { 1 "SQUASH" 1 2 "STRETCH" 2 }
+}

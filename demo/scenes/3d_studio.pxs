@@ -1,0 +1,70 @@
+// Pixel Foundry .pxs sample — classic 3D slice-stack studio: shape-generated
+// pixel-slice spheres (metal/dielectric/wax), clearcoat torus, fluted column,
+// bevelled plinth; StackMaterial sweep, normal lighting, orbit camera, shadows.
+palette theme {
+  ink #1a1c2c  dark #333c57  slate #566c86  steel #94b0c2  white #f4f4f4
+  navy #29346f  blue #3b5dc9  teal #25797f  cyan #41a6f6  ice #73eff7
+  plum #5d275d  red #b13e53  orange #ef7d57  yellow #ffcd75
+  lime #a7f070  green #38b764  bg0 #101426  bg1 #242d44  pool #1a2440
+  edge #2a3554
+}
+
+model gold_orb {
+  sphere size=11 slices=11 colors=(orange,yellow,white,white) style=metal
+  normals
+  material specular=0.62 shine=15 rim=0.18 bands=0
+}
+
+model blue_orb {
+  sphere size=11 slices=11 colors=(navy,blue,cyan,ice) style=dielectric
+  normals
+  material specular=0.3 shine=8 rim=0.12 bands=0
+}
+
+model torus_ring {
+  torus size=15 slices=7 major=5.0 minor=1.9 colors=(teal,green,ice,white)
+  normals
+  material specular=0.48 shine=18 rim=0.18 bands=0
+}
+
+model chalk_column {
+  cylinder size=9 slices=12 colors=(ink,slate,steel,white)
+  normals
+  material specular=0.08 shine=7 rim=0.12 bands=3
+}
+
+model wax_orb {
+  sphere size=13 slices=12 colors=(red,orange,yellow,white) style=smooth
+  normals
+  material specular=0.12 shine=5 rim=0.35 bands=0
+}
+
+model plinth {
+  box w=92 h=34 slices=3 colors=(ink,dark,slate,steel)
+  normals
+  material specular=0.12 shine=14 rim=0 bands=2
+}
+
+scene studio 320x180 space=3d {
+  camera orbit origin=160,112 yaw="0.12+0.38*sin(t*0.34)" elevation="0.72+0.025*sin(t*0.47)" zoom=1 target=0,4
+  light dir=(-0.42,-0.28,0.86) ambient=0.32
+  backdrop gradient from=bg0 to=bg1
+  backdrop ellipse cx=160 cy=128 rx=142 ry=39 color=pool alpha=255
+  backdrop ellipse cx=160 cy=129 rx=118 ry=31 color=edge alpha=180
+  backdrop ellipse cx=160 cy=130 rx=86 ry=22 color=slate alpha=60
+  backdrop text x=8 y=8 text="PIXEL FOUNDRY 3D" color=white scale=1
+  backdrop text x=8 y=170 text="SLICE STACK STUDIO" color=steel scale=1
+  entity plinth model=plinth at=(0,4,0) scale=2 spacing=1 sort_bias=-10000 shadow=0 outline=false
+  entity gold0 model=gold_orb at=(-48,-22,4.5) scale=2 spacing=0.82 shadow=10 shadow_alpha=118 specular=0.62 shine=15 rim=0.18 bands=0
+  entity gold1 model=gold_orb at=(-24,-22,4.5) scale=2 spacing=0.82 shadow=10 shadow_alpha=118 specular=0.55 shine=12 rim=0.18 bands=0
+  entity gold2 model=gold_orb at=(0,-22,4.5) scale=2 spacing=0.82 shadow=10 shadow_alpha=118 specular=0.48 shine=10 rim=0.18 bands=0
+  entity gold3 model=gold_orb at=(24,-22,4.5) scale=2 spacing=0.82 shadow=10 shadow_alpha=118 specular=0.4 shine=8 rim=0.18 bands=0
+  entity gold4 model=gold_orb at=(48,-22,4.5) scale=2 spacing=0.82 shadow=10 shadow_alpha=118 specular=0.33 shine=6 rim=0.18 bands=0
+  entity blue0 model=blue_orb at=(-36,13,4.5) scale=2 spacing=0.82 shadow=10 shadow_alpha=118 specular=0.32 shine=11 rim=0.12 bands=0
+  entity blue1 model=blue_orb at=(-12,13,4.5) scale=2 spacing=0.82 shadow=10 shadow_alpha=118 specular=0.27 shine=9 rim=0.12 bands=0
+  entity blue2 model=blue_orb at=(12,13,4.5) scale=2 spacing=0.82 shadow=10 shadow_alpha=118 specular=0.22 shine=7 rim=0.12 bands=0
+  entity blue3 model=blue_orb at=(36,13,4.5) scale=2 spacing=0.82 shadow=10 shadow_alpha=118 specular=0.17 shine=6 rim=0.12 bands=0
+  entity torus_left model=torus_ring at=(-72,28,4.5) scale=2 spacing=0.9 shadow=12 shadow_alpha=118
+  entity column_right model=chalk_column at=(72,28,4.5) scale=2 spacing=0.92 shadow=9 shadow_alpha=118
+  entity wax_front model=wax_orb at=(0,34,4.5) scale=2 spacing=0.86 shadow=11 shadow_alpha=118
+}

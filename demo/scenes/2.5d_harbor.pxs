@@ -1,0 +1,196 @@
+// Pixel Foundry .pxs sample — classic 2.5D oblique harbour town:
+// slice-stack cottages built from layer sprites (emissive windows), cone roofs,
+// a lighthouse, y-sorted billboard hero clip and tiled plaza/water parallax.
+palette theme {
+  ink #1a1c2c  dark #333c57  slate #566c86  steel #94b0c2  white #f4f4f4
+  navy #29346f  blue #3b5dc9  teal #25797f  cyan #41a6f6  ice #73eff7
+  plum #5d275d  red #b13e53  orange #ef7d57  yellow #ffcd75
+  lime #a7f070  green #38b764  tile0 #1f2942  tile1 #263352
+}
+
+palette art {
+  k #1a1c2c  s #566c86  d #333c57  y #ffcd75  w #f4f4f4
+  p #5d275d  r #b13e53  o #ef7d57  c #41a6f6  i #73eff7
+  n #29346f  b #3b5dc9  t #25797f  g #38b764  l #a7f070
+  e #94b0c2
+}
+
+sprite house0 palette=art {
+  "kkkkkkk"
+  "ksssssk"
+  "ksssssk"
+  "ksssssk"
+  "ksssssk"
+  "ksssssk"
+  "kyksksk"
+}
+
+sprite house1 palette=art {
+  "kkkkkkk"
+  "ksssssk"
+  "ksssssk"
+  "ksssssk"
+  "ksssssk"
+  "ksssssk"
+  "kyksksk"
+}
+
+sprite house2 palette=art {
+  "kkkkkkk"
+  "ksssssk"
+  "ksssssk"
+  "ksssssk"
+  "ksssssk"
+  "ksssssk"
+  "kyksksk"
+}
+
+sprite house3 palette=art {
+  "kkkkkkk"
+  "kkkkkkk"
+  "ksssssk"
+  "ksssssk"
+  "ksssssk"
+  "ksssssk"
+  "kyksksk"
+}
+
+sprite crate_top palette=art {
+  "ooooo"
+  "oyyyo"
+  "oywyo"
+  "oyyyo"
+  "ooooo"
+}
+
+sprite crate_side palette=art {
+  "ooooo"
+  "oywyo"
+  "ooooo"
+}
+
+sprite crate_front palette=art {
+  "ooooo"
+  "oywyo"
+  "ooooo"
+}
+
+sprite crate_back palette=art {
+  "ooooo"
+  "oywyo"
+  "ooooo"
+}
+
+sprite hero_a palette=art {
+  "..kkkk.."
+  ".kyyyyk."
+  ".kykyyk."
+  ".kyyyyk."
+  ".kcccck."
+  ".cwwwwc."
+  ".cccccc."
+  "..k..k.."
+  "..k..k.."
+  "........"
+}
+
+sprite hero_b palette=art {
+  "..kkkk.."
+  ".kyyyyk."
+  ".kykyyk."
+  ".kyyyyk."
+  ".kcccck."
+  ".cwwwwc."
+  ".cccccc."
+  ".k....k."
+  "k......k"
+  "........"
+}
+
+clip hero_walk {
+  frames hero_a hero_b
+  durations 0.20 0.16
+  loop loop
+}
+
+model cottage {
+  slices house0 house1 house2 house3
+  normals
+  emissive y 230
+  material specular=0.15 shine=6 rim=0.15 bands=3
+}
+
+model roof {
+  cone size=7 slices=3 colors=(orange,yellow,white,white)
+  normals
+  material specular=0.15 shine=7 rim=0.15 bands=3
+}
+
+model tower {
+  box w=7 h=7 slices=9 colors=(steel,white,red,orange)
+  normals
+  material specular=0.15 shine=7 rim=0.15 bands=3
+}
+
+model tower_roof {
+  cone size=7 slices=3 colors=(orange,yellow,white,white)
+  normals
+  material specular=0.15 shine=7 rim=0.15 bands=3
+}
+
+model lamp {
+  sphere size=7 slices=7 colors=(orange,yellow,white,white) style=smooth
+  emissive all 255
+  material specular=0.1 shine=4 rim=0.4
+}
+
+model crate {
+  carve top=crate_top side=crate_side front=crate_front back=crate_back
+  normals
+  emissive y 150
+  material specular=0.2 shine=8 rim=0.15 bands=2
+}
+
+scene harbor 320x180 space=2.5d {
+  camera oblique origin=160,112 elevation=0.62 zoom=1 target=0,0
+  light dir=(-0.42,-0.25,0.85) ambient=0.42
+  backdrop gradient from=navy to=orange
+  backdrop glow cx=252 cy=54 rx=42 ry=34 color=orange alpha=70
+  backdrop glow cx=252 cy=54 rx=24 ry=22 color=yellow alpha=78
+  backdrop ellipse cx=252 cy=54 rx=12 ry=12 color=yellow alpha=255
+  backdrop stars count=36 seed=5 y_max=48 color=ice speed=0
+  layer far parallax=0.3 {
+    backdrop glow cx="40+t*7" cy=50 rx=30 ry=9 color=plum alpha=95
+    backdrop glow cx="150+t*7" cy=42 rx=36 ry=10 color=plum alpha=85
+  }
+  layer mid parallax=0.65 {
+    backdrop polygon points=(0,92, 0,72, 28,64, 56,76, 86,62, 118,78, 150,68, 184,80, 220,66, 256,78, 290,68, 320,76, 320,100, 0,100) color=plum alpha=250
+    backdrop polygon points=(0,98, 0,84, 34,78, 68,88, 104,80, 144,90, 180,82, 222,90, 264,80, 300,88, 320,82, 320,108, 0,108) color=navy alpha=250
+  }
+  backdrop rect x=0 y=88 w=320 h=92 color=dark alpha=255
+  backdrop rect x=196 y=88 w=124 h=92 color=navy alpha=255
+  backdrop pattern kind=stripes x=196 y=92 w=124 h=88 color=teal color2=navy speed=6 scale=8
+  backdrop pattern kind=checker x=0 y=96 w=196 h=84 color=tile1 color2=tile0 speed=0 scale=8
+  backdrop rect x=0 y=88 w=196 h=8 color=dark alpha=255
+  backdrop rect x=196 y=88 w=124 h=3 color=cyan alpha=120
+  backdrop rect x=204 y=100 w=42 h=14 color=plum alpha=255
+  backdrop rect x=204 y=100 w=42 h=2 color=orange alpha=255
+  backdrop rect x=208 y=106 w=34 h=1 color=ink alpha=255
+  backdrop glow cx=224 cy=82 rx=15 ry=15 color=yellow alpha=60
+  backdrop text x=8 y=8 text="PIXEL FOUNDRY 2.5D" color=white scale=1
+  backdrop ellipse cx=174 cy=121 rx=11 ry=4 color=ink alpha=135
+  backdrop text x=8 y=170 text="TRACK  EVENT" color=steel scale=1
+  backdrop event_text x=86 y=170 color=yellow scale=1
+  entity cottage_a model=cottage at=(-96,-8,0) yaw="0.18*sin(t*0.4)" scale=3 spacing=0.85 shadow=8 outline=true
+  entity roof_a model=roof at=(-96,-8,8) yaw="0.18*sin(t*0.4)" scale=3 spacing=0.8 outline=true
+  entity cottage_b model=cottage at=(-62,4,0) yaw="t*0.25" scale=3 spacing=0.85 shadow=9 outline=true
+  entity roof_b model=roof at=(-62,4,8) yaw="t*0.25" scale=3 spacing=0.8 outline=true
+  entity cottage_c model=cottage at=(-20,-6,0) yaw="-0.2*sin(t*0.5)" scale=3 spacing=0.85 shadow=8 outline=true
+  entity roof_c model=roof at=(-20,-6,8) yaw="-0.2*sin(t*0.5)" scale=3 spacing=0.8 outline=true
+  entity tower_l model=tower at=(64,-10,0) yaw=0 scale=3 spacing=0.85 shadow=6 outline=true
+  entity tower_roof_l model=tower_roof at=(64,-10,8) scale=3 spacing=0.8 outline=true
+  entity lamp_l model=lamp at=(64,-10,20) scale=2 spacing=0.8 outline=false
+  entity hero clip=hero_walk at=(14,14,0) scale=3 spacing=1 shadow=7 shadow_alpha=125 outline=true lit=false
+  entity crate model=crate at=(42,24,0) scale=3 spacing=0.95 shadow=7 shadow_alpha=115 outline=true
+  track hero events { 0 "WALK" 1 1 "STEP" 2 }
+}

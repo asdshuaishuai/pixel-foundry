@@ -1,0 +1,1125 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "asdshuaishuai/pixel-foundry"
+
+// Values
+pub const BD_ELLIPSE : Int32 = 3
+
+pub const BD_EVENT_TEXT : Int32 = 9
+
+pub const BD_GLOW : Int32 = 2
+
+pub const BD_GRADIENT : Int32 = 0
+
+pub const BD_LINE : Int32 = 5
+
+pub const BD_PATTERN : Int32 = 8
+
+pub const BD_POLYGON : Int32 = 6
+
+pub const BD_RECT : Int32 = 4
+
+pub const BD_STARS : Int32 = 1
+
+pub const BD_TEXT : Int32 = 7
+
+pub const BLEND_ADD : Int32 = 1
+
+pub const BLEND_MULTIPLY : Int32 = 2
+
+pub const BLEND_NORMAL : Int32 = 0
+
+pub const BLEND_SCREEN : Int32 = 3
+
+pub const DSLEXPR_ADD : Int32 = 0
+
+pub const DSLEXPR_DIV : Int32 = 3
+
+pub const DSLEXPR_MUL : Int32 = 2
+
+pub const DSLEXPR_SUB : Int32 = 1
+
+pub const LOOP_LOOP : Int32 = 0
+
+pub const LOOP_ONCE : Int32 = 1
+
+pub const LOOP_PINGPONG : Int32 = 2
+
+pub const MODEL_BOX : Int32 = 5
+
+pub const MODEL_CARVE : Int32 = 1
+
+pub const MODEL_CONE : Int32 = 6
+
+pub const MODEL_CYLINDER : Int32 = 4
+
+pub const MODEL_SLICES : Int32 = 0
+
+pub const MODEL_SPHERE : Int32 = 2
+
+pub const MODEL_TORUS : Int32 = 3
+
+pub const PATTERN_BRICK : Int32 = 2
+
+pub const PATTERN_CHECKER : Int32 = 0
+
+pub const PATTERN_STRIPES : Int32 = 1
+
+pub const SNAPSHOT_MAGIC : Int32 = 0x534e4150
+
+pub const SNAPSHOT_VERSION : Int32 = 1
+
+pub const SPACE_25D : Int32 = 1
+
+pub const SPACE_2D : Int32 = 0
+
+pub const SPACE_3D : Int32 = 2
+
+pub const STAGE_CAP : Int32 = 256
+
+pub const STYLE_DIELECTRIC : Int32 = 2
+
+pub const STYLE_EARTH : Int32 = 4
+
+pub const STYLE_GIANT : Int32 = 3
+
+pub const STYLE_METAL : Int32 = 1
+
+pub const STYLE_ROCK : Int32 = 5
+
+pub const STYLE_SMOOTH : Int32 = 0
+
+pub const TRANSPARENT : Int32 = 0
+
+pub fn alpha_of(Int32) -> Int32
+
+pub fn blend(Int32, Int32) -> Int32
+
+pub fn blend_rgba_linear(Int32, Int32, Double) -> Int32
+
+pub fn blend_sprites(Sprite2D, Sprite2D, Double) -> Sprite2D
+
+pub fn blend_sprites_into(Sprite2D, Sprite2D, Sprite2D, Double) -> Unit
+
+pub fn blend_stacks(SliceStack, SliceStack, Double) -> SliceStack
+
+pub fn blend_with_mode(Int32, Int32, Int32) -> Int32
+
+pub fn blit_surface(Surface, Surface) -> Unit
+
+pub fn blit_surface_mode(Surface, Surface, Int32, Int32, Int32) -> Unit
+
+pub fn blue_of(Int32) -> Int32
+
+pub fn carve_four_views(FourViews) -> SliceStack
+
+pub fn decode_snapshot(FixedArray[Int32]) -> Snapshot?
+
+pub fn dither_rect(Surface, Int32, Int32, Int32, Int32, Int32, Double) -> Unit
+
+pub fn draw_circle(Surface, Int32, Int32, Int32, Int32, Bool) -> Unit
+
+pub fn draw_ellipse(Surface, Int32, Int32, Int32, Int32, Int32, Bool) -> Unit
+
+pub fn draw_glyph(Surface, Int32, Int32, Int32, Int32, Int32) -> Int32
+
+pub fn draw_line(Surface, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn draw_line_thick(Surface, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn draw_polygon(Surface, FixedArray[Int32], Int32, Bool) -> Unit
+
+pub fn draw_rig(Surface, Rig, Double, Double, Double, Double, Double, Int32) -> Unit
+
+pub fn draw_rig_outlined(Surface, Surface, Rig, Double, Double, Double, Double, Double, Int32, Int32) -> Unit
+
+pub fn draw_rig_shaded(Surface, Rig, Double, Double, Double, Double, Double, Int32, StackLight) -> Unit
+
+pub fn draw_rig_shaded_outlined(Surface, Surface, Rig, Double, Double, Double, Double, Double, Int32, StackLight, Int32) -> Unit
+
+pub fn draw_sprite(Surface, Sprite2D, Int32, Int32, Int32, Bool, Bool) -> Unit
+
+pub fn draw_stack(Surface, SliceStack, Double, Double, Double, Double, Double, Int32, Double, Double) -> Unit
+
+pub fn draw_stack_lit(Surface, SliceStack, Double, Double, Double, Double, Double, Int32, Double, Double, StackLight) -> Unit
+
+pub fn draw_stack_lit_outlined(Surface, Surface, SliceStack, Double, Double, Double, Double, Double, Int32, Double, Double, StackLight, Int32) -> Unit
+
+pub fn draw_stack_outlined(Surface, Surface, SliceStack, Double, Double, Double, Double, Double, Int32, Double, Double, Int32) -> Unit
+
+pub fn draw_stack_reveal(Surface, SliceStack, Double, Double, Double, Double, Double, Int32, Double, Double, Double, Double) -> Unit
+
+pub fn draw_stack_shaded(Surface, SliceStack, Double, Double, Double, Double, Double, Int32, Double, Double, Double, Double, StackLight, StackMaterial) -> Unit
+
+pub fn draw_stack_shaded_outlined(Surface, Surface, SliceStack, Double, Double, Double, Double, Double, Int32, Double, Double, Double, Double, StackLight, StackMaterial, Int32) -> Unit
+
+pub fn draw_stack_tilt(Surface, SliceStack, Double, Double, Double, Double, Double, Int32, Double, Double, Double, Double) -> Unit
+
+pub fn draw_stack_tilt_outlined(Surface, Surface, SliceStack, Double, Double, Double, Double, Double, Int32, Double, Double, Double, Double, Int32) -> Unit
+
+pub fn draw_text(Surface, Int32, Int32, String, Int32, Int32) -> Int32
+
+pub fn draw_text_centered(Surface, Int32, Int32, String, Int32, Int32) -> Unit
+
+pub fn dsl_eval(DslExpr, Double, Double) -> Double
+
+pub fn dsl_num(Double) -> DslExpr
+
+pub fn dsl_one() -> DslExpr
+
+pub fn dsl_parse(String) -> Result[DslDocument, DslError]
+
+pub fn dsl_parse_expr(String) -> Result[DslExpr, String]
+
+pub fn dsl_zero() -> DslExpr
+
+pub fn encode_snapshot(Snapshot) -> FixedArray[Int32]
+
+pub fn fill_pattern(Surface, PatternBrush, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn flood_fill(Surface, Int32, Int32, Int32) -> Unit
+
+pub fn frame_at(Double, FixedArray[Double], Int32) -> Int32
+
+pub fn green_of(Int32) -> Int32
+
+pub fn mix(Int32, Int32, Double) -> Int32
+
+pub fn outline_surface(Surface, Int32) -> Unit
+
+pub fn pf_atmosphere_height() -> Int32
+
+pub fn pf_atmosphere_pixels() -> FixedArray[Int32]
+
+pub fn pf_atmosphere_size() -> Int32
+
+pub fn pf_blackhole_height() -> Int32
+
+pub fn pf_blackhole_pixels() -> FixedArray[Int32]
+
+pub fn pf_blackhole_size() -> Int32
+
+pub fn pf_blend_height() -> Int32
+
+pub fn pf_blend_pixels() -> FixedArray[Int32]
+
+pub fn pf_blend_size() -> Int32
+
+pub fn pf_canvas_blend(Int32, Int32) -> Int32
+
+pub fn pf_canvas_char(Int32, Int32, Int32, Int32, Int32) -> Int32
+
+pub fn pf_canvas_circle(Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn pf_canvas_clear(Int32) -> Unit
+
+pub fn pf_canvas_dither_rect(Int32, Int32, Int32, Int32, Int32, Double) -> Unit
+
+pub fn pf_canvas_ellipse(Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn pf_canvas_fill_rect(Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn pf_canvas_flood_fill(Int32, Int32, Int32) -> Unit
+
+pub fn pf_canvas_height() -> Int32
+
+pub fn pf_canvas_line(Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn pf_canvas_pixels() -> FixedArray[Int32]
+
+pub fn pf_canvas_points() -> FixedArray[Int32]
+
+pub fn pf_canvas_polygon(Int32, Int32, Int32) -> Unit
+
+pub fn pf_canvas_set_pixel(Int32, Int32, Int32) -> Unit
+
+pub fn pf_canvas_stroke_rect(Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn pf_canvas_width() -> Int32
+
+pub fn pf_city_height() -> Int32
+
+pub fn pf_city_pixels() -> FixedArray[Int32]
+
+pub fn pf_city_size() -> Int32
+
+pub fn pf_color_rgba(Int32, Int32, Int32, Int32) -> Int32
+
+pub fn pf_dsl_buffer() -> FixedArray[Byte]
+
+pub fn pf_dsl_buffer_cap() -> Int32
+
+pub fn pf_dsl_destroy(Int32) -> Int32
+
+pub fn pf_dsl_error_len() -> Int32
+
+pub fn pf_dsl_error_ptr() -> FixedArray[Byte]
+
+pub fn pf_dsl_height(Int32) -> Int32
+
+pub fn pf_dsl_load(Int32, Int32, Int32) -> Int32
+
+pub fn pf_dsl_pixels(Int32) -> FixedArray[Int32]
+
+pub fn pf_dsl_render(Int32, Double) -> Int32
+
+pub fn pf_dsl_size(Int32) -> Int32
+
+pub fn pf_forge_height() -> Int32
+
+pub fn pf_forge_pixels() -> FixedArray[Int32]
+
+pub fn pf_forge_size() -> Int32
+
+pub fn pf_gallery_height() -> Int32
+
+pub fn pf_gallery_pixels() -> FixedArray[Int32]
+
+pub fn pf_gallery_size() -> Int32
+
+pub fn pf_lab_height() -> Int32
+
+pub fn pf_lab_pixels() -> FixedArray[Int32]
+
+pub fn pf_lab_size() -> Int32
+
+pub fn pf_orrery_height() -> Int32
+
+pub fn pf_orrery_pixels() -> FixedArray[Int32]
+
+pub fn pf_orrery_size() -> Int32
+
+pub fn pf_pattern_height() -> Int32
+
+pub fn pf_pattern_pixels() -> FixedArray[Int32]
+
+pub fn pf_pattern_size() -> Int32
+
+pub fn pf_physics_height() -> Int32
+
+pub fn pf_physics_pixels() -> FixedArray[Int32]
+
+pub fn pf_physics_size() -> Int32
+
+pub fn pf_render_all(Double) -> Unit
+
+pub fn pf_render_showcase(Double) -> Unit
+
+pub fn pf_rig_height() -> Int32
+
+pub fn pf_rig_pixels() -> FixedArray[Int32]
+
+pub fn pf_rig_size() -> Int32
+
+pub fn pf_scene_height() -> Int32
+
+pub fn pf_scene_pixels() -> FixedArray[Int32]
+
+pub fn pf_scene_size() -> Int32
+
+pub fn pf_snapshot_height() -> Int32
+
+pub fn pf_snapshot_pixels() -> FixedArray[Int32]
+
+pub fn pf_snapshot_size() -> Int32
+
+pub fn pf_solar_height() -> Int32
+
+pub fn pf_solar_pixels() -> FixedArray[Int32]
+
+pub fn pf_solar_size() -> Int32
+
+pub fn pf_studio_height() -> Int32
+
+pub fn pf_studio_pixels() -> FixedArray[Int32]
+
+pub fn pf_studio_size() -> Int32
+
+pub fn pf_timeline_height() -> Int32
+
+pub fn pf_timeline_pixels() -> FixedArray[Int32]
+
+pub fn pf_timeline_size() -> Int32
+
+pub fn pf_tokens_height() -> Int32
+
+pub fn pf_tokens_pixels() -> FixedArray[Int32]
+
+pub fn pf_tokens_size() -> Int32
+
+pub fn red_of(Int32) -> Int32
+
+pub fn render_stage(Surface, Surface, Stage, OrbitCamera, Double, Int32) -> Unit
+
+pub fn restore_snapshot(Snapshot, Surface) -> Bool
+
+pub fn rgb(Int32, Int32, Int32) -> Int32
+
+pub fn rgba(Int32, Int32, Int32, Int32) -> Int32
+
+pub fn sdk_anim_advance(Int32, Double) -> Unit
+
+pub fn sdk_anim_destroy(Int32) -> Unit
+
+pub fn sdk_anim_done(Int32) -> Int32
+
+pub fn sdk_anim_durations() -> FixedArray[Double]
+
+pub fn sdk_anim_frame_count(Int32) -> Int32
+
+pub fn sdk_anim_frame_time(Int32) -> Double
+
+pub fn sdk_anim_index(Int32) -> Int32
+
+pub fn sdk_anim_index_at(Int32, Double) -> Int32
+
+pub fn sdk_anim_loop_mode(Int32) -> Int32
+
+pub fn sdk_anim_new(Int32, Int32) -> Int32
+
+pub fn sdk_anim_new_equal(Int32, Double, Int32) -> Int32
+
+pub fn sdk_anim_pause(Int32) -> Unit
+
+pub fn sdk_anim_play(Int32) -> Unit
+
+pub fn sdk_anim_playing(Int32) -> Int32
+
+pub fn sdk_anim_reset(Int32) -> Unit
+
+pub fn sdk_anim_set_loop_mode(Int32, Int32) -> Unit
+
+pub fn sdk_anim_set_speed(Int32, Double) -> Unit
+
+pub fn sdk_anim_step(Int32, Int32) -> Unit
+
+pub fn sdk_anim_total_duration(Int32) -> Double
+
+pub fn sdk_clip_destroy(Int32) -> Unit
+
+pub fn sdk_clip_draw(Int32, Int32, Double, Double, Double, Double, Double, Double, Int32, Double, Double, Double, Double) -> Unit
+
+pub fn sdk_clip_frame_count(Int32) -> Int32
+
+pub fn sdk_clip_index_at(Int32, Double) -> Int32
+
+pub fn sdk_clip_new(Int32, Int32) -> Int32
+
+pub fn sdk_clip_scratch() -> FixedArray[Int32]
+
+pub fn sdk_sprite_destroy(Int32) -> Unit
+
+pub fn sdk_sprite_draw(Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_sprite_from_surface(Int32) -> Int32
+
+pub fn sdk_sprite_get_pixel(Int32, Int32, Int32) -> Int32
+
+pub fn sdk_sprite_height(Int32) -> Int32
+
+pub fn sdk_sprite_new(Int32, Int32) -> Int32
+
+pub fn sdk_sprite_pixels(Int32) -> FixedArray[Int32]
+
+pub fn sdk_sprite_set_pixel(Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_sprite_sheet_frame(Int32, Int32, Int32, Int32) -> Int32
+
+pub fn sdk_sprite_width(Int32) -> Int32
+
+pub fn sdk_stack_build_normals(Int32) -> Unit
+
+pub fn sdk_stack_carve_four_views(Int32, Int32, Int32, Int32) -> Int32
+
+pub fn sdk_stack_count(Int32) -> Int32
+
+pub fn sdk_stack_destroy(Int32) -> Unit
+
+pub fn sdk_stack_draw(Int32, Int32, Double, Double, Double, Double, Double, Int32, Double, Double) -> Unit
+
+pub fn sdk_stack_draw_lit(Int32, Int32, Double, Double, Double, Double, Double, Int32, Double, Double, Double, Double, Double, Double) -> Unit
+
+pub fn sdk_stack_draw_outlined(Int32, Int32, Int32, Double, Double, Double, Double, Double, Int32, Double, Double, Int32) -> Unit
+
+pub fn sdk_stack_draw_reveal(Int32, Int32, Double, Double, Double, Double, Double, Int32, Double, Double, Double, Double) -> Unit
+
+pub fn sdk_stack_draw_tilt(Int32, Int32, Double, Double, Double, Double, Double, Int32, Double, Double, Double, Double) -> Unit
+
+pub fn sdk_stack_draw_tilt_outlined(Int32, Int32, Int32, Double, Double, Double, Double, Double, Int32, Double, Double, Double, Double, Int32) -> Unit
+
+pub fn sdk_stack_get(Int32, Int32, Int32, Int32) -> Int32
+
+pub fn sdk_stack_get_emissive(Int32, Int32, Int32, Int32) -> Int32
+
+pub fn sdk_stack_get_normal(Int32, Int32, Int32, Int32) -> Int32
+
+pub fn sdk_stack_height(Int32) -> Int32
+
+pub fn sdk_stack_new(Int32, Int32, Int32) -> Int32
+
+pub fn sdk_stack_pixels(Int32) -> FixedArray[Int32]
+
+pub fn sdk_stack_set(Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_stack_set_emissive(Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_stack_slice_ellipse(Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_stack_width(Int32) -> Int32
+
+pub fn sdk_surface_blit_mode(Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_surface_circle(Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_surface_clear(Int32, Int32) -> Unit
+
+pub fn sdk_surface_destroy(Int32) -> Unit
+
+pub fn sdk_surface_dither_rect(Int32, Int32, Int32, Int32, Int32, Int32, Double) -> Unit
+
+pub fn sdk_surface_ellipse(Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_surface_fill_rect(Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_surface_fill_rect_mode(Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_surface_flood_fill(Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_surface_get_pixel(Int32, Int32, Int32) -> Int32
+
+pub fn sdk_surface_height(Int32) -> Int32
+
+pub fn sdk_surface_line(Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_surface_new(Int32, Int32) -> Int32
+
+pub fn sdk_surface_outline(Int32, Int32) -> Unit
+
+pub fn sdk_surface_pixels(Int32) -> FixedArray[Int32]
+
+pub fn sdk_surface_points() -> FixedArray[Int32]
+
+pub fn sdk_surface_polygon(Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_surface_reset_clip(Int32) -> Unit
+
+pub fn sdk_surface_set_clip(Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_surface_set_pixel(Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_surface_set_pixel_mode(Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_surface_stroke_rect(Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn sdk_surface_width(Int32) -> Int32
+
+pub fn slice_box(Int32, Int32, Int32, FixedArray[Int32]) -> SliceStack
+
+pub fn slice_column(Int32, Int32, FixedArray[Int32]) -> SliceStack
+
+pub fn slice_cone(Int32, Int32, FixedArray[Int32]) -> SliceStack
+
+pub fn slice_sheet(Sprite2D, Int32, Int32) -> FixedArray[Sprite2D]
+
+pub fn slice_sphere(Int32, Int32, FixedArray[Int32], Int32) -> SliceStack
+
+pub fn slice_torus(Int32, Int32, Double, Double, FixedArray[Int32]) -> SliceStack
+
+pub fn snapshot_equal(Snapshot, Snapshot) -> Bool
+
+pub fn snapshot_surface(Surface) -> Snapshot
+
+pub fn stack_from_slice_sprites(FixedArray[Sprite2D]) -> SliceStack
+
+pub fn stamp_pattern(Surface, PatternBrush, Int32, Int32, Int32) -> Unit
+
+pub fn stroke_pattern_line(Surface, PatternBrush, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn stroke_rect(Surface, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn text_width(String, Int32) -> Int32
+
+pub fn with_alpha(Int32, Int32) -> Int32
+
+// Errors
+
+// Types and methods
+pub struct AnimTrack {
+  name : String
+  durations : FixedArray[Double]
+  loop_mode : Int32
+  events : FixedArray[FrameEvent]
+  mut index : Int32
+  mut frame_time : Double
+  mut direction : Int32
+  mut playing : Bool
+  mut done : Bool
+  mut speed : Double
+}
+pub fn AnimTrack::new(String, FixedArray[Double], Int32, FixedArray[FrameEvent]) -> Self
+pub fn AnimTrack::pause(Self) -> Unit
+pub fn AnimTrack::play(Self) -> Unit
+pub fn AnimTrack::reset(Self) -> Unit
+pub fn AnimTrack::set_speed(Self, Double) -> Unit
+
+pub struct Animation {
+  durations : FixedArray[Double]
+  mut loop_mode : Int32
+  mut index : Int32
+  mut frame_time : Double
+  mut direction : Int32
+  mut playing : Bool
+  mut done : Bool
+  mut speed : Double
+}
+pub fn Animation::advance(Self, Double) -> Unit
+pub fn Animation::frame_count(Self) -> Int32
+pub fn Animation::new(FixedArray[Double], Int32) -> Self
+pub fn Animation::pause(Self) -> Unit
+pub fn Animation::play(Self) -> Unit
+pub fn Animation::reset(Self) -> Unit
+pub fn Animation::set_loop_mode(Self, Int32) -> Unit
+pub fn Animation::set_speed(Self, Double) -> Unit
+pub fn Animation::step(Self, Int32) -> Unit
+pub fn Animation::total_duration(Self) -> Double
+
+pub struct DslBackdropOp {
+  kind : Int32
+  mut parallax : Double
+  mut color : String
+  mut color2 : String
+  mut x : DslExpr
+  mut y : DslExpr
+  mut w : DslExpr
+  mut h : DslExpr
+  mut x2 : DslExpr
+  mut y2 : DslExpr
+  mut rx : DslExpr
+  mut ry : DslExpr
+  mut alpha : DslExpr
+  mut text : String
+  points : Array[DslExpr]
+  mut count : Int32
+  mut seed : Int32
+  mut speed : DslExpr
+  mut style : Int32
+  mut scale : Int32
+  mut thick : Double
+  line : Int32
+  col : Int32
+}
+pub fn DslBackdropOp::blank(Int32, Int32, Int32) -> Self
+
+pub struct DslCameraDef {
+  mut mode : String
+  mut origin_x : DslExpr
+  mut origin_y : DslExpr
+  mut yaw : DslExpr
+  mut elevation : DslExpr
+  mut zoom : DslExpr
+  mut target_x : DslExpr
+  mut target_y : DslExpr
+}
+pub fn DslCameraDef::default() -> Self
+
+pub struct DslClipDef {
+  name : String
+  frames : Array[String]
+  durations : Array[Double]
+  mut loop_mode : Int32
+  line : Int32
+  col : Int32
+}
+pub fn DslClipDef::blank(String, Int32, Int32) -> Self
+
+pub struct DslColorDef {
+  name : String
+  color : Int32
+}
+
+pub struct DslDocument {
+  palettes : Array[DslPaletteDef]
+  sprites : Array[DslSpriteDef]
+  materials : Array[DslNamedMaterial]
+  models : Array[DslModelDef]
+  rigs : Array[DslRigDef]
+  clips : Array[DslClipDef]
+  scenes : Array[DslSceneDef]
+}
+pub fn DslDocument::new() -> Self
+
+pub struct DslEntityDef {
+  name : String
+  mut model : String
+  mut sprite : String
+  mut clip : String
+  mut rig : String
+  mut x : DslExpr
+  mut y : DslExpr
+  mut z : DslExpr
+  mut yaw : DslExpr
+  mut pitch : DslExpr
+  mut roll : DslExpr
+  mut sway_x : DslExpr
+  mut sway_phase : DslExpr
+  mut scale : DslExpr
+  mut spacing : DslExpr
+  mut shadow : DslExpr
+  mut shadow_alpha : DslExpr
+  mut sort_bias : DslExpr
+  mut lit : Bool
+  mut outlined : Bool
+  mut outline_key : String
+  mut flip_x : Bool
+  mut material_ref : String
+  material : DslMaterial
+  mut material_custom : Bool
+  line : Int32
+  col : Int32
+}
+pub fn DslEntityDef::blank(String, Int32, Int32) -> Self
+
+pub struct DslError {
+  line : Int32
+  col : Int32
+  message : String
+}
+pub fn DslError::new(Int32, Int32, String) -> Self
+pub fn DslError::text(Self) -> String
+
+pub struct DslEventDef {
+  frame : Int32
+  name : String
+  value : Int32
+}
+
+pub enum DslExpr {
+  DslNum(Double)
+  DslVar(String)
+  DslBin(Int32, DslExpr, DslExpr)
+  DslCall(String, FixedArray[DslExpr])
+}
+
+pub struct DslLightDef {
+  mut x : Double
+  mut y : Double
+  mut z : Double
+  mut ambient : Double
+}
+pub fn DslLightDef::default() -> Self
+
+pub struct DslMaterial {
+  mut specular : Double
+  mut shine : Double
+  mut rim : Double
+  mut bands : Int32
+}
+pub fn DslMaterial::new(Double, Double, Double, Int32) -> Self
+pub fn DslMaterial::none() -> Self
+
+pub struct DslModelDef {
+  name : String
+  mut kind : Int32
+  slices : Array[String]
+  mut carve_top : String
+  mut carve_side : String
+  mut carve_front : String
+  mut carve_back : String
+  mut shape_size : Int32
+  mut shape_count : Int32
+  mut shape_w : Int32
+  mut shape_h : Int32
+  mut shape_major : Double
+  mut shape_minor : Double
+  mut shape_colors : Array[String]
+  mut shape_style : Int32
+  mut normals : Bool
+  mut emissive_mode : Int32
+  mut emissive_color : String
+  mut emissive_strength : Int32
+  mut material_ref : String
+  material : DslMaterial
+  line : Int32
+  col : Int32
+}
+pub fn DslModelDef::blank(String, Int32, Int32) -> Self
+
+pub struct DslNamedMaterial {
+  name : String
+  material : DslMaterial
+}
+
+pub struct DslPaletteDef {
+  name : String
+  colors : Array[DslColorDef]
+}
+
+pub struct DslPhysBallDef {
+  mut entity : String
+  mut radius : Double
+  mut restitution : Double
+  mut vx : Double
+  mut vy : Double
+  mut vz : Double
+  line : Int32
+  col : Int32
+}
+pub fn DslPhysBallDef::blank(Int32, Int32) -> Self
+
+pub struct DslPhysicsDef {
+  mut gravity : Double
+  mut xmin : Double
+  mut xmax : Double
+  mut ymin : Double
+  mut ymax : Double
+  mut zmin : Double
+  mut zmax : Double
+  balls : Array[DslPhysBallDef]
+  line : Int32
+  col : Int32
+}
+pub fn DslPhysicsDef::default(Int32, Int32) -> Self
+
+pub struct DslRigDef {
+  name : String
+  parts : Array[DslRigPartDef]
+  line : Int32
+  col : Int32
+}
+
+pub struct DslRigPartDef {
+  mut name : String
+  mut model : String
+  mut parent : String
+  mut offset_x : Double
+  mut offset_y : Double
+  mut offset_z : Double
+  mut pivot_x : Double
+  mut pivot_y : Double
+  mut yaw : DslExpr
+  line : Int32
+  col : Int32
+}
+pub fn DslRigPartDef::blank(Int32, Int32) -> Self
+
+pub struct DslSceneDef {
+  name : String
+  mut width : Int32
+  mut height : Int32
+  mut space : Int32
+  mut palette : String
+  camera : DslCameraDef
+  light : DslLightDef
+  backdrops : Array[DslBackdropOp]
+  entities : Array[DslEntityDef]
+  tracks : Array[DslTrackDef]
+  mut physics : DslPhysicsDef?
+  line : Int32
+  col : Int32
+}
+pub fn DslSceneDef::blank(String, Int32, Int32) -> Self
+
+pub struct DslSpriteDef {
+  name : String
+  palette : String
+  rows : Array[String]
+  line : Int32
+  col : Int32
+}
+
+pub struct DslTrackDef {
+  target : String
+  events : Array[DslEventDef]
+  line : Int32
+  col : Int32
+}
+
+pub struct FourViews {
+  top : Sprite2D
+  side : Sprite2D
+  front : Sprite2D
+  back : Sprite2D
+}
+
+pub struct FrameEvent {
+  frame : Int32
+  name : String
+  value : Int32
+}
+pub fn FrameEvent::new(Int32, String, Int32) -> Self
+
+pub struct OrbitCamera {
+  mut yaw : Double
+  mut elevation : Double
+  mut zoom : Double
+  mut origin_x : Double
+  mut origin_y : Double
+  mut target_x : Double
+  mut target_y : Double
+}
+pub fn OrbitCamera::new(Double, Double, Double, Double, Double) -> Self
+pub fn OrbitCamera::project(Self, Double, Double, Double) -> ProjectedPoint
+pub fn OrbitCamera::set_orbit(Self, Double, Double) -> Unit
+pub fn OrbitCamera::set_origin(Self, Double, Double) -> Unit
+pub fn OrbitCamera::set_target(Self, Double, Double) -> Unit
+pub fn OrbitCamera::set_zoom(Self, Double) -> Unit
+
+pub struct PaletteMap {
+  from : FixedArray[Int32]
+  to : FixedArray[Int32]
+}
+pub fn PaletteMap::apply_sprite(Self, Sprite2D) -> Unit
+pub fn PaletteMap::apply_surface(Self, Surface) -> Unit
+pub fn PaletteMap::map_color(Self, Int32) -> Int32
+pub fn PaletteMap::new(FixedArray[Int32], FixedArray[Int32]) -> Self
+
+pub struct PatternBrush {
+  tile : Sprite2D
+}
+pub fn PatternBrush::color_at(Self, Int32, Int32) -> Int32
+pub fn PatternBrush::from_surface(Surface) -> Self
+pub fn PatternBrush::new(Sprite2D) -> Self
+
+pub struct PhysBall {
+  mut x : Double
+  mut y : Double
+  mut z : Double
+  mut vx : Double
+  mut vy : Double
+  mut vz : Double
+  r : Double
+  restitution : Double
+}
+pub fn PhysBall::clamp_inside(Self, Double, Double, Double, Double, Double, Double) -> Unit
+pub fn PhysBall::new(Double, Double, Double, Double, Double) -> Self
+pub fn PhysBall::set_velocity(Self, Double, Double, Double) -> Unit
+pub fn PhysBall::speed(Self) -> Double
+
+pub struct PhysicsWorld {
+  balls : Array[PhysBall]
+  xmin : Double
+  xmax : Double
+  ymin : Double
+  ymax : Double
+  zmin : Double
+  zmax : Double
+  gravity : Double
+  mut ticks : Int32
+}
+pub fn PhysicsWorld::add(Self, PhysBall) -> Int32
+pub fn PhysicsWorld::ball_count(Self) -> Int32
+pub fn PhysicsWorld::new(Double, Double, Double, Double, Double, Double, Double) -> Self
+pub fn PhysicsWorld::step(Self, Double) -> Unit
+pub fn PhysicsWorld::tick_count(Self) -> Int32
+
+pub struct ProjectedPoint {
+  x : Double
+  y : Double
+  depth : Double
+}
+
+pub struct Rig {
+  parts : FixedArray[RigPart]
+}
+pub fn Rig::clone(Self) -> Self
+pub fn Rig::new(FixedArray[RigPart]) -> Self
+pub fn Rig::part_count(Self) -> Int32
+pub fn Rig::set_yaw(Self, Int32, Double) -> Unit
+
+pub struct RigPart {
+  stack : SliceStack
+  parent : Int32
+  offset_x : Double
+  offset_y : Double
+  offset_z : Double
+  pivot_x : Double
+  pivot_y : Double
+  mut yaw : Double
+  mut material : StackMaterial
+}
+pub fn RigPart::get_material(Self) -> StackMaterial
+pub fn RigPart::new(SliceStack, Int32, Double, Double, Double, Double, Double, Double) -> Self
+pub fn RigPart::set_material(Self, StackMaterial) -> Unit
+pub fn RigPart::set_yaw(Self, Double) -> Unit
+
+pub struct SliceStack {
+  width : Int32
+  height : Int32
+  count : Int32
+  data : FixedArray[Int32]
+  mut normals : FixedArray[Int32]?
+  mut emissive : FixedArray[Int32]?
+}
+pub fn SliceStack::build_normals(Self) -> Unit
+pub fn SliceStack::get(Self, Int32, Int32, Int32) -> Int32
+pub fn SliceStack::get_emissive(Self, Int32, Int32, Int32) -> Int32
+pub fn SliceStack::get_normal(Self, Int32, Int32, Int32) -> Int32
+pub fn SliceStack::new(Int32, Int32, Int32) -> Self
+pub fn SliceStack::paint(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn SliceStack::set(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn SliceStack::set_emissive(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn SliceStack::slice_ellipse(Self, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+
+pub struct Snapshot {
+  width : Int32
+  height : Int32
+  clip_x : Int32
+  clip_y : Int32
+  clip_w : Int32
+  clip_h : Int32
+  pixels : FixedArray[Int32]
+}
+
+pub struct Sprite2D {
+  width : Int32
+  height : Int32
+  pixels : FixedArray[Int32]
+}
+pub fn Sprite2D::from_surface(Surface) -> Self
+pub fn Sprite2D::get(Self, Int32, Int32) -> Int32
+pub fn Sprite2D::new(Int32, Int32) -> Self
+pub fn Sprite2D::set(Self, Int32, Int32, Int32) -> Unit
+
+pub struct StackClip {
+  frames : FixedArray[SliceStack]
+  durations : FixedArray[Double]
+  loop_mode : Int32
+}
+pub fn StackClip::frame_at(Self, Double) -> SliceStack
+pub fn StackClip::frame_count(Self) -> Int32
+pub fn StackClip::index_at(Self, Double) -> Int32
+pub fn StackClip::new(FixedArray[SliceStack], FixedArray[Double], Int32) -> Self
+
+pub struct StackLight {
+  x : Double
+  y : Double
+  z : Double
+  ambient : Double
+}
+
+pub struct StackMaterial {
+  specular : Double
+  shininess : Double
+  rim : Double
+  bands : Int32
+}
+pub fn StackMaterial::new(Double, Double, Double, Int32) -> Self
+pub fn StackMaterial::none() -> Self
+
+pub struct Stage {
+  entities : Array[StageEntity]
+  light : StackLight
+  order : FixedArray[Int32]
+  keys : FixedArray[Double]
+  drawn : FixedArray[Bool]
+}
+pub fn Stage::add(Self, StageEntity) -> Int32
+pub fn Stage::count(Self) -> Int32
+pub fn Stage::new(StackLight) -> Self
+pub fn Stage::set_material(Self, Int32, StackMaterial) -> Unit
+pub fn Stage::set_pitch_roll(Self, Int32, Double, Double) -> Unit
+pub fn Stage::set_pos(Self, Int32, Double, Double, Double) -> Unit
+pub fn Stage::set_rig(Self, Int32, Rig) -> Unit
+pub fn Stage::set_rig_part_yaw(Self, Int32, Int32, Double) -> Unit
+pub fn Stage::set_scale(Self, Int32, Int32, Double) -> Unit
+pub fn Stage::set_shadow(Self, Int32, Double, Int32) -> Unit
+pub fn Stage::set_sort_bias(Self, Int32, Double) -> Unit
+pub fn Stage::set_sway(Self, Int32, Double, Double) -> Unit
+pub fn Stage::set_visible(Self, Int32, Bool) -> Unit
+pub fn Stage::set_yaw(Self, Int32, Double) -> Unit
+
+pub struct StageEntity {
+  frames : FixedArray[SliceStack]
+  durations : FixedArray[Double]
+  loop_mode : Int32
+  mut billboard_frames : FixedArray[Sprite2D]?
+  mut billboard_durations : FixedArray[Double]
+  mut billboard_loop : Int32
+  mut rig : Rig?
+  mut x : Double
+  mut y : Double
+  mut z : Double
+  mut yaw : Double
+  mut pitch : Double
+  mut roll : Double
+  mut scale : Int32
+  mut spacing : Double
+  mut sway_x : Double
+  mut sway_phase : Double
+  mut outlined : Bool
+  mut lit : Bool
+  mut material : StackMaterial
+  mut shadow_radius : Double
+  mut shadow_alpha : Int32
+  mut visible : Bool
+  mut sort_bias : Double
+}
+pub fn StageEntity::current_stack(Self, Double) -> SliceStack
+pub fn StageEntity::from_clip(StackClip) -> Self
+pub fn StageEntity::from_rig(Rig) -> Self
+pub fn StageEntity::from_sprite(Sprite2D) -> Self
+pub fn StageEntity::from_sprite_clip(FixedArray[Sprite2D], FixedArray[Double], Int32) -> Self
+pub fn StageEntity::new(SliceStack) -> Self
+pub fn StageEntity::set_lit(Self, Bool) -> Unit
+pub fn StageEntity::set_material(Self, StackMaterial) -> Unit
+pub fn StageEntity::set_outlined(Self, Bool) -> Unit
+pub fn StageEntity::set_pos(Self, Double, Double, Double) -> Unit
+pub fn StageEntity::set_scale(Self, Int32, Double) -> Unit
+pub fn StageEntity::set_shadow(Self, Double, Int32) -> Unit
+pub fn StageEntity::set_sort_bias(Self, Double) -> Unit
+pub fn StageEntity::set_sprite_clip(Self, FixedArray[Sprite2D], FixedArray[Double], Int32) -> Unit
+pub fn StageEntity::set_sway(Self, Double, Double) -> Unit
+pub fn StageEntity::set_tilt(Self, Double, Double) -> Unit
+pub fn StageEntity::set_yaw(Self, Double) -> Unit
+
+pub struct Surface {
+  width : Int32
+  height : Int32
+  pixels : FixedArray[Int32]
+  mut clip_x : Int32
+  mut clip_y : Int32
+  mut clip_w : Int32
+  mut clip_h : Int32
+}
+pub fn Surface::clear(Self, Int32) -> Unit
+pub fn Surface::fill_rect(Self, Int32, Int32, Int32, Int32, Int32) -> Unit
+pub fn Surface::fill_rect_mode(Self, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+pub fn Surface::get_pixel(Self, Int32, Int32) -> Int32
+pub fn Surface::in_clip(Self, Int32, Int32) -> Bool
+pub fn Surface::new(Int32, Int32) -> Self
+pub fn Surface::reset_clip(Self) -> Unit
+pub fn Surface::set_clip(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn Surface::set_opaque(Self, Int32, Int32, Int32) -> Unit
+pub fn Surface::set_pixel(Self, Int32, Int32, Int32) -> Unit
+pub fn Surface::set_pixel_mode(Self, Int32, Int32, Int32, Int32) -> Unit
+
+pub struct Timeline {
+  tracks : Array[AnimTrack]
+  callbacks : Array[(String, String, Int32) -> Unit]
+  events : Array[TriggeredEvent]
+  mut speed : Double
+  mut playing : Bool
+}
+pub fn Timeline::add_track(Self, AnimTrack) -> Int32
+pub fn Timeline::advance(Self, Double) -> Unit
+pub fn Timeline::frame_time(Self, Int32) -> Double
+pub fn Timeline::index(Self, Int32) -> Int32
+pub fn Timeline::new() -> Self
+pub fn Timeline::on_event(Self, (String, String, Int32) -> Unit) -> Unit
+pub fn Timeline::pause(Self) -> Unit
+pub fn Timeline::play(Self) -> Unit
+pub fn Timeline::reset(Self) -> Unit
+pub fn Timeline::set_speed(Self, Double) -> Unit
+pub fn Timeline::set_track_speed(Self, Int32, Double) -> Unit
+pub fn Timeline::take_events(Self) -> Array[TriggeredEvent]
+pub fn Timeline::track_count(Self) -> Int32
+
+pub struct TriggeredEvent {
+  track : String
+  name : String
+  value : Int32
+  frame : Int32
+}
+
+// Type aliases
+
+// Traits

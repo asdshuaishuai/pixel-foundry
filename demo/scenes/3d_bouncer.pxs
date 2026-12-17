@@ -1,0 +1,76 @@
+// Pixel Foundry .pxs sample — classic 3D fixed-step physics arena:
+// 8 sprite-slice balls with distinct materials bounce, collide and rest inside
+// a world-space box stepped at 60 Hz (PhysicsWorld), rendered through Stage.
+palette theme {
+  ink #1a1c2c  dark #333c57  slate #566c86  steel #94b0c2  white #f4f4f4
+  navy #29346f  blue #3b5dc9  teal #25797f  cyan #41a6f6  ice #73eff7
+  plum #5d275d  red #b13e53  orange #ef7d57  yellow #ffcd75
+  lime #a7f070  green #38b764  bg0 #101426  bg1 #242d44  pool #1a2440
+}
+
+model ball_red {
+  sphere size=9 slices=9 colors=(red,orange,yellow,white) style=metal
+  normals
+  material specular=0.4 shine=12 rim=0.15 bands=0
+}
+
+model ball_blue {
+  sphere size=9 slices=9 colors=(navy,blue,cyan,ice) style=dielectric
+  normals
+  material specular=0.3 shine=9 rim=0.12 bands=0
+}
+
+model ball_green {
+  sphere size=7 slices=7 colors=(green,lime,yellow,white) style=smooth
+  normals
+  material specular=0.28 shine=8 rim=0.15 bands=0
+}
+
+model ball_gold {
+  sphere size=7 slices=7 colors=(orange,yellow,white,white) style=metal
+  normals
+  material specular=0.45 shine=14 rim=0.15 bands=0
+}
+
+model ball_giant {
+  sphere size=11 slices=11 colors=(plum,red,orange,yellow) style=giant
+  normals
+  material specular=0.35 shine=10 rim=0.2 bands=3
+}
+
+model arena_floor {
+  box w=112 h=74 slices=3 colors=(ink,dark,slate,steel)
+  normals
+  material specular=0.12 shine=10 rim=0 bands=2
+}
+
+scene bouncer 320x180 space=3d {
+  camera orbit origin=160,116 yaw="0.30+0.16*sin(t*0.35)" elevation="0.68+0.025*sin(t*0.4)" zoom=1 target=0,0
+  light dir=(-0.35,-0.3,0.88) ambient=0.36
+  backdrop gradient from=bg0 to=bg1
+  backdrop ellipse cx=160 cy=122 rx=142 ry=52 color=pool alpha=255
+  backdrop ellipse cx=160 cy=123 rx=116 ry=42 color=slate alpha=42
+  backdrop text x=8 y=8 text="PIXEL FOUNDRY 3D" color=white scale=1
+  backdrop text x=8 y=20 text="60HZ PHYSICS  8 BALLS" color=steel scale=1
+  entity floor model=arena_floor at=(0,0,0) scale=2 spacing=1 sort_bias=-10000 shadow=0 outline=true
+  entity b0 model=ball_red at=(-36,-18,42) scale=2 spacing=0.82 shadow=0 outline=true yaw="t*0.7"
+  entity b1 model=ball_blue at=(32,-16,58) scale=2 spacing=0.82 shadow=0 outline=true yaw="t*0.6+1"
+  entity b2 model=ball_green at=(-6,-26,70) scale=2 spacing=0.82 shadow=0 outline=true yaw="t*0.8+2"
+  entity b3 model=ball_gold at=(22,18,34) scale=2 spacing=0.82 shadow=0 outline=true yaw="t*0.9+0.5"
+  entity b4 model=ball_giant at=(-22,16,64) scale=2 spacing=0.82 shadow=0 outline=true yaw="t*0.5+3"
+  entity b5 model=ball_green at=(44,22,24) scale=2 spacing=0.82 shadow=0 outline=true yaw="t*0.8+1.5"
+  entity b6 model=ball_gold at=(-44,24,30) scale=2 spacing=0.82 shadow=0 outline=true yaw="t*0.9+2.5"
+  entity b7 model=ball_red at=(4,2,80) scale=2 spacing=0.82 shadow=0 outline=true yaw="t*0.7+4"
+  physics {
+    gravity=120
+    bounds=(-56,56,-38,38,0,92)
+    ball entity=b0 radius=8 restitution=0.82 velocity=(18,12,6)
+    ball entity=b1 radius=8 restitution=0.82 velocity=(-16,10,12)
+    ball entity=b2 radius=6.5 restitution=0.8 velocity=(10,-10,4)
+    ball entity=b3 radius=6.5 restitution=0.8 velocity=(-12,-14,20)
+    ball entity=b4 radius=10 restitution=0.84 velocity=(8,12,10)
+    ball entity=b5 radius=6.5 restitution=0.8 velocity=(-20,-6,30)
+    ball entity=b6 radius=6.5 restitution=0.8 velocity=(22,4,24)
+    ball entity=b7 radius=8 restitution=0.82 velocity=(6,-6,0)
+  }
+}

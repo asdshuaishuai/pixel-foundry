@@ -1,0 +1,19 @@
+{
+  "name": "pixel-foundry-wasm",
+  "version": "0.1.0",
+  "description": "Pixel Foundry: z-slice sprite-stacking pixel-3D engine and sprite animation in MoonBit, compiled to WebAssembly.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./pixel_foundry.wasm": "./pixel_foundry.wasm"
+  },
+  "files": [
+    "index.js",
+    "pixel_foundry.wasm",
+    "README.md",
+    "index.d.ts"
+  ],
+  "license": "MIT",
+  "types": "./index.d.ts"
+}
