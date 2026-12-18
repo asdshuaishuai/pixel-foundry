@@ -345,6 +345,7 @@ pub struct DslBackdropOp {
   mut alpha : DslExpr
   mut text : String
   points : Array[DslExpr]
+  colors : Array[String]
   mut count : Int32
   mut seed : Int32
   mut speed : DslExpr
@@ -375,6 +376,7 @@ pub fn DslBackdropOp::blank(kind : Int32, line : Int32, col : Int32) -> DslBackd
     alpha: DslNum(255.0),
     text: "",
     points: [],
+    colors: [],
     count: 0,
     seed: 0,
     speed: dsl_zero(),

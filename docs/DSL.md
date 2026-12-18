@@ -208,7 +208,7 @@ light dir=(-0.42,-0.25,0.85) ambient=0.42
 
 | op | 字段 | 说明 |
 |---|---|---|
-| `gradient` | `from= to= [x= y= w= h=] [alpha=]` | 两色竖向渐变；缺省铺满整个场景 |
+| `gradient` | `from= to= [colors=(c1,c2,...)] [x= y= w= h=] [alpha=]` | 竖向渐变；支持两色 `from/to` 或多色 `colors=(...)`；缺省铺满整个场景 |
 | `stars` | `[count=48] [seed=0] [y_max=40%H] [speed=0] [color=white]` | 确定性伪随机星点，按 `lt*speed` 水平循环滚动、闪烁 |
 | `glow` | `cx= cy= rx= ry= color= [alpha=255]` | 6 层同心椭圆像素光晕 |
 | `ellipse` | `cx= cy= rx= ry= color= [alpha=255]` | 填充椭圆 |

@@ -162,9 +162,29 @@ fn dsl_render_backdrop(
     if w <= 0 || h <= 0 {
       return
     }
+    let stops : Array[Int32] = []
+    if op.colors.length() > 0 {
+      for i in 0..<op.colors.length() {
+        stops.push(dsl_scene_color(scene, op.colors[i], col))
+      }
+    } else {
+      stops.push(col)
+      stops.push(col2)
+    }
+    let stop_n = stops.length()
     for yy in 0..<h {
       let t = if h > 1 { yy.to_double() / (h - 1).to_double() } else { 0.0 }
-      surf.fill_rect(x, y + yy, w, 1, with_alpha(mix(col, col2, t), alpha))
+      let c = if stop_n <= 1 {
+        stops[0]
+      } else {
+        let pos = t * (stop_n - 1).to_double()
+        let idx = @math.floor(pos).to_int()
+        let i0 = if idx < 0 { 0 } else if idx >= stop_n - 1 { stop_n - 2 } else { idx }
+        let local = pos - i0.to_double()
+        let tt = if local < 0.0 { 0.0 } else if local > 1.0 { 1.0 } else { local }
+        mix(stops[i0], stops[i0 + 1], tt)
+      }
+      surf.fill_rect(x, y + yy, w, 1, with_alpha(c, alpha))
     }
   } else if op.kind == BD_STARS {
     let count = if op.count <= 0 { 48 } else { op.count }

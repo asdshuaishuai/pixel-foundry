@@ -90,5 +90,5 @@ node scripts/smoke.mjs         # 原生表面 + 句柄 SDK + .pxs 2d/2.5d/3d/phy
 
 - 不做 GPU / WebGPU / WebGL / 三角网格 / PBR 着色器 / 体积光追；不做其它 3D 引擎的章节或协议复刻。
 - 不做交互式编辑器/时间轴 GUI；DSL 是文本源。
-- 已在 DSL 中实现：`physics` 块、`rig` 层级绑定声明（part/parent/pivot/yaw 表达式，2.5D/3D）、背景操作 `clouds` / `water` / `rain` / `snow`（云带/水面/天气层）。
-- 后续可扩展 DSL：`particle` / `effect` 声明块、渐变色标、资源复用/导入、错误恢复多诊断、可选 Agent/CLI 预检。
+- 已在 DSL 中实现：`physics` 块、`rig` 层级绑定声明（part/parent/pivot/yaw 表达式，2.5D/3D）、背景操作 `clouds` / `water` / `rain` / `snow`（云带/水面/天气层）、`gradient colors=(...)` 多色渐变。
+- 后续可扩展 DSL：`particle` / `effect` 声明块、资源复用/导入、错误恢复多诊断、可选 Agent/CLI 预检。

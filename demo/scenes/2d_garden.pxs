@@ -88,7 +88,7 @@ clip coin_spin {
 }
 
 scene garden 320x180 space=2d {
-  backdrop gradient from=navy to=orange
+  backdrop gradient colors=(ink,navy,plum,orange)
   backdrop glow cx=250 cy=86 rx=44 ry=38 color=orange alpha=70
   backdrop glow cx=250 cy=86 rx=26 ry=24 color=yellow alpha=78
   backdrop ellipse cx=250 cy=86 rx=14 ry=14 color=yellow alpha=255

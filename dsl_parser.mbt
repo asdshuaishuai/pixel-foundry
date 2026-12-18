@@ -1129,6 +1129,19 @@ fn parse_backdrop_op(
         }
       }
       ignore(parser_expect(p, TOK_RPAREN, "')'"))
+    } else if key == "colors" {
+      ignore(parser_expect(p, TOK_LPAREN, "'('"))
+      if !parser_at(p, TOK_RPAREN) {
+        while true {
+          op.colors.push(parser_expect_color(p))
+          if parser_at(p, TOK_COMMA) {
+            ignore(parser_next(p))
+          } else {
+            break
+          }
+        }
+      }
+      ignore(parser_expect(p, TOK_RPAREN, "')'"))
     } else {
       parser_fail_here(p, "unknown backdrop field '" + key + "'")
     }

@@ -571,3 +571,28 @@ test "pxs backdrop rain/snow: parse, render, deterministic" {
     }
   }
 }
+
+///|
+test "pxs gradient: multi-stop colors list" {
+  let src =
+    #|palette p { r #ff0000 g #00ff00 b #0000ff }
+    #|scene s 1x5 space=2d {
+    #|  backdrop gradient colors=(r,g,b)
+    #|}
+    #|
+  match dsl_compile_source(src, 0, 0) {
+    Ok(scene) => {
+      dsl_render_scene(scene, 0.0)
+      assert_eq(scene.surface.get_pixel(0, 0), rgb(255, 0, 0))
+      assert_eq(scene.surface.get_pixel(0, 2), rgb(0, 255, 0))
+      assert_eq(scene.surface.get_pixel(0, 4), rgb(0, 0, 255))
+      // midpoint between red and green
+      let mid = scene.surface.get_pixel(0, 1)
+      assert_true(red_of(mid) > 100 && green_of(mid) > 100 && blue_of(mid) == 0)
+    }
+    Err(e) => {
+      assert_true(false)
+      ignore(e)
+    }
+  }
+}
