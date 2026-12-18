@@ -220,6 +220,8 @@ light dir=(-0.42,-0.25,0.85) ambient=0.42
 | `pattern` | `kind=checker\|stripes\|brick x= y= w= h= color= color2= [alpha=255] [scale=8] [speed=0]` | 程序化瓦片填充（`scale`=瓦片像素尺寸，`speed`=像素/秒偏移） |
 | `clouds` | `[x= y= w= h=] color= [color2=] [count=5] [seed=0] [speed=0] [amp=8] [scale=14] [alpha=255]` | 程序化滚动云带：正弦叠加轮廓 + 确定性抖动，`speed` 水平滚动，`amp/scale` 控制起伏与厚度，`color2` 为云底阴影色 |
 | `water` | `[x= y= w= h=] color= [color2=] [speed=0] [amp=2] [step=6] [seed=0] [alpha=255]` | 程序化像素水面：竖向渐变底色 + 正弦波纹高光行 + 少量闪烁，`color2` 为高光色，`step` 为波纹行距 |
+| `rain` | `[x= y= w= h=] color= [count=90] [speed=90] [amp=18] [step=3] [seed=0] [alpha=180]` | 确定性雨滴：按 seed/hash 分布，`speed` 下落速度，`amp` 风向漂移，`step` 雨丝长度 |
+| `snow` | `[x= y= w= h=] color= [count=70] [speed=18] [amp=0] [step=1] [seed=0] [alpha=220]` | 确定性飘雪：正弦摆动下落，`speed` 下落速度，`amp` 横向漂移，`step>1` 画成小圆点 |
 
 颜色可以引用 palette 键或 `#rrggbb`。`alpha` 为 0..255。
 

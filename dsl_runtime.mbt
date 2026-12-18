@@ -257,6 +257,129 @@ fn dsl_render_backdrop(
     dsl_draw_clouds(scene, op, lt, col, alpha)
   } else if op.kind == BD_WATER {
     dsl_draw_water(scene, op, lt, col, col2, alpha)
+  } else if op.kind == BD_RAIN {
+    dsl_draw_rain(scene, op, lt, col, alpha)
+  } else if op.kind == BD_SNOW {
+    dsl_draw_snow(scene, op, lt, col, alpha)
+  }
+}
+
+///|
+fn dsl_draw_rain(
+  scene : DslScene,
+  op : DslBackdropOp,
+  lt : Double,
+  col : Int32,
+  alpha : Int32,
+) -> Unit {
+  let surf = scene.surface
+  let x = round_int(dsl_eval_tick(op.x, lt))
+  let y = round_int(dsl_eval_tick(op.y, lt))
+  let mut w = round_int(dsl_eval_tick(op.w, lt))
+  let mut h = round_int(dsl_eval_tick(op.h, lt))
+  let x0 = if w <= 0 { 0 } else { x }
+  let y0 = if h <= 0 { 0 } else { y }
+  if w <= 0 { w = surf.width }
+  if h <= 0 { h = surf.height }
+  let x1 = if x0 + w > surf.width { surf.width } else { x0 + w }
+  let y1 = if y0 + h > surf.height { surf.height } else { y0 + h }
+  if alpha <= 0 || x1 <= x0 || y1 <= y0 {
+    return
+  }
+  let mut count = op.count
+  if count <= 0 { count = 90 }
+  let mut speed = dsl_eval_tick(op.speed, lt)
+  if speed <= 0.0 { speed = 90.0 }
+  let mut wind = dsl_eval_tick(op.amp, lt)
+  if wind == 0.0 { wind = 18.0 }
+  let mut slen = round_int(dsl_eval_tick(op.step, lt))
+  if slen <= 0 { slen = 3 }
+  let seed = op.seed
+  let wf = (x1 - x0).to_double()
+  let hf = (y1 - y0).to_double()
+  let mut i = 0
+  while i < count {
+    let hx = showcase_hash(i, seed, 1)
+    let hy = showcase_hash(i, seed + 7, 2)
+    let hr = showcase_hash(i, seed + 13, 3)
+    let jitter = (hr - 0.5) * 10.0
+    let mut px = x0.to_double() + hx * wf + lt * (wind + jitter)
+    px = x0.to_double() + (px - x0.to_double()) - @math.floor((px - x0.to_double()) / wf) * wf
+    let mut py = y0.to_double() + hy * hf + lt * (speed + hr * 35.0)
+    py = y0.to_double() + (py - y0.to_double()) - @math.floor((py - y0.to_double()) / hf) * hf
+    let ix = round_int(px)
+    let iy = round_int(py)
+    let drift = if wind >= 0.0 { 1 } else { -1 }
+    let a = round_int(alpha.to_double() * (0.45 + 0.55 * (1.0 - hr * 0.5)))
+    let c = with_alpha(col, if a > 255 { 255 } else if a < 0 { 0 } else { a })
+    let mut k = 0
+    while k < slen {
+      let yy = iy + k
+      let xx = ix + (k * drift) / 2
+      if xx >= x0 && xx < x1 && yy >= y0 && yy < y1 {
+        surf.set_pixel(xx, yy, c)
+      }
+      k += 1
+    }
+    i += 1
+  }
+}
+
+///|
+fn dsl_draw_snow(
+  scene : DslScene,
+  op : DslBackdropOp,
+  lt : Double,
+  col : Int32,
+  alpha : Int32,
+) -> Unit {
+  let surf = scene.surface
+  let x = round_int(dsl_eval_tick(op.x, lt))
+  let y = round_int(dsl_eval_tick(op.y, lt))
+  let mut w = round_int(dsl_eval_tick(op.w, lt))
+  let mut h = round_int(dsl_eval_tick(op.h, lt))
+  let x0 = if w <= 0 { 0 } else { x }
+  let y0 = if h <= 0 { 0 } else { y }
+  if w <= 0 { w = surf.width }
+  if h <= 0 { h = surf.height }
+  let x1 = if x0 + w > surf.width { surf.width } else { x0 + w }
+  let y1 = if y0 + h > surf.height { surf.height } else { y0 + h }
+  if alpha <= 0 || x1 <= x0 || y1 <= y0 {
+    return
+  }
+  let mut count = op.count
+  if count <= 0 { count = 70 }
+  let mut speed = dsl_eval_tick(op.speed, lt)
+  if speed <= 0.0 { speed = 18.0 }
+  let drift = dsl_eval_tick(op.amp, lt)
+  let mut size = round_int(dsl_eval_tick(op.step, lt))
+  if size <= 0 { size = 1 }
+  let seed = op.seed
+  let wf = (x1 - x0).to_double()
+  let hf = (y1 - y0).to_double()
+  let mut i = 0
+  while i < count {
+    let hx = showcase_hash(i, seed, 21)
+    let hy = showcase_hash(i, seed + 9, 22)
+    let hr = showcase_hash(i, seed + 17, 23)
+    let sway = @math.sin(lt * (0.6 + hr * 0.8) + i.to_double() * 0.7) * (4.0 + drift * 0.3)
+    let mut px = x0.to_double() + hx * wf + sway + lt * drift * 0.2
+    px = x0.to_double() + (px - x0.to_double()) - @math.floor((px - x0.to_double()) / wf) * wf
+    let mut py = y0.to_double() + hy * hf + lt * (speed * (0.55 + hr * 0.7))
+    py = y0.to_double() + (py - y0.to_double()) - @math.floor((py - y0.to_double()) / hf) * hf
+    let ix = round_int(px)
+    let iy = round_int(py)
+    let a = round_int(alpha.to_double() * (0.55 + 0.45 * (1.0 - hr * 0.35)))
+    let c = with_alpha(col, if a > 255 { 255 } else if a < 0 { 0 } else { a })
+    if size <= 1 {
+      if ix >= x0 && ix < x1 && iy >= y0 && iy < y1 {
+        surf.set_pixel(ix, iy, c)
+      }
+    } else {
+      let r = if size / 2 < 1 { 1 } else { size / 2 }
+      draw_ellipse(surf, ix, iy, r, r, c, true)
+    }
+    i += 1
   }
 }
 

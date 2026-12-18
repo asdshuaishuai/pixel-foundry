@@ -534,3 +534,40 @@ test "pxs backdrop clouds/water: parse, render, deterministic" {
     }
   }
 }
+
+///|
+test "pxs backdrop rain/snow: parse, render, deterministic" {
+  let src =
+    #|palette p { ink #1a1c2c sky #29346f rain #94b0c2 snow #f4f4f4 }
+    #|scene s 64x48 space=2d {
+    #|  backdrop gradient from=ink to=sky
+    #|  backdrop rain count=80 speed=90 amp=20 step=3 color=rain alpha=180
+    #|  backdrop snow count=40 speed=18 amp=10 step=1 color=snow alpha=220
+    #|}
+    #|
+  match dsl_compile_source(src, 0, 0) {
+    Ok(scene) => {
+      dsl_render_scene(scene, 0.5)
+      let mut bright = 0
+      for y in 0..<48 {
+        for x in 0..<64 {
+          let px = scene.surface.get_pixel(x, y)
+          let luma = red_of(px) + green_of(px) + blue_of(px)
+          if luma > 220 {
+            bright += 1
+          }
+        }
+      }
+      assert_true(bright > 20)
+      dsl_render_scene(scene, 1.25)
+      let p1 = scene.surface.get_pixel(10, 10)
+      dsl_render_scene(scene, 1.25)
+      let p2 = scene.surface.get_pixel(10, 10)
+      assert_eq(p1, p2)
+    }
+    Err(e) => {
+      assert_true(false)
+      ignore(e)
+    }
+  }
+}

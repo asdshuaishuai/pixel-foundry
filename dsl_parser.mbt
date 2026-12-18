@@ -1052,6 +1052,10 @@ fn parse_backdrop_op(
     BD_CLOUDS
   } else if opname == "water" {
     BD_WATER
+  } else if opname == "rain" {
+    BD_RAIN
+  } else if opname == "snow" {
+    BD_SNOW
   } else {
     parser_fail(p, line, col, "unknown backdrop operation '" + opname + "'")
     BD_RECT

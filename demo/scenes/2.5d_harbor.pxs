@@ -159,6 +159,7 @@ scene harbor 320x180 space=2.5d {
   backdrop glow cx=252 cy=54 rx=24 ry=22 color=yellow alpha=78
   backdrop ellipse cx=252 cy=54 rx=12 ry=12 color=yellow alpha=255
   backdrop stars count=36 seed=5 y_max=48 color=ice speed=0
+  backdrop rain count=70 speed=95 amp=18 step=3 color=steel alpha=90
   layer far parallax=0.3 {
     backdrop glow cx="40+t*7" cy=50 rx=30 ry=9 color=plum alpha=95
     backdrop glow cx="150+t*7" cy=42 rx=36 ry=10 color=plum alpha=85

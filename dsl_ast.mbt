@@ -314,6 +314,12 @@ pub const BD_CLOUDS : Int32 = 10
 pub const BD_WATER : Int32 = 11
 
 ///|
+pub const BD_RAIN : Int32 = 12
+
+///|
+pub const BD_SNOW : Int32 = 13
+
+///|
 pub const PATTERN_CHECKER : Int32 = 0
 
 ///|
