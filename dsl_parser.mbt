@@ -1048,6 +1048,10 @@ fn parse_backdrop_op(
     BD_PATTERN
   } else if opname == "event_text" {
     BD_EVENT_TEXT
+  } else if opname == "clouds" {
+    BD_CLOUDS
+  } else if opname == "water" {
+    BD_WATER
   } else {
     parser_fail(p, line, col, "unknown backdrop operation '" + opname + "'")
     BD_RECT
@@ -1101,6 +1105,10 @@ fn parse_backdrop_op(
       op.speed = parser_parse_expr_value(p)
     } else if key == "thick" || key == "thickness" {
       op.thick = parser_parse_number(p)
+    } else if key == "amp" || key == "amplitude" {
+      op.amp = parser_parse_expr_value(p)
+    } else if key == "step" || key == "gap" {
+      op.step = parser_parse_expr_value(p)
     } else if key == "kind" {
       let name = parser_expect_ident(p, "checker|stripes|brick")
       op.style = parse_pattern_style(p, name)

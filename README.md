@@ -74,7 +74,7 @@ scene demo 160x90 space=2d {
 
 完整语法见 [`docs/DSL.md`](docs/DSL.md)。五个完整样例在 `demo/scenes/`：
 - `2d_garden.pxs` — 2D 视差草地：layer 视差、stars/glow/ellipse/polygon、pattern 瓦片、字符画 clip、track 帧事件（`event_text`）；
-- `2.5d_harbor.pxs` — 2.5D 斜视港湾：`slices` 精灵切片小屋（`emissive y` 发光窗）、`cone` 屋顶、`carve` 四视图板条箱、billboard 角色 clip、灯塔与 y-sort/阴影；
+- `2.5d_harbor.pxs` — 2.5D 斜视港湾：`slices` 精灵切片小屋（`emissive y` 发光窗）、`cone` 屋顶、`carve` 四视图板条箱、billboard 角色 clip、灯塔与 y-sort/阴影；`clouds`/`water` 背景操作；
 - `3d_studio.pxs` — 3D 切片影棚：`sphere/torus/cylinder/box` 形状 + `StackMaterial` 扫掠 + OrbitCamera 转台 + 投影软影；
 - `3d_bouncer.pxs` — 3D `physics` 块：8 颗不同材质切片球在 60Hz 固定步长 `PhysicsWorld` 中下落、碰撞、回弹。
 - `3d_rig.pxs` — 3D `rig` 层级绑定：多部件切片机器人，part yaw 表达式驱动动画。

@@ -253,6 +253,172 @@ fn dsl_render_backdrop(
     }
   } else if op.kind == BD_PATTERN {
     dsl_draw_pattern(scene, op, lt, col, col2, alpha)
+  } else if op.kind == BD_CLOUDS {
+    dsl_draw_clouds(scene, op, lt, col, alpha)
+  } else if op.kind == BD_WATER {
+    dsl_draw_water(scene, op, lt, col, col2, alpha)
+  }
+}
+
+///|
+fn dsl_draw_clouds(
+  scene : DslScene,
+  op : DslBackdropOp,
+  lt : Double,
+  col : Int32,
+  alpha : Int32,
+) -> Unit {
+  let surf = scene.surface
+  let mut x = round_int(dsl_eval_tick(op.x, lt))
+  let y = round_int(dsl_eval_tick(op.y, lt))
+  let mut w = round_int(dsl_eval_tick(op.w, lt))
+  let mut h = round_int(dsl_eval_tick(op.h, lt))
+  if w <= 0 {
+    x = 0
+    w = surf.width
+  }
+  if h <= 0 {
+    h = 44
+  }
+  if w <= 0 || h <= 0 || alpha <= 0 {
+    return
+  }
+  let speed = dsl_eval_tick(op.speed, lt)
+  let mut amp = dsl_eval_tick(op.amp, lt)
+  if amp <= 0.0 {
+    amp = 8.0
+  }
+  let mut count = op.count
+  if count <= 0 {
+    count = 5
+  }
+  let seed = op.seed.to_double()
+  let mut scale = op.scale
+  if scale < 2 {
+    scale = 14
+  }
+  let dark = dsl_scene_color(scene, op.color2, mix(col, rgb(20, 20, 40), 0.25))
+  let x0 = if x < 0 { 0 } else { x }
+  let y0 = if y < 0 { 0 } else { y }
+  let x1 = if x + w > surf.width { surf.width } else { x + w }
+  let y1 = if y + h > surf.height { surf.height } else { y + h }
+  let wf = w.to_double()
+  let hf = h.to_double()
+  let mut yy = y0
+  while yy < y1 {
+    let mut xx = x0
+    while xx < x1 {
+      let lx = (xx - x).to_double()
+      let ly = (yy - y).to_double()
+      let scroll = lx + lt * speed
+      let u = scroll / wf * 6.283185307179586
+      let c = count.to_double()
+      let wave = 0.58 * @math.sin(u * c + seed * 0.7) +
+        0.28 * @math.sin(u * (c * 2.0 + 1.0) + seed * 1.9) +
+        0.14 * @math.sin(u * (c * 4.0 + 3.0) + seed * 2.7)
+      let n = (wave + 1.0) * 0.5
+      let top = amp * (1.0 - n) + (1.0 - n) * (scale.to_double() * 0.35)
+      let bottom = hf - amp * 0.35 * n
+      if ly >= top && ly <= bottom {
+        let depth = (ly - top) / (bottom - top + 0.001)
+        let mut cloud_col = if depth < 0.18 {
+          mix(col, rgb(255, 255, 255), 0.25)
+        } else if depth < 0.55 {
+          col
+        } else {
+          mix(col, dark, (depth - 0.55) * 0.9)
+        }
+        let hsh = showcase_hash((xx - x) * 3 + seed.to_int(), (yy - y) * 5, seed.to_int() * 7)
+        if depth >= 0.14 && depth < 0.22 && ((xx + yy) & 1) == 0 {
+          cloud_col = mix(cloud_col, col, 0.5)
+        }
+        if depth > 0.82 && hsh > 0.35 {
+          // sparse underside gaps
+        } else {
+          let a = if depth < 0.08 { round_int(alpha.to_double() * (0.7 + depth * 3.0)) } else { alpha }
+          let aa = if a > 255 { 255 } else if a < 0 { 0 } else { a }
+          if aa >= 255 {
+            surf.set_pixel(xx, yy, cloud_col)
+          } else if aa > 0 {
+            surf.set_pixel(xx, yy, with_alpha(cloud_col, aa))
+          }
+        }
+      }
+      xx += 1
+    }
+    yy += 1
+  }
+}
+
+///|
+fn dsl_draw_water(
+  scene : DslScene,
+  op : DslBackdropOp,
+  lt : Double,
+  col : Int32,
+  col2 : Int32,
+  alpha : Int32,
+) -> Unit {
+  let surf = scene.surface
+  let mut x = round_int(dsl_eval_tick(op.x, lt))
+  let mut y = round_int(dsl_eval_tick(op.y, lt))
+  let mut w = round_int(dsl_eval_tick(op.w, lt))
+  let mut h = round_int(dsl_eval_tick(op.h, lt))
+  if w <= 0 {
+    x = 0
+    w = surf.width
+  }
+  if h <= 0 {
+    y = surf.height * 2 / 3
+    h = surf.height - y
+  }
+  if w <= 0 || h <= 0 || alpha <= 0 {
+    return
+  }
+  let speed = dsl_eval_tick(op.speed, lt)
+  let mut amp = dsl_eval_tick(op.amp, lt)
+  if amp <= 0.0 {
+    amp = 2.0
+  }
+  let mut step = round_int(dsl_eval_tick(op.step, lt))
+  if step <= 0 {
+    step = if op.scale > 1 { op.scale } else { 6 }
+  }
+  let highlight = if op.color2 == "" { mix(col, rgb(255, 255, 255), 0.45) } else { dsl_scene_color(scene, op.color2, col2) }
+  let x0 = if x < 0 { 0 } else { x }
+  let y0 = if y < 0 { 0 } else { y }
+  let x1 = if x + w > surf.width { surf.width } else { x + w }
+  let y1 = if y + h > surf.height { surf.height } else { y + h }
+  let mut yy = y0
+  while yy < y1 {
+    let ly = (yy - y).to_double()
+    let t = if h > 1 { ly / (h - 1).to_double() } else { 0.0 }
+    let base = mix(col, mix(col, rgb(0, 0, 0), 0.25), t)
+    let mut xx = x0
+    while xx < x1 {
+      let lx = (xx - x).to_double()
+      let wave = @math.sin((lx + lt * speed * 18.0) * 0.18 + ly * 0.35) * amp +
+        @math.sin((lx - lt * speed * 10.0) * 0.07 + ly * 0.18) * amp * 0.5
+      let mut c = base
+      let row = ((yy - y) + round_int(wave)) % step
+      let row2 = if row < 0 { row + step } else { row }
+      if row2 == 0 {
+        c = mix(base, highlight, 0.55)
+      } else if row2 == 1 && ((xx + (yy / step)) & 1) == 0 {
+        c = mix(base, highlight, 0.25)
+      }
+      let sparkle = showcase_hash(xx + round_int(lt * speed * 6.0), yy, op.seed)
+      if sparkle > 0.985 && t < 0.55 {
+        c = mix(c, rgb(255, 255, 255), 0.7)
+      }
+      if alpha >= 255 {
+        surf.set_pixel(xx, yy, c)
+      } else {
+        surf.set_pixel(xx, yy, with_alpha(c, alpha))
+      }
+      xx += 1
+    }
+    yy += 1
   }
 }
 

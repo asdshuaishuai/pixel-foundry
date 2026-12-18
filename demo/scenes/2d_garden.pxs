@@ -97,9 +97,7 @@ scene garden 320x180 space=2d {
   backdrop text x=8 y=8 text="PIXEL FOUNDRY 2D" color=white scale=1
   backdrop ellipse cx="161+42*sin(t*0.8)" cy=131 rx=15 ry=4 color=ink alpha=130
   layer far parallax=0.35 {
-    backdrop glow cx="30+t*10" cy=58 rx=34 ry=10 color=plum alpha=95
-    backdrop glow cx="132+t*10" cy=47 rx=40 ry=11 color=plum alpha=85
-    backdrop glow cx="246+t*10" cy=62 rx=30 ry=9 color=plum alpha=75
+    backdrop clouds x=0 y=40 w=320 h=34 color=white color2=plum count=4 seed=9 speed=8 amp=6 alpha=120
     backdrop stars count=18 seed=11 y_max=50 color=plum speed=2
   }
   layer mid parallax=0.7 {

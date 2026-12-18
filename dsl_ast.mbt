@@ -308,6 +308,12 @@ pub const BD_PATTERN : Int32 = 8
 pub const BD_EVENT_TEXT : Int32 = 9
 
 ///|
+pub const BD_CLOUDS : Int32 = 10
+
+///|
+pub const BD_WATER : Int32 = 11
+
+///|
 pub const PATTERN_CHECKER : Int32 = 0
 
 ///|
@@ -339,6 +345,8 @@ pub struct DslBackdropOp {
   mut style : Int32
   mut scale : Int32
   mut thick : Double
+  mut amp : DslExpr
+  mut step : DslExpr
   line : Int32
   col : Int32
 }
@@ -367,6 +375,8 @@ pub fn DslBackdropOp::blank(kind : Int32, line : Int32, col : Int32) -> DslBackd
     style: 0,
     scale: 1,
     thick: 1.0,
+    amp: dsl_zero(),
+    step: dsl_zero(),
     line,
     col,
   }

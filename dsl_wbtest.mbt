@@ -480,3 +480,57 @@ test "pxs rig: parse/compile, animated part yaw, and diagnostics" {
     Ok(_) => assert_true(false)
   }
 }
+
+///|
+test "pxs backdrop clouds/water: parse, render, deterministic" {
+  let src =
+    #|palette p { ink #1a1c2c sky #29346f cloud #f4f4f4 dusk #5d275d sea #25797f foam #73eff7 }
+    #|scene s 64x48 space=2d {
+    #|  backdrop gradient from=ink to=sky
+    #|  layer far parallax=0.4 {
+    #|    backdrop clouds x=0 y=4 w=64 h=18 color=cloud color2=dusk count=4 seed=3 speed=6 amp=4 alpha=220
+    #|  }
+    #|  backdrop water x=0 y=28 w=64 h=20 color=sea color2=foam speed=1.2 amp=2 step=5 alpha=255
+    #|}
+    #|
+  match dsl_compile_source(src, 0, 0) {
+    Ok(scene) => {
+      dsl_render_scene(scene, 0.0)
+      let mut non_bg = 0
+      let mut has_cloud = false
+      let mut has_water = false
+      for y in 0..<48 {
+        for x in 0..<64 {
+          let px = scene.surface.get_pixel(x, y)
+          if px != rgb(26, 28, 44) {
+            non_bg += 1
+          }
+          if y >= 6 && y <= 18 && px != rgb(26, 28, 44) && px != rgb(41, 52, 111) {
+            has_cloud = true
+          }
+          if y >= 30 && y <= 46 {
+            let r = red_of(px)
+            let g = green_of(px)
+            let b = blue_of(px)
+            if g > r && b > 40 {
+              has_water = true
+            }
+          }
+        }
+      }
+      assert_true(non_bg > 500)
+      assert_true(has_cloud)
+      assert_true(has_water)
+      // determinism
+      dsl_render_scene(scene, 1.25)
+      let p1 = scene.surface.get_pixel(10, 34)
+      dsl_render_scene(scene, 1.25)
+      let p2 = scene.surface.get_pixel(10, 34)
+      assert_eq(p1, p2)
+    }
+    Err(e) => {
+      assert_true(false)
+      ignore(e)
+    }
+  }
+}

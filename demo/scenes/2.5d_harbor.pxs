@@ -169,7 +169,7 @@ scene harbor 320x180 space=2.5d {
   }
   backdrop rect x=0 y=88 w=320 h=92 color=dark alpha=255
   backdrop rect x=196 y=88 w=124 h=92 color=navy alpha=255
-  backdrop pattern kind=stripes x=196 y=92 w=124 h=88 color=teal color2=navy speed=6 scale=8
+  backdrop water x=196 y=96 w=124 h=84 color=teal color2=ice speed=1.4 amp=2 step=6 alpha=255
   backdrop pattern kind=checker x=0 y=96 w=196 h=84 color=tile1 color2=tile0 speed=0 scale=8
   backdrop rect x=0 y=88 w=196 h=8 color=dark alpha=255
   backdrop rect x=196 y=88 w=124 h=3 color=cyan alpha=120
