@@ -33,9 +33,12 @@ npm run test:vfx
 npm run test:js
 ```
 
-`npm run verify` runs the complete sequence. MoonBit source files stay under
-500 lines; rendering is deterministic CPU software rasterization with no GPU,
-runtime neural inference, external assets or runtime dependencies.
+`npm run verify` runs the complete sequence against a fresh local release build.
+CI uses `npm run verify:ci`: it compiles the release source, then validates the
+committed WASM for hash-frozen contracts so MoonBit compiler-version drift cannot
+invalidate reviewed goldens. MoonBit source files stay under 500 lines; rendering
+is deterministic CPU software rasterization with no GPU, runtime neural inference,
+external assets or runtime dependencies.
 
 ## Layout
 

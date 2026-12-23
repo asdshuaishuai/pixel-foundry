@@ -17,10 +17,10 @@ jobs:
         with:
           node-version: 22
       - name: Install MoonBit
-        env:
-          MOONBIT_INSTALL_VERSION: 0.1.20261207
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      # Compile the release source, then validate the committed WASM for
+      # hash-frozen contracts so compiler-version drift cannot invalidate goldens.
       - name: Verify engine, package, demo assets and documentation
-        run: npm run verify
+        run: npm run verify:ci
