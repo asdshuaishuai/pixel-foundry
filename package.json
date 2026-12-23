@@ -11,11 +11,12 @@
     "test": "moon -C engine test --target wasm",
     "test:js": "moon -C engine test --target js",
     "abi": "node engine/scripts/check-raw-abi.mjs",
+    "docs:check": "node engine/scripts/check-docs.mjs",
     "smoke": "node engine/scripts/smoke.mjs",
     "preflight": "node engine/scripts/preflight.mjs --all",
     "test:vfx": "node engine/scripts/vfx-ui-contract.mjs && node engine/scripts/vfx-regression.mjs --check engine/scripts/vfx-golden.json --manifest engine/scripts/vfx-change-manifest.json && node engine/scripts/vfx-raw-invariant.mjs --check engine/scripts/vfx-raw-golden.json --manifest engine/scripts/vfx-raw-manifest.json",
     "demo": "npm --prefix demo run dev",
-    "verify": "npm run check && npm test && npm run build && npm run abi && npm run smoke && npm run preflight && npm run test:vfx && npm run test:js",
-    "verify:ci": "npm run check && npm test && npm run build:check && npm run abi && npm run smoke && npm run preflight && npm run test:vfx && npm run test:js"
+    "verify": "npm run check && npm test && npm run build && npm run abi && npm run docs:check && npm run smoke && npm run preflight && npm run test:vfx && npm run test:js",
+    "verify:ci": "npm run check && npm test && npm run build:check && npm run abi && npm run docs:check && npm run smoke && npm run preflight && npm run test:vfx && npm run test:js"
   }
 }

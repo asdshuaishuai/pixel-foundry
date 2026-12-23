@@ -1,5 +1,7 @@
 # Pixel Foundry 使用指南（任务导向主入口）
 
+[中文](#) · [English](USAGE.en.md) · [在线 Demo](https://asdshuaishuai.github.io/pixel-foundry/demo/index.html)
+
 这份文档按任务组织：先选择浏览器、npm 还是 raw ABI，再完成渲染、帧缓冲读取、验证和 VFX 黄金晋升。三份文档中的入口、路径与生命周期语义以本文件为准；[项目 README](../README.md) 侧重能力与目录总览，[npm 包 README](../engine/pkg/README.md) 侧重发布包 API，[`.pxs` DSL 规范](DSL.md) 侧重语法。
 
 > 除特别说明外，下文命令都从**源码仓库根目录**执行。npm 包只发布运行时文件，不包含 `demo/`、`docs/`、`engine/scripts/` 或 `build.sh`；验证、构建与黄金晋升命令需要源码仓库。
@@ -481,7 +483,7 @@ node engine/scripts/vfx-holy-bench.mjs --frames=30 --warmup=5 --golden=engine/sc
 
 | 主题 | 限制 / 边界 |
 |---|---|
-| npm 发布物 | 只包含 `index.js`、`pixel_foundry.wasm`、`index.d.ts`、`README.md`、`LICENSE` 和 `package.json`；`demo/`、`docs/`、`engine/scripts/`、`build.sh` 不在包内。包 README 中的源码仓库链接在 installed package 中不可用。 |
+| npm 发布物 | 只包含 `index.js`、`pixel_foundry.wasm`、`index.d.ts`、`README.md`、`README.en.md`、`LICENSE` 和 `package.json`；`demo/`、`docs/`、`engine/scripts/`、`build.sh` 不在包内。包 README 中的源码仓库链接在 installed package 中不可用。 |
 | 浏览器加载 | 必须使用 HTTP；`file://` 与会拦截资源的预览容器不受支持。 |
 | DSL | 单源文件 65536 字节；最多 32 个场景句柄和 32 个库句柄；表达式深度 128；分辨率 1..2048；仅支持声明式语句，无用户函数、条件或循环。 |
 | Profile token | 合法值为 `legacy`、`indexed`、`indexed_dither`、`rgb565`；`indexed16` / `indexed32` 是场景名或颜色预算描述，不是 profile。 |

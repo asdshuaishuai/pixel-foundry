@@ -1,5 +1,7 @@
 # Pixel Foundry — 像素建模 / 场景 / 动画引擎 + `.pxs` DSL
 
+[中文](#) · [English](DESIGN.en.md)
+
 > 目标：一套**面向像素创作的全栈引擎**。引擎与原生样例由 MoonBit 编写并编译进**单个自包含的 `pixel_foundry.wasm`**；`.pxs` 场景以文本源文件提供，并在同一 wasm 内解析、编译与渲染，支持 2D / 2.5D / 3D 经典场景的声明式建模，降低像素建模、场景塑造、时间动画的门槛。
 
 > 仓库分为 `engine/` 与 `demo/` 两个子项目：下文列出的 MoonBit 模块均位于

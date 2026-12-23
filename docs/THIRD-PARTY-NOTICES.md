@@ -1,5 +1,7 @@
 # Third-party notices
 
+[English](#) · [中文](THIRD-PARTY-NOTICES.zh-CN.md)
+
 Pixel Foundry itself is licensed under Apache License 2.0; see
 [`../LICENSE`](../LICENSE). Third-party references below retain their own
 licenses and attribution.

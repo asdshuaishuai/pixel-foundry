@@ -12,6 +12,7 @@
     "index.js",
     "pixel_foundry.wasm",
     "README.md",
+    "README.en.md",
     "index.d.ts",
     "LICENSE"
   ],

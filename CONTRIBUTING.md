@@ -1,5 +1,7 @@
 # Contributing to Pixel Foundry
 
+[English](#) · [中文](CONTRIBUTING.zh-CN.md)
+
 Thanks for contributing. Pixel Foundry is a deterministic CPU software renderer;
 keep changes aligned with the pixel-engine baseline.
 

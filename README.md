@@ -1,6 +1,9 @@
 # Pixel Foundry — 像素建模 / 场景 / 动画引擎 + `.pxs` DSL
 
 [![CI](https://github.com/asdshuaishuai/pixel-foundry/actions/workflows/ci.yml/badge.svg)](https://github.com/asdshuaishuai/pixel-foundry/actions/workflows/ci.yml)
+[![Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://asdshuaishuai.github.io/pixel-foundry/demo/index.html)
+
+**中文** · [English](README.en.md) · [在线 Demo](https://asdshuaishuai.github.io/pixel-foundry/demo/index.html)
 
 **一套面向像素创作的全栈引擎**：用 [MoonBit](https://www.moonbitlang.com) 编写、编译为**单个自包含 WebAssembly 产物**；覆盖 **2D / 2.5D / 3D** 经典场景的像素建模、像素场景塑造与像素动画，并提供专属 **`.pxs` 文本 DSL** 降低创作门槛。所有正常渲染在软件帧缓冲中逐像素完成，零 GPU 管线、零第三方库、零 JS 帧绘制/DSL 解析（加载失败时 JS 仅绘制错误占位图）。
 
@@ -37,11 +40,11 @@ npm run verify     # 完整构建、测试、ABI、smoke、preflight 与 VFX 门
 |---|---|
 | 打开浏览器展厅 | [浏览器五步启动](#浏览器五步启动) |
 | 安装 npm 包 / 查 API | [npm / 包入口](#npm--包入口)、[包 README](engine/pkg/README.md)、[TypeScript 声明](engine/pkg/index.d.ts) |
-| 写 `.pxs` DSL | [DSL 快速路径](#pxs-dsl-快速路径)、[完整语法](docs/DSL.md) |
+| 写 `.pxs` DSL | [DSL 快速路径](#pxs-dsl-快速路径)、[完整语法](docs/DSL.md)、[English](docs/DSL.en.md) |
 | 用 Creature / VFX API | [Creature 快速路径](#creature-foundry-快速路径)、[VFX 快速路径](#vfx-foundry-快速路径) |
 | 运行源码验证 | [源码仓库验证](#源码仓库验证)、[最终指标](#验证) |
 | 排查启动 / 回归错误 | [常见错误](#常见错误) |
-| 按任务查完整操作说明 | [docs/USAGE.md](docs/USAGE.md)（任务导向主入口） |
+| 按任务查完整操作说明 | [docs/USAGE.md](docs/USAGE.md)、[English](docs/USAGE.en.md)（任务导向主入口） |
 
 ## 核心定位
 
@@ -140,7 +143,7 @@ const pf = await loadPixelFoundry();
 ```
 
 - 包入口与 API 说明：[`engine/pkg/README.md`](engine/pkg/README.md)；TypeScript 类型：[`engine/pkg/index.d.ts`](engine/pkg/index.d.ts)；完整使用手册：[`docs/USAGE.md`](docs/USAGE.md)。
-- `package.json` 发布 `index.js`、`pixel_foundry.wasm`、`README.md`、`index.d.ts`、`LICENSE`（另有 npm 自动包含的 `package.json`），并导出包根与 `./pixel_foundry.wasm`。**不包含** `demo/`、`docs/`、`engine/scripts/` 或 `build.sh`；因此 `engine/pkg/README.md` 中出现的 `./build.sh`、`node engine/scripts/...` 只适用于源码仓库，不能在你的 installed package 目录中直接执行。
+- `package.json` 发布 `index.js`、`pixel_foundry.wasm`、`README.md`、`README.en.md`、`index.d.ts`、`LICENSE`（另有 npm 自动包含的 `package.json`），并导出包根与 `./pixel_foundry.wasm`。**不包含** `demo/`、`docs/`、`engine/scripts/` 或 `build.sh`；因此 `engine/pkg/README.md` 中出现的 `./build.sh`、`node engine/scripts/...` 只适用于源码仓库，不能在你的 installed package 目录中直接执行。
 - 浏览器中默认从 `engine/pkg/index.js` 同目录加载 `pixel_foundry.wasm`；自定义部署时可显式传入 URL 字符串或 `URL`，例如 `loadPixelFoundry(new URL('./pixel_foundry.wasm', import.meta.url))`。Node 还支持本地路径、`file:` URL、`ArrayBuffer` 与 `ArrayBufferView`；浏览器仍需 HTTP，不能用 `file://`。导入方式、默认路径和字节输入的完整说明见 [`docs/USAGE.md §4.1`](docs/USAGE.md#41-导入方式与默认-wasm-路径)。
 - 需要 `.pxs` 样例时使用源码仓库的 [`demo/scenes/`](demo/scenes/) 与 [`docs/DSL.md`](docs/DSL.md)；npm 消费者需要自备 `.pxs` 文本或自己的场景文件。
 

@@ -1,8 +1,10 @@
 # pixel-foundry-wasm
 
+[中文](#) · [English](README.en.md)
+
 Pixel Foundry 的 npm 包：一个自包含的 `pixel_foundry.wasm`（零 import，导出 `memory`），加上可选的 ESM 门面 `index.js` 与 TypeScript 声明 `index.d.ts`。`.pxs` 的解析、编译和正常渲染都在 WASM 中完成；JS 门面只负责加载、字节搬运、句柄和类型化数组视图。
 
-包内含 `index.js`、`pixel_foundry.wasm`、`index.d.ts`、`README.md`、`LICENSE` 和 `package.json`。`docs/`、`demo/`、`engine/scripts/`、`build.sh`、回归黄金与基准脚本**不在 npm 包内**。
+包内含 `index.js`、`pixel_foundry.wasm`、`index.d.ts`、`README.md`、`README.en.md`、`LICENSE` 和 `package.json`。`docs/`、`demo/`、`engine/scripts/`、`build.sh`、回归黄金与基准脚本**不在 npm 包内**。
 
 > 源码仓库中的任务导向主入口是 [docs/USAGE.md](../../docs/USAGE.md)，项目总览见 [README.md](../../README.md)。这两个相对链接只在源码检出处可用；installed package 不包含它们。
 

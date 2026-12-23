@@ -1,5 +1,7 @@
 # Pixel Foundry Demo
 
+[English](#) · [中文](README.zh-CN.md) · [Live Demo](https://asdshuaishuai.github.io/pixel-foundry/demo/index.html)
+
 Static browser demo for the Pixel Foundry engine. The demo has no build step and
 no runtime dependencies; it loads the self-contained WASM package from
 `../engine/pkg/`.

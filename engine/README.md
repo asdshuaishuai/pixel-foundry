@@ -1,5 +1,7 @@
 # Pixel Foundry Engine
 
+[English](#) · [中文](README.zh-CN.md)
+
 MoonBit engine, `.pxs` DSL runtime, Creature Foundry, VFX Foundry and the single
 self-contained WebAssembly artifact.
 

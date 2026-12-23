@@ -1,5 +1,7 @@
 # Pixel Foundry `.pxs` DSL
 
+[中文](#) · [English](DSL.en.md)
+
 `.pxs` 是 Pixel Foundry 的专属文本 DSL：用它声明调色板、像素精灵、切片模型、材质、动画片段以及 **2D / 2.5D / 3D 场景**。解析、校验、编译、求值和正常渲染全部在 MoonBit 编写的单个 `engine/pkg/pixel_foundry.wasm` 内完成；JS 只负责把 `.pxs` 源码字节写进 wasm 缓冲区并读取 RGBA 帧缓冲，不做任何 DSL 解析或正常帧绘制（加载失败时仅绘制可见错误占位图）。
 
 > 按任务加载 wasm、渲染场景、读取 scratch 或运行验证：[使用指南](USAGE.md)。本文件只规定 DSL 语法与 raw 导出。
