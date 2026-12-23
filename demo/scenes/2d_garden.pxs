@@ -130,4 +130,20 @@ scene garden 320x180 space=2d {
   entity hero clip=slime_hop at=(x="146+42*sin(t*0.8)", y="107-abs(sin(t*3.0))*11") scale=3 outline=true
   entity coin clip=coin_spin at=(224, "104+4*sin(t*2.5)") scale=3 outline=true
   track hero events { 1 "SQUASH" 1 2 "STRETCH" 2 }
+  particle fireflies {
+    count=22
+    seed=5
+    life=2.4
+    origin=(160,124)
+    spawn=(72,18,0)
+    velocity=(0,-3,0)
+    spread=(8,7,0)
+    gravity=(0,0,0)
+    size=1
+    halo=4
+    color=yellow
+    color2=lime
+    alpha=210
+    layer=front
+  }
 }

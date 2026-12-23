@@ -1,0 +1,114 @@
+// Indexed profile preflight/demo source. Legacy stays RGBA; indexed profiles
+// quantize only after all backdrops, entities and effects have been rendered.
+palette p16 {
+  ink #101426
+  night #1b1f3a
+  plum #3d3a63
+  mauve #755b7d
+  sand_shadow #65465f
+  sand_mid #b67e79
+  sand #e5aa86
+  sun #ffd58a
+  stone_shadow #30334a
+  stone #5f6479
+  stone_light #b3b4bd
+  cloth #39334f
+  cloth_light #82718e
+  scarf #41a6b8
+  scarf_light #73d7d2
+  haze #a98a93
+  ramp sky = (ink, night, plum, mauve, sand, sun)
+  ramp sand = (sand_shadow, sand_mid, sand, sun)
+  ramp stone = (stone_shadow, stone, stone_light)
+}
+
+palette p32 {
+  ink #101426
+  deep #1b1f3a
+  night #2b2d52
+  plum #3d3a63
+  violet #574a73
+  mauve #755b7d
+  rose #977382
+  sand_shadow #4a3654
+  sand_dark #65465f
+  sand_mid #80576a
+  sand_warm #9b6a72
+  sand #b67e79
+  sand_light #d1947f
+  cream #e5aa86
+  sun #f0bf8f
+  gold #ffd58a
+  stone_shadow #24263b
+  stone_dark #30334a
+  stone #3e4259
+  stone_mid #4d5269
+  stone_light #5f6479
+  stone_high #72778a
+  stone_pale #878b9b
+  cloth #171827
+  cloth_dark #26243a
+  cloth_mid #39334f
+  cloth_light #504763
+  scarf #2b6f86
+  scarf_mid #41a6b8
+  scarf_light #73d7d2
+  haze #6f627d
+  ramp sky = (ink, deep, night, plum, violet, mauve, rose, gold)
+  ramp sand = (sand_shadow, sand_dark, sand_mid, sand_warm, sand, sand_light, cream, sun)
+  ramp stone = (stone_shadow, stone_dark, stone, stone_mid, stone_light, stone_high, stone_pale)
+}
+
+palette traveler16 {
+  s #73d7d2
+  u #ffd58a
+  l #39334f
+  k #101426
+}
+
+sprite traveler palette=traveler16 {
+  "....ss...."
+  "...ssss..."
+  "..ssssss.."
+  "..suuuus.."
+  "...uuuu..."
+  "..llllll.."
+  ".llllllll."
+  "llllllllll"
+  "..ll..ll.."
+  "..ll..ll.."
+  ".ss....ss."
+}
+
+model ruin {
+  box w=7 h=5 slices=4 colors=(stone_shadow,stone,stone_light,stone_pale)
+  cylinder size=5 slices=6 colors=(stone_dark,stone,stone_light,stone_pale)
+}
+
+scene legacy_profile 160x120 space=2.5d palette=p16 profile=legacy {
+  backdrop gradient ramp=sky
+  backdrop polygon points=(0,78, 24,66, 52,72, 84,60, 118,70, 160,58, 160,120, 0,120) color=sand_shadow
+  entity pillar model=ruin at=(42,-8,0) scale=2 spacing=0.9 shadow=5
+  entity walker sprite=traveler at=(x="104", y="18", z=0) scale=2 shadow=4 lit=false
+}
+
+scene indexed16_profile 160x120 space=2.5d palette=p16 profile=indexed_dither color_budget=16 quantization=palette_bayer4 {
+  backdrop gradient ramp=sky
+  backdrop polygon points=(0,78, 24,66, 52,72, 84,60, 118,70, 160,58, 160,120, 0,120) color=sand_shadow
+  entity pillar model=ruin at=(42,-8,0) scale=2 spacing=0.9 shadow=5
+  entity walker sprite=traveler at=(x="104", y="18", z=0) scale=2 shadow=4 lit=false
+}
+
+scene indexed32_profile 160x120 space=2.5d palette=p32 profile=indexed color_budget=32 quantization=palette {
+  backdrop gradient ramp=sky
+  backdrop polygon points=(0,78, 24,66, 52,72, 84,60, 118,70, 160,58, 160,120, 0,120) color=sand_dark
+  entity pillar model=ruin at=(42,-8,0) scale=2 spacing=0.9 shadow=5
+  entity walker sprite=traveler at=(x="104", y="18", z=0) scale=2 shadow=4 lit=false
+}
+
+scene rgb565_profile 160x120 space=2.5d palette=p32 profile=rgb565 quantization=rgb(5,6,5) {
+  backdrop gradient ramp=sky
+  backdrop polygon points=(0,78, 24,66, 52,72, 84,60, 118,70, 160,58, 160,120, 0,120) color=sand_dark
+  entity pillar model=ruin at=(42,-8,0) scale=2 spacing=0.9 shadow=5
+  entity walker sprite=traveler at=(x="104", y="18", z=0) scale=2 shadow=4 lit=false
+}

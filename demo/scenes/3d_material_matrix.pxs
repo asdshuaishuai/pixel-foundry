@@ -1,0 +1,73 @@
+// Migrated from the native studio showcase: material matrix on a plinth with
+// gold/dielectric roughness sweeps, clearcoat torus, chalk column and wax orb.
+palette theme {
+  ink #1a1c2c  dark #333c57  slate #566c86  steel #94b0c2  white #f4f4f4
+  navy #29346f  blue #3b5dc9  cyan #41a6f6  ice #73eff7  teal #25797f
+  plum #5d275d  red #b13e53  orange #ef7d57  yellow #ffcd75
+  lime #a7f070  green #38b764
+}
+
+model plinth {
+  box w=118 h=46 slices=3 colors=(ink,dark,slate,steel)
+  material specular=0.12 shine=14 rim=0 bands=2
+}
+
+model gold_orb {
+  sphere size=13 slices=13 colors=(orange,yellow,white,white) style=metal
+  normals
+  material specular=0.62 shine=15 rim=0.18 bands=0
+}
+
+model blue_orb {
+  sphere size=13 slices=13 colors=(navy,blue,cyan,ice) style=dielectric
+  normals
+  material specular=0.32 shine=10 rim=0.1 bands=0
+}
+
+model teal_ring {
+  torus size=17 slices=7 major=5.6 minor=2.15 colors=(teal,green,ice,white)
+  normals
+  material specular=0.48 shine=18 rim=0.18 bands=0
+}
+
+model chalk_column {
+  cylinder size=11 slices=14 colors=(slate,steel,white,white)
+  normals
+  material specular=0.06 shine=8 rim=0.12 bands=3
+}
+
+model wax_orb {
+  sphere size=15 slices=14 colors=(red,orange,yellow,white) style=smooth
+  normals
+  material specular=0.12 shine=5 rim=0.35 bands=0
+}
+
+scene material_matrix 320x180 space=3d {
+  camera orbit origin=160,112 yaw="0.12+0.36*sin(t*0.34)" elevation="0.72+0.02*sin(t*0.47)" zoom=1 target=0,4
+  light dir=(-0.42,-0.28,0.86) ambient=0.32
+  backdrop gradient colors=(ink,navy,dark)
+  backdrop ellipse cx=160 cy=128 rx=142 ry=39 color=ink alpha=255
+  backdrop ellipse cx=160 cy=129 rx=120 ry=31 color=slate alpha=120
+  backdrop ellipse cx=160 cy=130 rx=88 ry=22 color=steel alpha=55
+  backdrop glow cx=44 cy=58 rx=42 ry=78 color=blue alpha=34
+  backdrop glow cx=280 cy=58 rx=42 ry=78 color=plum alpha=34
+  backdrop text x=8 y=168 text="STUDIO MATRIX" color=steel scale=1
+  entity plinth model=plinth at=(0,4,0) scale=2 spacing=1 shadow=0 outline=false sort_bias=-10000 specular=0.12 shine=14 rim=0 bands=2
+  entity gold0 model=gold_orb at=(-64,-23,4.5) scale=2 spacing=0.82 shadow=12 shadow_alpha=92 specular=0.62 shine=15 rim=0.18 bands=0
+  entity gold1 model=gold_orb at=(-32,-23,4.5) scale=2 spacing=0.82 shadow=12 shadow_alpha=92 specular=0.54 shine=12 rim=0.18 bands=0
+  entity gold2 model=gold_orb at=(0,-23,4.5) scale=2 spacing=0.82 shadow=12 shadow_alpha=92 specular=0.46 shine=9 rim=0.18 bands=0
+  entity gold3 model=gold_orb at=(32,-23,4.5) scale=2 spacing=0.82 shadow=12 shadow_alpha=92 specular=0.38 shine=7 rim=0.18 bands=0
+  entity gold4 model=gold_orb at=(64,-23,4.5) scale=2 spacing=0.82 shadow=12 shadow_alpha=92 specular=0.30 shine=5 rim=0.18 bands=0
+  entity blue0 model=blue_orb at=(-64,18,4.5) scale=2 spacing=0.82 shadow=12 shadow_alpha=92 specular=0.32 shine=9.75 rim=0.1 bands=0
+  entity blue1 model=blue_orb at=(-32,18,4.5) scale=2 spacing=0.82 shadow=12 shadow_alpha=92 specular=0.27 shine=7.8 rim=0.1 bands=0
+  entity blue2 model=blue_orb at=(0,18,4.5) scale=2 spacing=0.82 shadow=12 shadow_alpha=92 specular=0.22 shine=5.85 rim=0.1 bands=0
+  entity blue3 model=blue_orb at=(32,18,4.5) scale=2 spacing=0.82 shadow=12 shadow_alpha=92 specular=0.17 shine=4.55 rim=0.1 bands=0
+  entity blue4 model=blue_orb at=(64,18,4.5) scale=2 spacing=0.82 shadow=12 shadow_alpha=92 specular=0.12 shine=3.25 rim=0.1 bands=0
+  entity torus model=teal_ring at=(-90,36,4.5) scale=2 spacing=0.9 shadow=14 shadow_alpha=92
+  entity column model=chalk_column at=(94,38,4.5) scale=2 spacing=0.95 shadow=10 shadow_alpha=92
+  entity wax model=wax_orb at=(0,39,4.5) scale=2 spacing=0.86 shadow=14 shadow_alpha=92
+  effect {
+    vignette=18
+    scanlines=2
+  }
+}

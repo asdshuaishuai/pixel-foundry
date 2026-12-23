@@ -1,0 +1,46 @@
+// Reusable .pxs asset library. Scene files opt in with `import common`.
+library common
+
+palette theme {
+  ink #1a1c2c  dark #333c57  slate #566c86  steel #94b0c2  white #f4f4f4
+  navy #29346f  blue #3b5dc9  cyan #41a6f6  ice #73eff7  teal #25797f
+  plum #5d275d  red #b13e53  orange #ef7d57  yellow #ffcd75
+  lime #a7f070  green #38b764  bg0 #0b1024  bg1 #1b1538  floor #141b30
+}
+
+model floor {
+  box w=150 h=54 slices=3 colors=(ink,dark,slate,steel)
+  normals
+  material specular=0.08 shine=10 rim=0 bands=2
+}
+
+model pillar {
+  cylinder size=9 slices=14 colors=(ink,slate,steel,white)
+  normals
+  material specular=0.16 shine=12 rim=0.16 bands=3
+}
+
+model ring {
+  torus size=13 slices=5 major=4.4 minor=1.25 colors=(navy,blue,cyan,ice)
+  normals
+  material specular=0.5 shine=18 rim=0.2 bands=0
+}
+
+model amber_orb {
+  sphere size=9 slices=9 colors=(red,orange,yellow,white) style=metal
+  normals
+  material specular=0.45 shine=14 rim=0.2 bands=0
+}
+
+model jade_orb {
+  sphere size=8 slices=8 colors=(teal,green,lime,white) style=dielectric
+  normals
+  material specular=0.34 shine=10 rim=0.16 bands=0
+}
+
+model crystal {
+  cone size=9 slices=10 colors=(navy,blue,cyan,ice)
+  normals
+  emissive all 210
+  material specular=0.25 shine=9 rim=0.3 bands=0
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "pixel-foundry.vfx-change-manifest.v2",
+  "hashAlgorithm": "sha256",
+  "coveragePolicy": {
+    "schema": "pixel-foundry.vfx-coverage-policy.v2",
+    "id": "vfx-raw-frame-v2",
+    "version": 2,
+    "sha256": "07c2580aa5002dec5eba8df30ddd8fba78b5df98d88b788edc63d528d05a0445"
+  },
+  "baseline": {
+    "file": "vfx-raw-golden.json",
+    "sha256": "6c640962ff7c96c3cdb378410cd6ad0776c6a593c76664fd7bf2cee61301624c",
+    "schema": "pixel-foundry.vfx-raw-invariant.v2",
+    "wasmSha256": "ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957",
+    "captureCapabilities": {
+      "fieldDisplay": true,
+      "generation": true
+    },
+    "summary": {
+      "effects": 244,
+      "categories": 21,
+      "frames": 2054
+    }
+  },
+  "candidate": {
+    "file": "pf-raw-perf-b-candidate.json",
+    "sha256": "6c640962ff7c96c3cdb378410cd6ad0776c6a593c76664fd7bf2cee61301624c",
+    "schema": "pixel-foundry.vfx-raw-invariant.v2",
+    "wasmSha256": "ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957",
+    "captureCapabilities": {
+      "fieldDisplay": true,
+      "generation": true
+    },
+    "summary": {
+      "effects": 244,
+      "categories": 21,
+      "frames": 2054
+    }
+  },
+  "companionBaseline": {
+    "file": "vfx-golden.json",
+    "sha256": "e4620f937dc1bd90d439b6d1fa70a0a473347758bacddb3a7352d37bb4c3ad7b",
+    "schema": "pixel-foundry.vfx-regression.v2",
+    "wasmSha256": "ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957"
+  },
+  "companionPending": false,
+  "metadataChanges": [],
+  "changes": [],
+  "summary": {
+    "changedEffects": 0,
+    "changedFrames": 0,
+    "coverageChangedFrames": 0,
+    "pixelChangedFrames": 0,
+    "policyChanged": false
+  },
+  "performanceBaselineSha256": "6c640962ff7c96c3cdb378410cd6ad0776c6a593c76664fd7bf2cee61301624c",
+  "manifestSha256": "42865b8c01eceb3d5b1a3f06cb389829fa5a6b0cb013add27e932c00136bb99a"
+}

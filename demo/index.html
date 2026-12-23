@@ -3,134 +3,517 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Cache-Control" content="no-store" />
 <title>Pixel Foundry · MoonBit WASM 像素3D引擎</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231a1c2c'/%3E%3Cpath d='M8 1l4 7-4 7-4-7z' fill='%2341a6f6'/%3E%3C/svg%3E" />
-<style>
-  :root {
-    --bg: #0a0d18;
-    --card: #111728;
-    --line: #263150;
-    --ink: #f4f4f4;
-    --dim: #8fa0bd;
-    --cyan: #41a6f6;
-    --ice: #73eff7;
-    --yellow: #ffcd75;
-    --orange: #ef7d57;
-    --red: #b13e53;
-    --lime: #a7f070;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background:
-      radial-gradient(1100px 600px at 12% -10%, rgba(65, 166, 246, 0.12), transparent 60%),
-      radial-gradient(900px 520px at 100% 5%, rgba(177, 62, 83, 0.12), transparent 55%),
-      var(--bg);
-    color: var(--ink);
-    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-    font-size: 13px;
-    line-height: 1.55;
-    min-height: 100vh;
-  }
-  .wrap { max-width: 1280px; margin: 0 auto; padding: 36px 22px 44px; }
-  .eyebrow { color: var(--cyan); letter-spacing: 0.26em; font-size: 11px; text-transform: uppercase; }
-  .hero h1 { margin: 10px 0 8px; font-size: clamp(24px, 3.4vw, 40px); font-weight: 700; letter-spacing: 0.01em; }
-  .hero h1 span { color: var(--yellow); font-weight: 400; font-size: 0.52em; margin-left: 10px; }
-  .hero p { max-width: 90ch; margin: 0; color: var(--dim); }
-  .hero b { color: var(--ice); font-weight: 600; }
-  .stage { margin-top: 26px; display: flex; flex-direction: column; gap: 18px; }
-  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  @media (max-width: 920px) { .duo { grid-template-columns: 1fr; } }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    padding: 12px;
-  }
-  .card > header {
-    display: flex; align-items: center; gap: 10px; padding: 2px 2px 10px;
-    border-bottom: 1px dashed var(--line); margin-bottom: 10px;
-  }
-  .num {
-    color: #0b1020; background: var(--cyan); font-weight: 700; font-size: 11px;
-    padding: 2px 6px; border-radius: 2px; letter-spacing: 0.08em;
-  }
-  .card h2 { margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
-  .tag { margin-left: auto; color: var(--dim); font-size: 11px; }
-  .canvas-frame {
-    background: #0b0f1a; border: 1px solid var(--line); border-radius: 4px;
-    padding: 10px; display: flex; justify-content: center; align-items: center; overflow: auto;
-  }
-  canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
-  .caption { margin: 10px 2px 2px; color: var(--dim); font-size: 12px; }
-  .caption code { color: var(--ice); }
-  footer { margin-top: 26px; color: #566c86; font-size: 11px; text-align: center; line-height: 1.8; }
-  .fade { animation: fade 0.6s ease-out both; }
-  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-</style>
+<link rel="stylesheet" href="./demo.css" />
 </head>
 <body>
 <main class="wrap">
   <header class="hero fade">
-    <div class="eyebrow">MOONBIT → WEBASSEMBLY · PIXEL 3D</div>
-    <h1>Pixel Foundry <span>z 轴切片 · 精灵动画引擎</span></h1>
-    <p>用 <b>MoonBit</b> 编写、编译为 WASM 的像素绘图与精灵动画引擎。<a href="./dsl.html" style="color:var(--yellow)">→ 看 .pxs DSL 展厅</a> · <a href="./showcase.html" style="color:var(--steel, #94b0c2)">原生 3D 样例</a>。<br/>每个模型是一叠 <b>z 轴水平切片</b>：逐层绕对称中心旋转、按镜头俯角压扁、按 <code>spacing</code> 向上抬起——经典的 <b>sprite stacking</b> 像素3D；全部在低分辨率 <b>Uint32Array</b> 软件帧缓冲上最近邻光栅化。</p>
+    <div class="hero-text">
+      <div class="eyebrow">MOONBIT → WEBASSEMBLY · PIXEL 3D</div>
+      <h1>Pixel Foundry <span>z 轴切片 · 精灵动画引擎</span></h1>
+      <p>用 <b>MoonBit</b> 编写、编译为 WASM 的像素绘图与精灵动画引擎。<a href="#dsl">→ 看 .pxs DSL 展厅</a> · <a class="secondary" href="#showcase">原生 3D 样例</a>。<br/>每个模型是一叠 <b>z 轴水平切片</b>：逐层绕对称中心旋转、按镜头俯角压扁、按 <code>spacing</code> 向上抬起——经典的 <b>sprite stacking</b> 像素3D；全部在低分辨率 <b>Uint32Array</b> 软件帧缓冲上最近邻光栅化。</p>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="演示页面">
+      <a id="tab-labs" class="active" href="#labs" role="tab" aria-selected="true" aria-controls="panel-labs">引擎 Labs</a>
+      <a id="tab-dsl" href="#dsl" role="tab" aria-selected="false" aria-controls="panel-dsl">.pxs DSL 展厅</a>
+      <a id="tab-showcase" href="#showcase" role="tab" aria-selected="false" aria-controls="panel-showcase">原生能力样例</a>
+      <a id="tab-art" href="#art" role="tab" aria-selected="false" aria-controls="panel-art">Indexed Art</a>
+      <a id="tab-creatures" href="#creatures" role="tab" aria-selected="false" aria-controls="panel-creatures">Creature Foundry</a>
+      <a id="tab-vfx" href="#vfx" role="tab" aria-selected="false" aria-controls="panel-vfx">VFX Foundry</a>
+    </nav>
   </header>
-  <section class="stage">
-    <article class="card wide fade">
-      <header><span class="num">01</span><h2>Turntable Showcase</h2><span class="tag">scene · 320 × 180</span></header>
-      <div class="canvas-frame" id="scene-frame"><canvas id="scene" width="320" height="180" aria-label="Turntable showcase"></canvas></div>
-      <p class="caption">26 层切片水晶 + 24 层树 + 20 层蘑菇自动旋转 + 4 帧弹跳史莱姆切片动画；金币 / 飞蛾 2D 帧动画与日落光栅场景同框。</p>
-    </article>
-    <div class="duo">
-      <article class="card fade">
-        <header><span class="num">02</span><h2>Slice Lab</h2><span class="tag">lab · 240 × 144</span></header>
-        <div class="canvas-frame" id="lab-frame"><canvas id="lab" width="240" height="144" aria-label="Slice lab"></canvas></div>
-        <p class="caption">水晶的切片间距随时间展开 / 收拢；右侧色标对应 26 个 z 层，展示 <code>draw_stack</code> 的 <code>spacing</code> 与 <code>squash</code>。</p>
+  <div id="pf-status" data-state="loading" role="status" aria-live="polite" aria-atomic="true">正在加载统一演示脚本与 WASM…</div>
+
+  <section id="panel-labs" class="panel panel-labs" role="tabpanel" aria-labelledby="tab-labs">
+    <div class="stage">
+      <article class="card wide fade">
+        <header><span class="num">01</span><h2>Turntable Showcase</h2><span class="tag">scene · 320 × 180</span></header>
+        <div class="canvas-frame" id="scene-frame"><canvas id="scene" width="320" height="180" aria-label="Turntable showcase"></canvas></div>
+        <p class="caption">26 层切片水晶 + 24 层树 + 20 层蘑菇自动旋转 + 4 帧弹跳史莱姆切片动画；金币 / 飞蛾 2D 帧动画与日落光栅场景同框。</p>
       </article>
-      <article class="card fade">
-        <header><span class="num">03</span><h2>Sprite Tokens</h2><span class="tag">tokens · 240 × 72</span></header>
-        <div class="canvas-frame" id="tokens-frame"><canvas id="tokens" width="240" height="72" aria-label="Sprite tokens"></canvas></div>
-        <p class="caption">史莱姆 / 金币 / 飞蛾的帧表动画与时间轴进度条：<code>Animation</code> 的 <code>loop / once / pingpong</code> 与不等长帧时长。</p>
+      <div class="duo">
+        <article class="card fade">
+          <header><span class="num">02</span><h2>Slice Lab</h2><span class="tag">lab · 240 × 144</span></header>
+          <div class="canvas-frame" id="lab-frame"><canvas id="lab" width="240" height="144" aria-label="Slice lab"></canvas></div>
+          <p class="caption">水晶的切片间距随时间展开 / 收拢；右侧色标对应 26 个 z 层，展示 <code>draw_stack</code> 的 <code>spacing</code> 与 <code>squash</code>。</p>
+        </article>
+        <article class="card fade">
+          <header><span class="num">03</span><h2>Sprite Tokens</h2><span class="tag">tokens · 240 × 72</span></header>
+          <div class="canvas-frame" id="tokens-frame"><canvas id="tokens" width="240" height="72" aria-label="Sprite tokens"></canvas></div>
+          <p class="caption">史莱姆 / 金币 / 飞蛾的帧表动画与时间轴进度条：<code>Animation</code> 的 <code>loop / once / pingpong</code> 与不等长帧时长。</p>
+        </article>
+      </div>
+      <article class="card wide fade">
+        <header><span class="num">04</span><h2>Four-View Forge</h2><span class="tag">forge · 320 × 132</span></header>
+        <div class="canvas-frame" id="forge-frame"><canvas id="forge" width="320" height="132" aria-label="Four-view forge"></canvas></div>
+        <p class="caption">四视图雕刻：左侧为 top / side / front / back 像素画，<code>carve_four_views</code> 按「四视图都覆盖才保留」的 visual hull 规则切出 28 层火箭切片，右侧实时旋转。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">05</span><h2>Rig Lab</h2><span class="tag">rig · 320 × 132</span></header>
+        <div class="canvas-frame" id="rig-frame"><canvas id="rig" width="320" height="132" aria-label="Rig lab"></canvas></div>
+        <p class="caption">多部件铰接（<code>Rig</code> / <code>draw_rig</code>）：6 个 z 切片子栈组成像素车——车身 root + 4 个独立绕自身 pivot 旋转的车轮（前轮叠加转向摆动）+ 车顶 <code>offset_z=6</code> 的独立旋转雷达；整车主轴 <code>base_yaw</code> 自转，整组合成后一次外描边。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">06</span><h2>Palette &amp; Blend Lab</h2><span class="tag">blend · 320 × 132</span></header>
+        <div class="canvas-frame" id="blend-frame"><canvas id="blend" width="320" height="132" aria-label="Palette and blend lab"></canvas></div>
+        <p class="caption">左：同一平面调色板法球经 <code>PaletteMap</code> 一次性置换为 AQUA / EMBER / MOSS / ROSE 四种配色；右：橙层通过 <code>BLEND_NORMAL / ADD / MULTIPLY / SCREEN</code> 与蓝底合成（<code>blit_surface_mode</code>）。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">07</span><h2>Pattern Lab</h2><span class="tag">pattern · 320 × 132</span></header>
+        <div class="canvas-frame" id="pattern-frame"><canvas id="pattern" width="320" height="132" aria-label="Pattern lab"></canvas></div>
+        <p class="caption">图案笔刷（<code>PatternBrush</code>）：左 <code>fill_pattern</code> 8×8 棋盘格滚动填充，中 12×8 砖块瓦片竖向滚动；右 <code>stroke_pattern_line</code>（厚度 3）以透明斜纹瓦片画旋转日芒，图案相位随画布坐标连续。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">08</span><h2>Snapshot Lab</h2><span class="tag">snapshot · 320 × 132</span></header>
+        <div class="canvas-frame" id="snapshot-frame"><canvas id="snapshot" width="320" height="132" aria-label="Snapshot lab"></canvas></div>
+        <p class="caption">画布快照存取（<code>snapshot_surface</code> / <code>encode_snapshot</code> / <code>decode_snapshot</code> / <code>restore_snapshot</code>）：每 0.75s 对 60×40 实时画面拍快照 → RLE 序列化 → 解码 → 还原到右侧表面（滞后一目了然）；底部位图字体显示 RLE token 数与 <code>MATCH/DIFF</code>。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">09</span><h2>Animation Lab</h2><span class="tag">timeline · 320 × 132</span></header>
+        <div class="canvas-frame" id="timeline-frame"><canvas id="timeline" width="320" height="132" aria-label="Animation lab"></canvas></div>
+        <p class="caption">时间轴轨道与帧事件（<code>Timeline</code> / <code>AnimTrack</code> / <code>FrameEvent</code>）：SLIME 轨道 loop 播放、SPARK 轨道 pingpong 往返，进入带事件标记的帧会触发回调并累计 CALLBACKS；右侧 <code>blend_sprites</code> 在 AQUA 与 EMBER 法球间做 alpha 感知的交叉淡化（<code>W %</code>）。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">10</span><h2>Mathematical Graphics Lab</h2><span class="tag">math · 320 × 180</span></header>
+        <div class="canvas-frame" id="math-frame"><canvas id="math" width="320" height="180" aria-label="Mathematical graphics lab"></canvas></div>
+        <p class="caption">解析曲线（直线/抛物线/心形线/玫瑰线）、Bézier 与 clamped B-spline、Fourier 轮廓重建、Koch 雪花与 Mandelbrot、L-system 分形植物、value noise / fBm 云层与量化地形。所有采样、迭代与光栅化都在 wasm 内完成。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">11</span><h2>FieldKit Lab</h2><span class="tag">field · 320 × 132</span></header>
+        <div class="canvas-frame" id="field-frame"><canvas id="field" width="320" height="132" aria-label="Procedural field and texture lab"></canvas></div>
+        <p class="caption">D2M1N3 多项式高度场 + 解析梯度/地形法线；ridged 地形、域扭曲 marble、年轮 wood、量化 stone。地形上的箭头直接来自解析法线，不使用有限差分。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">12</span><h2>WarpGraph Lab</h2><span class="tag">warp · 320 × 132</span></header>
+        <div class="canvas-frame" id="warp-frame"><canvas id="warp" width="320" height="132" aria-label="Domain warping graph lab"></canvas></div>
+        <p class="caption">静态 warp 图 + forward-mode AD：marble / cloud / stone / swirl / terrain 五种预设；每个采样点同时得到 warped 坐标、2×2 Jacobian 与解析法线。移动标记展示 swirl 域的坐标位移和法线方向。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">13</span><h2>CurveCore Lab</h2><span class="tag">curve · 320 × 132</span></header>
+        <div class="canvas-frame" id="curve-frame"><canvas id="curve" width="320" height="132" aria-label="Curve arc length and simplification lab"></canvas></div>
+        <p class="caption">double 精度折线、L∞ 点段距离与离散/sampled Fréchet；本地简化保留误差界，弧长恒速重采样、miter offset 与 dash 相位动画。所有几何计算都在 wasm 内完成。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">14</span><h2>SDF Atlas Lab</h2><span class="tag">sdf · 320 × 132</span></header>
+        <div class="canvas-frame" id="sdf-frame"><canvas id="sdf" width="320" height="132" aria-label="Signed distance field atlas lab"></canvas></div>
+        <p class="caption">闭合 contour → 固定点有符号距离场；winding 判定内外侧，双线性采样生成清晰边缘与 glow；shelf packing 将多个 SDF 合并为带 padding 的 atlas，可供字体、图标、描边与碰撞掩码使用。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">15</span><h2>SlicePBR Lab</h2><span class="tag">pbr · 320 × 132</span></header>
+        <div class="canvas-frame" id="pbr-frame"><canvas id="pbr" width="320" height="132" aria-label="Metallic roughness slice shading lab"></canvas></div>
+        <p class="caption">切片法线驱动的 metallic-roughness BRDF：GGX 高光、Smith 几何项、Schlick Fresnel 与 dielectric coat 第二 lobe。三组精灵球比较金属、粗糙介质与透明涂层；可选 IBL glint 提供确定性环境高光，旧式量化材质路径保持不变。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">16</span><h2>Slice Transmittance Lab</h2><span class="tag">light-side atlas · 320 × 132</span></header>
+        <div class="canvas-frame" id="transmittance-frame"><canvas id="transmittance" width="320" height="132" aria-label="Slice transmittance and area light shadow lab"></canvas></div>
+        <p class="caption">光侧 depth atlas 保存每层切片占用，Beer-Lambert 透射率沿光线累积；4/8 个固定面积光采样产生确定性软阴影。半透明精灵按 front-to-back premultiplied alpha 合成，atlas 分辨率与屏幕解耦；可选低分辨率 SDF soft-shadow atlas 增加接触阴影。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">17</span><h2>Fourier Contour Lab</h2><span class="tag">radix-2 FFT · 320 × 132</span></header>
+        <div class="canvas-frame" id="fourier-frame"><canvas id="fourier" width="320" height="132" aria-label="FFT contour morph and epicycle lab"></canvas></div>
+        <p class="caption">固定 radix-2 plan、bit-reversal 与 twiddle 表；闭合轮廓按弧长周期重采样后做 FFT、低通滤波与系数 morph。右侧 epicycle 链逐频率重建轮廓，旧 DFT API 保持为参考路径。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">18</span><h2>GrammarTurtle 3D Lab</h2><span class="tag">derivation steps · 320 × 132</span></header>
+        <div class="canvas-frame" id="grammar-frame"><canvas id="grammar" width="320" height="132" aria-label="Deterministic 3D grammar plant lab"></canvas></div>
+        <p class="caption">Vec3 朝向帧、yaw/pitch/roll、branch stack、枝宽衰减、tropism 与叶片模块；按 derivation step 显式生长，几何不读取墙钟。画家排序后复用 crisp 像素线栅格化，字符串与 segment 均有硬上限。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">19</span><h2>Grid Laplacian Lab</h2><span class="tag">heightfield · 320 × 132</span></header>
+        <div class="canvas-frame" id="grid-frame"><canvas id="grid" width="320" height="132" aria-label="Grid Laplacian smoothing and cleanup lab"></canvas></div>
+        <p class="caption">right-triangle cotangent/grid 权重、固定 Jacobi 平滑、曲率感知描边与 isolated/hole 清理；可直接从 FieldKit 高度场或 SliceStack alpha 占用构建。所有 stencil 跳过无效边界，迭代次数显式固定。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">20</span><h2>Projective Geometry Lab</h2><span class="tag">join / meet · 320 × 132</span></header>
+        <div class="canvas-frame" id="geometry-frame"><canvas id="geometry" width="320" height="132" aria-label="Slice planes, light frustum, join and meet lab"></canvas></div>
+        <p class="caption">齐次点、Plücker 直线与平面 join/meet；slice plane 距离、六面 light/view frustum 包含和球体相交测试。工具层不替换现有矩阵/相机热路径，只服务建模、剔除与几何诊断。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">21</span><h2>Fractal Flames Lab</h2><span class="tag">fixed-sample inference · 320 × 132</span></header>
+        <div class="canvas-frame" id="flame-frame"><canvas id="flame" width="320" height="132" aria-label="Deterministic fractal flames preview lab"></canvas></div>
+        <p class="caption">xorshift32 固定 seed、固定样本数、仿射 transform + 非线性 variation、log-density 色调映射与低分辨率最近邻预览。三组预设展示 spiral / coral / galaxy，不使用运行时神经网络或随机闪烁。</p>
+      </article>
+      <article class="card wide fade">
+        <header><span class="num">22</span><h2>Pixel HQ Lab</h2><span class="tag">HQ4x upscale · 38 × 22 → 152 × 88</span></header>
+        <div class="canvas-frame" id="hq-frame"><canvas id="hq" width="320" height="132" aria-label="Deterministic HQ pixel-art upscale comparison lab"></canvas></div>
+        <p class="caption">YUV 相似度门限 + 对角边子像素角切（HQ2x/3x/4x）：同一 38×22 夜色城堡左边最近邻 4×、右边 HQ4x。水平/垂直边、单像素星点与 1px 线保持锐利，斜线、山脊、月牙与屋顶斜坡获得平滑的像素阶梯；所有判定为整数运算、可重复且只输出调色板色或确定性混色。</p>
       </article>
     </div>
-    <article class="card wide fade">
-      <header><span class="num">04</span><h2>Four-View Forge</h2><span class="tag">forge · 320 × 132</span></header>
-      <div class="canvas-frame" id="forge-frame"><canvas id="forge" width="320" height="132" aria-label="Four-view forge"></canvas></div>
-      <p class="caption">四视图雕刻：左侧为 top / side / front / back 像素画，<code>carve_four_views</code> 按「四视图都覆盖才保留」的 visual hull 规则切出 28 层火箭切片，右侧实时旋转。</p>
-    </article>
-    <article class="card wide fade">
-      <header><span class="num">05</span><h2>Rig Lab</h2><span class="tag">rig · 320 × 132</span></header>
-      <div class="canvas-frame" id="rig-frame"><canvas id="rig" width="320" height="132" aria-label="Rig lab"></canvas></div>
-      <p class="caption">多部件铰接（<code>Rig</code> / <code>draw_rig</code>）：6 个 z 切片子栈组成像素车——车身 root + 4 个独立绕自身 pivot 旋转的车轮（前轮叠加转向摆动）+ 车顶 <code>offset_z=6</code> 的独立旋转雷达；整车主轴 <code>base_yaw</code> 自转，整组合成后一次外描边。</p>
-    </article>
-    <article class="card wide fade">
-      <header><span class="num">06</span><h2>Palette &amp; Blend Lab</h2><span class="tag">blend · 320 × 132</span></header>
-      <div class="canvas-frame" id="blend-frame"><canvas id="blend" width="320" height="132" aria-label="Palette and blend lab"></canvas></div>
-      <p class="caption">左：同一平面调色板法球经 <code>PaletteMap</code> 一次性置换为 AQUA / EMBER / MOSS / ROSE 四种配色；右：橙层通过 <code>BLEND_NORMAL / ADD / MULTIPLY / SCREEN</code> 与蓝底合成（<code>blit_surface_mode</code>）。</p>
-    </article>
-    <article class="card wide fade">
-      <header><span class="num">07</span><h2>Pattern Lab</h2><span class="tag">pattern · 320 × 132</span></header>
-      <div class="canvas-frame" id="pattern-frame"><canvas id="pattern" width="320" height="132" aria-label="Pattern lab"></canvas></div>
-      <p class="caption">图案笔刷（<code>PatternBrush</code>）：左 <code>fill_pattern</code> 8×8 棋盘格滚动填充，中 12×8 砖块瓦片竖向滚动；右 <code>stroke_pattern_line</code>（厚度 3）以透明斜纹瓦片画旋转日芒，图案相位随画布坐标连续。</p>
-    </article>
-    <article class="card wide fade">
-      <header><span class="num">08</span><h2>Snapshot Lab</h2><span class="tag">snapshot · 320 × 132</span></header>
-      <div class="canvas-frame" id="snapshot-frame"><canvas id="snapshot" width="320" height="132" aria-label="Snapshot lab"></canvas></div>
-      <p class="caption">画布快照存取（<code>snapshot_surface</code> / <code>encode_snapshot</code> / <code>decode_snapshot</code> / <code>restore_snapshot</code>）：每 0.75s 对 60×40 实时画面拍快照 → RLE 序列化 → 解码 → 还原到右侧表面（滞后一目了然）；底部位图字体显示 RLE token 数与 <code>MATCH/DIFF</code>。</p>
-    </article>
-    <article class="card wide fade">
-      <header><span class="num">09</span><h2>Animation Lab</h2><span class="tag">timeline · 320 × 132</span></header>
-      <div class="canvas-frame" id="timeline-frame"><canvas id="timeline" width="320" height="132" aria-label="Animation lab"></canvas></div>
-      <p class="caption">时间轴轨道与帧事件（<code>Timeline</code> / <code>AnimTrack</code> / <code>FrameEvent</code>）：SLIME 轨道 loop 播放、SPARK 轨道 pingpong 往返，进入带事件标记的帧会触发回调并累计 CALLBACKS；右侧 <code>blend_sprites</code> 在 AQUA 与 EMBER 法球间做 alpha 感知的交叉淡化（<code>W %</code>）。</p>
-    </article>
+    <footer>
+      engine: Surface · Bresenham · midpoint circle/ellipse · scanline polygon · flood fill · Bayer dither · Sprite2D · Animation · SliceStack · draw_stack · StackClip · carve_four_views · font · draw_stack_lit · Rig / draw_rig · PaletteMap · blend modes · PatternBrush · Snapshot RLE · Timeline events · blend_sprites · coverage AA · adaptive Bezier · Perlin/Simplex · parametric curves · Bezier/B-spline · Fourier · Koch/Mandelbrot · L-system · value noise/fBm · polynomial fields · marble/wood/stone · WarpGraph / forward AD · arc length · L∞ Fréchet simplification · offset/dash · SDF bake/sample/atlas · GGX/Smith/Fresnel SlicePBR · light-side Slice Transmittance · radix-2 FFT / Fourier Contour · 3D GrammarTurtle · Grid Laplacian · Projective Geometry · Fractal Flames<br />
+      Pixel HQ edge scaling · MoonBit 0.1.20261207 → WebAssembly (linear memory) · zero JS frame drawing (normal path) · no interaction
+    </footer>
   </section>
-  <footer>
-    engine: Surface · Bresenham · midpoint circle/ellipse · scanline polygon · flood fill · Bayer dither · Sprite2D · Animation · SliceStack · draw_stack · StackClip · carve_four_views · font · draw_stack_lit · Rig / draw_rig · PaletteMap · blend modes · PatternBrush · Snapshot RLE · Timeline events · blend_sprites<br />
-    MoonBit 0.1.20261207 → WebAssembly (linear memory) · zero JS drawing code · no interaction
-  </footer>
+
+  <section id="panel-dsl" class="panel panel-dsl" role="tabpanel" aria-labelledby="tab-dsl" hidden>
+    <header class="section-intro fade">
+      <div class="eyebrow">PIXEL MODELING · SCENE SHAPING · ANIMATION · .PXS DSL · MOONBIT → WASM</div>
+      <h2>Pixel Foundry <span>.pxs 像素建模 / 场景展厅</span></h2>
+      <p>一个面向像素创作的全栈引擎：<b>2D / 2.5D / 3D 经典场景</b>都是一等空间；sprite-stacking skill（四视图 carve、layer sprite 切片、叠层渲染）与精灵动画是核心建模工作流。下面的场景全部由 <code>.pxs</code> 文本声明，经 <b>wasm 内</b>的 MoonBit 解析器/编译器/运行时渲染——JS 不解析 DSL、不绘图，最终引擎产物只有一个 <code>pixel_foundry.wasm</code>。</p>
+    </header>
+    <div class="chapters">
+      <article class="card fade">
+        <header><span class="num">01</span><h2>Classic 2D · Garden</h2><span class="tag">2d_garden.pxs · 320 × 180</span></header>
+        <div class="canvas-frame" id="scene-2d-frame"><canvas id="scene-2d" width="320" height="180" aria-label="2D DSL garden scene"></canvas></div>
+        <p class="caption"><b>2D 经典场景：</b><code>space=2d</code> 屏幕空间。视差 <code>layer</code>（远云/中景山/水池反光）、<code>gradient / glow / stars / ellipse / polygon / rect / pattern</code> 背景操作、字符画 sprite + 不等长帧 clip、timeline <code>track</code> 帧事件与 <code>event_text</code>、<code>particle</code> 萤火粒子（<code>layer=front</code>）、多色渐变/云层背景操作，100% 由 <code>.pxs</code> 编译渲染。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">02</span><h2>Classic 2.5D · Harbour</h2><span class="tag">2.5d_harbor.pxs · 320 × 180</span></header>
+        <div class="canvas-frame" id="scene-25d-frame"><canvas id="scene-25d" width="320" height="180" aria-label="2.5D DSL harbor scene"></canvas></div>
+        <p class="caption"><b>2.5D 经典场景：</b><code>space=2.5d</code> 斜视相机 + y-sort 深度排序 + 投影软影。小屋由 4 张 layer sprite <code>slices</code> 切出（<code>emissive y</code> 发光窗）、屋顶/灯塔来自 <code>cone/box</code> 形状、板条箱来自四视图 sprite <code>carve</code>、主角是 <code>clip</code> billboard 精灵；瓦片广场与条纹海面视差滚动。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">03</span><h2>Classic 3D · Studio</h2><span class="tag">3d_studio.pxs · 320 × 180</span></header>
+        <div class="canvas-frame" id="scene-3d-frame"><canvas id="scene-3d" width="320" height="180" aria-label="3D DSL studio scene"></canvas></div>
+        <p class="caption"><b>3D 经典场景：</b><code>space=3d</code> OrbitCamera 转台 + <code>StackMaterial</code>（specular / shine / rim / bands 扫掠）+ 法线光照 + 投影软影 + 外描边。金属 / 电介质 / 蜡球、清漆环面、槽纹柱与倒角台座全部由 <code>sphere / torus / cylinder / box</code> 切片形状 + 材质表达式生成，<code>sort_bias</code> 保证台座先绘制。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">04</span><h2>Classic 3D · Physics Bouncer</h2><span class="tag">3d_bouncer.pxs · 320 × 180</span></header>
+        <div class="canvas-frame" id="scene-bouncer-frame"><canvas id="scene-bouncer" width="320" height="180" aria-label="3D DSL physics bouncer scene"></canvas></div>
+        <p class="caption"><b>3D 物理场景：</b><code>physics { gravity bounds ball ... }</code> 在 wasm 内驱动固定步长 60Hz 的 <code>PhysicsWorld</code>；8 颗不同材质切片球在三维容器里下落、碰撞、弹跳休眠，实体位置由物理球实时写入 <code>Stage</code>（含初始 <code>at</code> 与 <code>velocity</code>、半径/弹性）。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">05</span><h2>Classic 3D · Rig Bot</h2><span class="tag">3d_rig.pxs · 320 × 180</span></header>
+        <div class="canvas-frame" id="scene-rig-frame"><canvas id="scene-rig" width="320" height="180" aria-label="3D DSL rig scene"></canvas></div>
+        <p class="caption"><b>3D 层级绑定：</b><code>rig</code> 把多个 <code>model</code> 组装成多部件切片体（<code>part / parent / offset / pivot / yaw</code>）；part yaw 可用表达式驱动动画，实体持有独立克隆，随 OrbitCamera 与 Stage 光照/阴影/描边一起渲染；<code>particle</code> 火花粒子 + <code>effect { vignette scanlines }</code> 屏幕后期。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">06</span><h2>Reuse · Two Moods, One Source</h2><span class="tag">reuse_duo.pxs · 2 × 160 × 120</span></header>
+        <div class="duo-frames">
+          <div class="canvas-frame" id="scene-reuse0-frame"><canvas id="scene-reuse0" width="160" height="120" aria-label="Reused warm scene"></canvas></div>
+          <div class="canvas-frame" id="scene-reuse1-frame"><canvas id="scene-reuse1" width="160" height="120" aria-label="Reused cool scene"></canvas></div>
+        </div>
+        <p class="caption"><b>资源复用 / 多场景源文件：</b>同一个 <code>.pxs</code> 共享 <code>palette</code>、切片模型 <code>model</code> 与层级 <code>rig</code>，声明两个独立 <code>scene</code>（warm / cool 不同相机、灯光、渐变、粒子与 effect）。WASM 新增 <code>pf_dsl_scene_count</code> / <code>pf_dsl_load_at</code> 按索引加载；<code>pf_dsl_load</code> 仍默认加载场景 0。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">07</span><h2>Classic 3D · Orrery</h2><span class="tag">3d_orrery.pxs · 320 × 180</span></header>
+        <div class="canvas-frame" id="scene-orrery-frame"><canvas id="scene-orrery" width="320" height="180" aria-label="3D DSL orrery scene"></canvas></div>
+        <p class="caption"><b>3D 机械浑天仪：</b>模型帧动画 <code>clip sun_pulse</code>（切片太阳明暗脉动）+ 表达式驱动的 3D 椭圆轨道行星（<code>cos/sin</code> 世界坐标、投影轨迹）+ 扁平 <code>torus</code> 环仪 + <code>track</code> 帧事件（<code>event_text</code> 显示 PULSE / FLARE）+ <code>particle</code> 光尘与 <code>effect</code> 暗角。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">08</span><h2>Classic 3D · Slice Gallery</h2><span class="tag">3d_gallery.pxs · 320 × 180</span></header>
+        <div class="canvas-frame" id="scene-gallery-frame"><canvas id="scene-gallery" width="320" height="180" aria-label="3D DSL slice gallery scene"></canvas></div>
+        <p class="caption"><b>3D 像素光廊：</b>对称 <code>cylinder</code> 柱廊 + <code>box</code> 地台 + 悬浮 <code>sphere / torus / cone</code> artefacts；自发光晶体、Blinn 高光、轨道相机、投影软影、确定性 <code>particle</code> 光尘与 <code>effect</code> 暗角/扫描线，全部由单个 <code>.pxs</code> 声明。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">09</span><h2>Library Import · Shared Assets</h2><span class="tag">assets/common.pxs + 3d_library.pxs · 2 × 160 × 120</span></header>
+        <div class="duo-frames">
+          <div class="canvas-frame" id="scene-library0-frame"><canvas id="scene-library0" width="160" height="120" aria-label="Library imported warm scene"></canvas></div>
+          <div class="canvas-frame" id="scene-library1-frame"><canvas id="scene-library1" width="160" height="120" aria-label="Library imported cool scene"></canvas></div>
+        </div>
+        <p class="caption"><b>跨文件资产库：</b><code>assets/common.pxs</code> 声明 <code>library common</code> 与共享 palette/model；<code>3d_library.pxs</code> 通过 <code>import common</code> 声明两个独立场景。WASM 提供 <code>pf_dsl_library_load</code> 与 <code>pf_dsl_load_at_with_library</code>，解析、校验、资产编译与场景编译全部在 wasm 内完成。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">10</span><h2>Nested Library · Load-order Flattening</h2><span class="tag">common → leaf → 3d_nested_library.pxs · 320 × 180</span></header>
+        <div class="canvas-frame" id="scene-nested-frame"><canvas id="scene-nested" width="320" height="180" aria-label="Nested library imported scene"></canvas></div>
+        <p class="caption"><b>嵌套资产库：</b><code>assets/leaf.pxs</code> 通过 <code>import common</code> 复用底层 palette/model，再声明派生 <code>bloom</code>；场景只 <code>import leaf</code>。依赖在编译时 flatten，循环与前向引用由构造顺序排除，命名材质也可跨库复用。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">11</span><h2>Native Migration · Material Matrix</h2><span class="tag">3d_material_matrix.pxs · 320 × 180</span></header>
+        <div class="canvas-frame" id="scene-matrix-frame"><canvas id="scene-matrix" width="320" height="180" aria-label="Migrated studio material matrix scene"></canvas></div>
+        <p class="caption"><b>原生素材矩阵迁移：</b>原生 <code>showcase_studio</code> 的台座、两排金属/介质球 roughness 扫掠、清漆环、粉笔柱与蜡球全部改由单个 <code>.pxs</code> 声明；实体级 <code>specular/shine/rim/bands</code> 覆盖、投影阴影、相机表达式与 <code>effect</code> 均由 DSL 运行时驱动。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">12</span><h2>Native Migration · Solar System</h2><span class="tag">3d_solar.pxs · 320 × 180</span></header>
+        <div class="canvas-frame" id="scene-solar-frame"><canvas id="scene-solar" width="320" height="180" aria-label="Migrated solar system scene"></canvas></div>
+        <p class="caption"><b>太阳系迁移：</b>八颗切片行星沿倾角三角轨道运行，含发光太阳、地球卫星、土星环、尘埃粒子与星空背景；所有轨道位置、yaw、材质与阴影均由 <code>.pxs</code> 表达式声明，无原生 C 式场景代码。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">13</span><h2>Native Migration · Floating Atmosphere</h2><span class="tag">3d_atmosphere.pxs · 320 × 180</span></header>
+        <div class="canvas-frame" id="scene-atmosphere-frame"><canvas id="scene-atmosphere" width="320" height="180" aria-label="Migrated floating atmosphere scene"></canvas></div>
+        <p class="caption"><b>云海浮岛迁移：</b>原生 <code>showcase_atmosphere</code> 的暖色日落、分层滚动云带、切片浮岛与树木、瀑布粒子与飞鸟，全部改由 <code>.pxs</code> 的 backdrop / entity / particle / effect 声明。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">14</span><h2>Native Migration · Twilight Harbour</h2><span class="tag">3d_city.pxs · 320 × 180</span></header>
+        <div class="canvas-frame" id="scene-city-frame"><canvas id="scene-city" width="320" height="180" aria-label="Migrated twilight harbour city scene"></canvas></div>
+        <p class="caption"><b>暮色港口迁移：</b>原生 <code>showcase_city</code> 的暮色渐变、梯田山城、切片小屋/城堡/塔楼与灯塔、海面游船、两座浮岛、灯塔扫光、瀑布/烟雾/萤火/灯笼粒子，改由 <code>.pxs</code> 的 backdrop / model / entity / particle / effect 声明并由同一 3D 切片运行时渲染。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">15</span><h2>Native Migration · Gallery Rotunda</h2><span class="tag">3d_rotunda.pxs · 320 × 180</span></header>
+        <div class="canvas-frame" id="scene-rotunda-frame"><canvas id="scene-rotunda" width="320" height="180" aria-label="Migrated gallery rotunda scene"></canvas></div>
+        <p class="caption"><b>画廊圆厅迁移：</b>原生 <code>showcase_gallery</code> 的暗色柱廊圆厅、发光窗棂、透视地缝、抛光台座、悬浮玻璃球与三颗环绕自发光灯笼球，改由 <code>.pxs</code> 的 backdrop / model / entity 表达式声明；地面与球体光晕随轨道投影由表达式驱动。</p>
+      </article>
+    </div>
+    <footer>
+      .pxs → pf.dsl.load / pf.dsl.render → pf.dsl.imageData → putImageData<br />
+      parser · validator · compiler · runtime · renderer all inside Pixel Foundry MoonBit → WASM · final artifact: pixel_foundry.wasm
+    </footer>
+  </section>
+
+  <section id="panel-showcase" class="panel panel-showcase" role="tabpanel" aria-labelledby="tab-showcase" hidden>
+    <header class="section-intro fade">
+      <div class="eyebrow">PIXEL FOUNDRY · NATIVE CAPABILITY SAMPLES · SPRITE-SLICE 3D · MOONBIT → WASM</div>
+      <h2>Native Samples <span>原生 3D 能力样例</span></h2>
+      <p>这些是引擎原生能力的自动播放样例：场景相机、材质、灯光、时间结构、物理、大气、天体与黑洞，几何全部由<b>精灵切片</b>（z 轴水平 sprite slices）或程序化像素场构成，全部在软件帧缓冲里逐像素绘制。没有 GPU 管线，没有交互；正式 DSL 场景见 <a href="#dsl">.pxs DSL 展厅</a>。</p>
+    </header>
+    <div class="chapters">
+      <article class="card fade">
+        <header><span class="num">01</span><h2>Studio · 影棚材质矩阵</h2><span class="tag">studio · 320 × 180</span></header>
+        <div class="canvas-frame" id="studio-frame"><canvas id="studio" width="320" height="180" aria-label="Studio showcase"></canvas></div>
+        <p class="caption"><b>静态构图与材质：</b>精灵切片球体矩阵——5 颗金色金属球与 5 颗蓝色电介质球沿行做粗糙度扫掠（<code>StackMaterial</code> 的 <code>specular / shininess</code> 渐变），清漆青绿环面、粉笔槽纹柱、带 rim 的暖蜡球；法线光照 + <code>OrbitCamera</code> 转台 + 投影软影 + 一次外描边。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">02</span><h2>Gallery · 光廊多灯</h2><span class="tag">gallery · 320 × 180</span></header>
+        <div class="canvas-frame" id="gallery-frame"><canvas id="gallery" width="320" height="180" aria-label="Gallery showcase"></canvas></div>
+        <p class="caption"><b>暗调光廊与反射：</b>四根槽纹切片柱围绕抛光台座；中央发光玻璃球上下浮动，青 / 琥珀 / 青柠三颗自发光灯球沿 3D 轨道运行，带像素光晕、地面反光与两侧彩色光窗。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">03</span><h2>Orrery · 浑天仪时间结构</h2><span class="tag">orrery · 320 × 180</span></header>
+        <div class="canvas-frame" id="orrery-frame"><canvas id="orrery" width="320" height="180" aria-label="Orrery showcase"></canvas></div>
+        <p class="caption"><b>确定性 tick：</b>60 Hz 整数 tick 闭式求值——3 颗倾斜轨道上的切片行星按开普勒式递减角速度运动，外侧两颗各带一颗卫星；轨道虚线、刻度环背景、发光太阳与分层光晕。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">04</span><h2>Physics · 碰撞粒子</h2><span class="tag">physics · 320 × 180</span></header>
+        <div class="canvas-frame" id="physics-frame"><canvas id="physics" width="320" height="180" aria-label="Physics showcase"></canvas></div>
+        <p class="caption"><b>固定步长 3D 物理：</b>12 颗不同大小的切片球在容器里受重力下落、与墙面/地板弹性回弹并做等质量球-球碰撞冲量（<code>PhysicsWorld::step</code>）；线框边界、地面网格与随高度衰减的投影软影。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">05</span><h2>Atmosphere · 云海舷窗</h2><span class="tag">atmosphere · 320 × 180</span></header>
+        <div class="canvas-frame" id="atmosphere-frame"><canvas id="atmosphere" width="320" height="180" aria-label="Atmosphere showcase"></canvas></div>
+        <p class="caption"><b>程序化云海与浮空岛：</b>三层滚动噪声云带（暖色远云 → 紫红中云 → 靛蓝近云）视差滚动，低日、分层光晕与半透明神光柱；精灵切片浮岛 + 树 + 像素瀑布，飞鸟与闪烁星空。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">06</span><h2>Solar · 太阳系天体</h2><span class="tag">solar · 320 × 180</span></header>
+        <div class="canvas-frame" id="solar-frame"><canvas id="solar" width="320" height="180" aria-label="Solar showcase"></canvas></div>
+        <p class="caption"><b>天体系统：</b>太阳 + 8 颗切片行星（带纹气态巨行星、地球式大陆/极冠、冰巨星），开普勒式轨道速度与倾角；地月系统、土星前后环弧、84 颗小行星带点与散点星场。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">07</span><h2>City · 暮光港湾</h2><span class="tag">city · 320 × 180</span></header>
+        <div class="canvas-frame" id="city-frame"><canvas id="city" width="320" height="180" aria-label="City showcase"></canvas></div>
+        <p class="caption"><b>暮光港湾 · 浮光之城：</b>梯田山坡上 11 座切片建筑（发光窗、城堡、塔、灯塔），灯塔光束扫过海面；切片船只往返、两座浮空岛瀑布、水面波光、烟囱烟雾、天灯与萤火、弯月与远山。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">08</span><h2>Blackhole · 史瓦西时空</h2><span class="tag">blackhole · 320 × 180</span></header>
+        <div class="canvas-frame" id="blackhole-frame"><canvas id="blackhole" width="320" height="180" aria-label="Blackhole showcase"></canvas></div>
+        <p class="caption"><b>像素版时空：</b>屏幕空间引力偏折 <code>β = r − rE²/r</code> 透镜化星场；旋转吸积盘带多普勒增束（左侧迎面白蓝炽亮、右侧远离暗红）、黑盘阴影、光子环与上弧透镜像。</p>
+      </article>
+    </div>
+    <footer>
+      engine: StackMaterial specular / rim / toon bands · stack_from_slice_sprites · stage world / OrbitCamera / painter sort / shadows · timeline events · PhysicsWorld · slider rays · sprite-slice spheres / torus / columns / boxes / islands · sprite-slice houses &amp; boats · per-pixel lensing &amp; disk<br />
+      MoonBit 0.1.20261207 → WebAssembly (linear memory) · zero JS frame drawing (normal path) · no interaction · Pixel Foundry v0.1
+    </footer>
+  </section>
+
+  <section id="panel-art" class="panel panel-art" role="tabpanel" aria-labelledby="tab-art" hidden>
+    <header class="section-intro fade">
+      <div class="eyebrow">PURE INDEXED ART · PROCEDURAL KEYFRAME · STATIC TICK · MOONBIT → WASM</div>
+      <h2>Indexed Art <span>沙丘遗迹 · 16 / 32 / 64 色</span></h2>
+      <p>256×224 的纯编码程序化关键帧与 12fps 确定性动画：固定 seed 生成 material ID / light / depth 场，再经 4/8 段 ramp 与 Bayer dither 映射为嵌套调色板索引。行走、围巾、沙尘、飞鸟、雾与日光全部由数学公式驱动；无图片、无外部资产、无 alpha / AA / glow blend / mix / PBR / HQ。</p>
+      <div class="art-meta">seed <code>1337</code> · canonical tick <code>0</code> · 12 fps · 20 s loop · 3 hero + 6 preview · 9 canvas</div>
+    </header>
+    <div class="art-controls" aria-label="Indexed Art 播放控制">
+      <button id="art-play" type="button" disabled aria-pressed="true">暂停</button>
+      <button id="art-restart" type="button" disabled>重启</button>
+      <input id="art-seek" type="range" min="0" max="20000" step="1" value="0" disabled aria-label="动画时间" />
+      <output id="art-time" for="art-seek">0.00 s</output>
+      <span class="art-control-hint">行走 / 围巾 / 沙尘 / 飞鸟 / 雾与日光</span>
+    </div>
+    <div class="art-heroes">
+      <article class="card fade">
+        <header><span class="num">01</span><h2>16 Colors</h2><span class="tag">256 × 224</span></header>
+        <div class="canvas-frame"><canvas id="art-hero-16" width="256" height="224" aria-label="16 color indexed sand ruins"></canvas></div>
+        <p class="art-stats">unique <span data-art-colors="art-hero-16">—</span> · hash <code data-art-hash="art-hero-16">—</code></p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">02</span><h2>32 Colors</h2><span class="tag">256 × 224</span></header>
+        <div class="canvas-frame"><canvas id="art-hero-32" width="256" height="224" aria-label="32 color indexed sand ruins"></canvas></div>
+        <p class="art-stats">unique <span data-art-colors="art-hero-32">—</span> · hash <code data-art-hash="art-hero-32">—</code></p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">03</span><h2>64 Colors</h2><span class="tag">256 × 224</span></header>
+        <div class="canvas-frame"><canvas id="art-hero-64" width="256" height="224" aria-label="64 color indexed sand ruins"></canvas></div>
+        <p class="art-stats">unique <span data-art-colors="art-hero-64">—</span> · hash <code data-art-hash="art-hero-64">—</code></p>
+      </article>
+    </div>
+    <div class="art-previews">
+      <article class="card fade">
+        <header><span class="num">04</span><h2>A · Ramp 4</h2><span class="tag">dither off</span></header>
+        <div class="canvas-frame"><canvas id="art-preview-a4" width="128" height="112" aria-label="Amber Dusk ramp four without dither"></canvas></div>
+        <p class="art-stats">unique <span data-art-colors="art-preview-a4">—</span> · hash <code data-art-hash="art-preview-a4">—</code></p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">05</span><h2>A · Ramp 4</h2><span class="tag">dither on</span></header>
+        <div class="canvas-frame"><canvas id="art-preview-a4d" width="128" height="112" aria-label="Amber Dusk ramp four with Bayer dither"></canvas></div>
+        <p class="art-stats">unique <span data-art-colors="art-preview-a4d">—</span> · hash <code data-art-hash="art-preview-a4d">—</code></p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">06</span><h2>A · Ramp 8</h2><span class="tag">dither on</span></header>
+        <div class="canvas-frame"><canvas id="art-preview-a8d" width="128" height="112" aria-label="Amber Dusk ramp eight with Bayer dither"></canvas></div>
+        <p class="art-stats">unique <span data-art-colors="art-preview-a8d">—</span> · hash <code data-art-hash="art-preview-a8d">—</code></p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">07</span><h2>B · Ramp 4</h2><span class="tag">dither off</span></header>
+        <div class="canvas-frame"><canvas id="art-preview-b4" width="128" height="112" aria-label="Turquoise Moon ramp four without dither"></canvas></div>
+        <p class="art-stats">unique <span data-art-colors="art-preview-b4">—</span> · hash <code data-art-hash="art-preview-b4">—</code></p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">08</span><h2>B · Ramp 8</h2><span class="tag">dither off</span></header>
+        <div class="canvas-frame"><canvas id="art-preview-b8" width="128" height="112" aria-label="Turquoise Moon ramp eight without dither"></canvas></div>
+        <p class="art-stats">unique <span data-art-colors="art-preview-b8">—</span> · hash <code data-art-hash="art-preview-b8">—</code></p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">09</span><h2>B · Ramp 8</h2><span class="tag">dither on</span></header>
+        <div class="canvas-frame"><canvas id="art-preview-b8d" width="128" height="112" aria-label="Turquoise Moon ramp eight with Bayer dither"></canvas></div>
+        <p class="art-stats">unique <span data-art-colors="art-preview-b8d">—</span> · hash <code data-art-hash="art-preview-b8d">—</code></p>
+      </article>
+    </div>
+    <footer>
+      material ID → light / depth → ColorRamp → IndexedSurface (8 bpp) → palette[index] RGBA<br />
+      deterministic 12fps timeline · static previews · animated hero cache key: (profile, variant, seed, tick)
+    </footer>
+  </section>
+
+  <section id="panel-creatures" class="panel panel-creatures" role="tabpanel" aria-labelledby="tab-creatures" hidden>
+    <header class="section-intro fade">
+      <div class="eyebrow">CREATURE FOUNDRY · SKELETON → SDF → 2.5D LIGHT → PIXEL-ART POST · MOONBIT → WASM</div>
+      <h2>Creature Foundry <span>生物塑造工坊 · 人物 / 动物 / 生物</span></h2>
+      <p>每个生物是一棵<b>锥形胶囊骨骼树</b>：谐波关键帧驱动姿态循环，正交转身把每根骨骼投影为 2D round-cone / 圆角盒 SDF，逐像素<b>深度缓冲</b>决定近肢与远肢的遮挡；膨胀法线、接触阴影与轮廓光给出体积，OKLab <b>色相偏移 ramp</b> 把连续光照量化为色阶集群，再经选择性描边、孤儿色阶清理与 AA。所有贴图（肚白、尾尖、鳞片、褶皱、叶脉、翅斑）都是骨骼空间 UV 的函数，因此跟随姿态。基座库现含人物、哺乳类、鸟类、鱼类、昆虫、爬行类、两栖类与植物共 10 个成员。无贴图、无手摆像素、无 GPU。</p>
+      <div class="art-meta">roster <code>10</code> · bones <code>37 / 31 / 31 / 24 / 34 / 32 / 27 / 27 / 28 / 38</code> · <code>5</code>-stop ramps · 12 fps pose · 30 fps FX · 6 canvas</div>
+    </header>
+    <div class="art-controls creature-controls" aria-label="Creature Foundry 控制面板">
+      <div id="creature-picker" class="creature-group" role="group" aria-label="生物"></div>
+      <div id="creature-clips" class="creature-group" role="group" aria-label="动作"></div>
+      <div id="creature-actions" class="creature-group" role="group" aria-label="特写动作"></div>
+      <div id="creature-effects" class="creature-group" role="group" aria-label="纯函数特效"></div>
+      <label class="creature-toggle"><input type="checkbox" id="creature-outline" checked /> 选择性描边</label>
+      <label class="creature-toggle"><input type="checkbox" id="creature-aa" /> AA</label>
+      <label class="creature-toggle"><input type="checkbox" id="creature-cleanup" checked /> 孤儿色阶清理</label>
+      <span id="creature-tones" class="creature-group" role="group" aria-label="每个材质的色阶数"></span>
+      <span id="creature-statuses" class="creature-group" role="group" aria-label="身体状态"></span>
+      <button id="creature-play" type="button" disabled aria-pressed="true">暂停</button>
+      <input id="creature-seek" type="range" min="0" max="1000" step="1" value="0" disabled aria-label="动作时间" />
+      <output id="creature-time" for="creature-seek">0.00 s</output>
+      <label class="creature-slider">转身 <input id="creature-yaw" type="range" min="0" max="360" step="15" value="0" aria-label="转身角度" /></label>
+      <button id="creature-action-play" type="button" disabled aria-pressed="true">暂停特写</button>
+      <input id="creature-action-seek" type="range" min="0" max="2700" step="1" value="0" disabled aria-label="特写动作时间" />
+      <output id="creature-action-time" for="creature-action-seek">0.00 s</output>
+      <button id="creature-effect-play" type="button" disabled aria-pressed="true">暂停特效</button>
+      <input id="creature-effect-seek" type="range" min="0" max="4000" step="1" value="0" disabled aria-label="纯函数特效时间" />
+      <output id="creature-effect-time" for="creature-effect-seek">0.00 s</output>
+    </div>
+    <div class="chapters">
+      <article class="card fade">
+        <header><span class="num">01</span><h2>Creature Stage</h2><span class="tag">creatureStage · 320 × 160</span></header>
+        <div class="canvas-frame"><canvas id="creatureStage" width="320" height="160" aria-label="Creature stage"></canvas></div>
+        <p class="caption">同一姿态、两种分辨率：左为 <b>1x 原生</b>（2x 最近邻放大），右为 <b>3x 重新渲染</b>并开启 AA —— 细节随分辨率生长，而不是放大像素。底部是当前原生帧的像素指标：body / outline / AA / 被合并的孤儿色阶 / 实际用色数。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">02</span><h2>Pipeline</h2><span class="tag">creaturePipeline · 320 × 150</span></header>
+        <div class="canvas-frame"><canvas id="creaturePipeline" width="320" height="150" aria-label="Creature pipeline stages"></canvas></div>
+        <p class="caption"><b>可观测性</b>：十格全部由同一组逐像素场重绘 —— 轮廓 / <code>骨骼分区 + z</code> / <code>SDF 等距环</code> / 法线 / 深度 / 光照 / 材质 / 色阶 / 后处理（红 = 描边，黄 = 轮廓光断线，蓝 = AA）。切换上方的描边 / AA / 清理开关即可对照每一格的差异。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">03</span><h2>Motion Sheet</h2><span class="tag">creatureMotion · 320 × 144</span></header>
+        <div class="canvas-frame"><canvas id="creatureMotion" width="320" height="144" aria-label="Creature motion sheet and turnaround"></canvas></div>
+        <p class="caption">当前动作循环的 8 帧（12 fps 量化）与 <b>8 向转身</b>：<code>sin</code> 谐波关键帧沿骨骼链带相位滞后传播，围巾、尾巴、触角都是纯函数的次级运动；任意相位、任意转身角都能独立求值，可乱序 seek。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">04</span><h2>Palette</h2><span class="tag">creaturePalette · 320 × 84</span></header>
+        <div class="canvas-frame"><canvas id="creaturePalette" width="320" height="84" aria-label="Creature palette ramps"></canvas></div>
+        <p class="caption">每个材质一条 <b>OKLab 色相偏移 ramp</b>：暗部偏向紫罗兰并增饱和，亮部偏向日光并降饱和，明度覆盖该底色的完整可读范围。索引 = <code>material × 5 + stop</code>，与 RGBA 输出一一对应，可直接接入 <code>IndexedSurface</code>。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">05</span><h2>Action / FX</h2><span class="tag">creatureAction · 320 × 170</span></header>
+        <div class="canvas-frame"><canvas id="creatureAction" width="320" height="170" aria-label="Creature action, emission and timeline"></canvas></div>
+        <p class="caption"><b>表演与特效</b>：独立于循环 clip 的固定 tick 动作，包含预备 / 接触 / 命中冻结 / 恢复；草靶独立渲染并做弹簧摆动、闪光、颤振与碎草。颜色粒子与 <code>emission</code> 光缓冲分开绘制，燃烧 / 冰冻 / 中毒 / 电击直接贴在身体像素上。任意 seek 都复现同一帧。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">06</span><h2>Pure Effect Lab</h2><span class="tag">creatureEffect · 320 × 170</span></header>
+        <div class="canvas-frame"><canvas id="creatureEffect" width="320" height="170" aria-label="Pure named-event effects, emission and timeline"></canvas></div>
+        <p class="caption"><b>时间即原料</b>：火花 / 剑闪 / 格挡 / 冰霜新星 / 闪电 / 火柱全部是 <code>(effect, tick, seed)</code> 的纯函数，使用独立 30 fps 时钟，无粒子状态推进。命名事件标出蓄力、接触、重击与消散；左侧索引色、右侧独立 emission 和底部 event timeline 可对齐检查快攻慢收、轮廓光和可乱序 seek。</p>
+      </article>
+    </div>
+    <footer>
+      Creature (bone tree) → CreaturePose (harmonic FK / action keys) → ProjBone[] (yaw orthographic) → CreatureField (owner / dist / normal / z / lum / mat) → tone clusters + selective outline + AA → RGBA + palette index<br />
+      action tick → hit-stop / shake → deterministic dust / debris / sparks / water → independent light buffer<br />
+      pure effect tick + named events → analytic particles → indexed colour + emission → event-aligned QA<br />
+      deterministic · seekable · zero textures · zero GPU · pure MoonBit math
+    </footer>
+  </section>
+  <section id="panel-vfx" class="panel panel-vfx" role="tabpanel" aria-labelledby="tab-vfx" hidden>
+    <header class="section-intro fade">
+      <div class="eyebrow">VFX FOUNDRY · 244 RECIPES · 21 FAMILIES · INDEXED COLOUR + EMISSION · MOONBIT → WASM</div>
+      <h2>VFX Foundry <span>参考项目全量复刻 · 独立程序化特效画廊</span></h2>
+      <p>这里不是嵌入参考 demo，而是用 Pixel Foundry 的引擎重新实现其完整效果目录：火焰、爆炸、水冰闪电、科幻、近战、投射物、生成、奥术、神圣、暗影、状态、自然、天气、UI、拾取物、转场与生物。所有帧、缩略图、索引色、emission 和时间轴都在 WASM 内合成；JS 只负责搜索、分页和控制。</p>
+      <div class="art-meta">registry <code>244</code> · families <code>21</code> · 160 × 120 frames · 30 fps · 2 canvas</div>
+    </header>
+    <div class="art-controls creature-controls vfx-controls" aria-label="VFX Foundry 控制面板">
+      <label class="creature-slider">搜索 <input id="vfx-search" type="search" placeholder="名称 / 类别" aria-label="搜索特效" /></label>
+      <label class="creature-slider">类别 <select id="vfx-category" aria-label="特效类别"><option value="all">全部</option></select></label>
+      <label class="creature-slider">清晰度 <select id="vfx-clarity" aria-label="VFX 显示清晰度"><option value="0">参考 1×</option><option value="1">放大 2×</option></select></label>
+      <button id="vfx-prev" type="button">上一页</button>
+      <button id="vfx-next" type="button">下一页</button>
+      <button id="vfx-play" type="button" aria-pressed="true">暂停</button>
+      <button id="vfx-restart" type="button">重启</button>
+      <label class="creature-slider">Seed <input id="vfx-seed" type="number" value="17" min="0" max="9999" step="1" aria-label="特效种子" /></label>
+      <output id="vfx-status" aria-live="polite">1–15 / 244</output>
+    </div>
+    <div class="chapters vfx-chapters">
+      <article class="card wide fade">
+        <header><span class="num">01</span><h2>Registry Gallery</h2><span class="tag" id="vfx-gallery-tag">vfxGallery · 960 × 540</span></header>
+        <div class="canvas-frame"><canvas id="vfxGallery" width="960" height="540" aria-label="Procedural VFX registry gallery"></canvas></div>
+        <p class="caption">默认按参考项目原生 1× 显示，每页 15 个效果；清晰度可切换到放大 2×，原生能力样例的风格不受影响。缩略图直接由 WASM 帧缓冲绘制。</p>
+      </article>
+      <article class="card fade">
+        <header><span class="num">02</span><h2>Inspector</h2><span class="tag">vfxStage · 480 × 300</span></header>
+        <div class="canvas-frame"><canvas id="vfxStage" width="480" height="300" aria-label="Selected VFX colour, emission and event timeline"></canvas></div>
+        <p id="vfx-detail" class="caption">选择一个效果查看详情。</p>
+      </article>
+    </div>
+    <footer>
+      compiled registry → pure (effect, tick, seed) → indexed colour + independent emission → gallery / inspector / event-aligned QA<br />
+      original MoonBit recipes · no imported JavaScript · no external assets · deterministic CPU software rendering
+    </footer>
+  </section>
 </main>
-<script type="module" src="./demo.js"></script>
+<script>
+(function () {
+  'use strict';
+  var statusEl = document.getElementById('pf-status');
+  function bootFailed(message) {
+    window.__pf_demo_error = message;
+    if (statusEl) {
+      statusEl.setAttribute('data-state', 'error');
+      statusEl.textContent = message + '\n请在仓库根目录执行 `npm run demo`，然后访问 http://127.0.0.1:8898/demo/index.html';
+    }
+    if (window.PFBoot) {
+      for (const canvas of document.querySelectorAll('canvas')) window.PFBoot.markFrameFailed(canvas, message);
+    }
+  }
+  var script = document.createElement('script');
+  script.src = './pf-boot.js?v=' + Date.now();
+  script.onload = function () {
+    if (!window.PFBoot) {
+      bootFailed('共享启动脚本 demo/pf-boot.js 加载失败：未找到 PFBoot。');
+      return;
+    }
+    var currentScript = './dsl-app.js';
+    window.PFBoot.loadScript('./dsl-app.js').then(function () {
+      currentScript = './art-app.js';
+      return window.PFBoot.loadScript('./art-app.js', 'PFArtApp');
+    }).then(function () {
+      currentScript = './creature-app.js';
+      return window.PFBoot.loadScript('./creature-app.js', 'PFCreatureApp');
+    }).then(function () {
+      currentScript = './vfx-app.js';
+      return window.PFBoot.loadScript('./vfx-app.js', 'PFVfxApp');
+    }).then(function () {
+      currentScript = './unified-app.js';
+      window.__pfUnifiedStarted = true;
+      return window.PFBoot.loadScript('./unified-app.js');
+    }).catch(function (err) {
+      var reason = err && err.message ? err.message : String(err);
+      bootFailed('演示脚本 ' + currentScript + ' 加载失败：' + reason);
+    });
+  };
+  script.onerror = function () {
+    bootFailed('共享启动脚本 demo/pf-boot.js 加载失败。');
+  };
+  document.head.appendChild(script);
+})();
+</script>
 </body>
 </html>

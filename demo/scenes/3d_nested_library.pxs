@@ -1,0 +1,30 @@
+// Nested library import: leaf already contains common through load-order flattening.
+import leaf
+
+scene nested 320x180 space=3d {
+  camera orbit origin=160,150 yaw=0.25 elevation=0.72 zoom=1 target=0,0
+  light dir=(-0.4,-0.3,0.86) ambient=0.45
+  backdrop gradient from=bg0 to=bg1
+  entity floor model=floor at=(0,0,0) scale=1 spacing=1 outline=false
+  entity amber model=amber_orb at=(-32,0,16) scale=1 spacing=1 outline=true
+  entity bloom model=bloom at=(30,0,18) scale=1 spacing=1 outline=true
+  particle motes {
+    count=30
+    seed=19
+    life=3
+    size=1
+    halo=3
+    origin=(0,0,20)
+    velocity=(0.4,0.2,0.5)
+    spread=(40,20,10)
+    gravity=(0,0,0.05)
+    color=yellow
+    color2=cyan
+    alpha=140
+    layer=front
+  }
+  effect {
+    vignette=64
+    scanlines=20
+  }
+}

@@ -1,0 +1,53 @@
+// Cross-file asset library demo: both scenes import the same common.pxs.
+import common
+
+scene library_warm 160x120 space=3d {
+  camera orbit origin=80,82 yaw="0.2+0.35*sin(t*0.4)" elevation=0.68 zoom=0.72 target=0,4
+  light dir=(-0.46,-0.24,0.86) ambient=0.42
+  backdrop gradient colors=(bg0,plum,bg1)
+  backdrop glow cx=80 cy=62 rx=54 ry=40 color=orange alpha=46
+  backdrop stars count=40 seed=5 y_max=64 color=yellow alpha=140
+  entity floor model=floor at=(0,4,0) scale=1 spacing=0.8 sort_bias=-10000 shadow=0 outline=false
+  entity pillar_l model=pillar at=(-40,-10,1.5) scale=1 spacing=0.72 shadow=5 shadow_alpha=80 outline=true
+  entity pillar_r model=pillar at=(40,-10,1.5) scale=1 spacing=0.72 shadow=5 shadow_alpha=80 outline=true
+  entity ring model=ring at=(0,4,20) scale=3 spacing=0.42 shadow=0 outline=true yaw="t*0.45"
+  entity amber model=amber_orb at=(x=-22,y=2,z="14+2*sin(t*1.2)") scale=1 spacing=0.82 shadow=0 outline=true
+  entity jade model=jade_orb at=(x=22,y=2,z="15+2*sin(t*1.1+2)") scale=1 spacing=0.82 shadow=0 outline=true
+  entity crystal model=crystal at=(x=0,y=22,z="11+2*sin(t*1.4)") scale=1 spacing=0.78 shadow=0 outline=true yaw="t*0.5"
+  effect { vignette=28 }
+}
+
+scene library_cool 160x120 space=3d {
+  camera orbit origin=80,82 yaw="-0.15+0.35*sin(t*0.36+1)" elevation=0.7 zoom=0.72 target=0,4
+  light dir=(0.42,-0.18,0.88) ambient=0.4
+  backdrop gradient colors=(bg0,navy,bg1)
+  backdrop glow cx=80 cy=62 rx=54 ry=40 color=cyan alpha=42
+  backdrop stars count=48 seed=9 y_max=64 color=ice alpha=150
+  entity floor model=floor at=(0,4,0) scale=1 spacing=0.8 sort_bias=-10000 shadow=0 outline=false
+  entity pillar_l model=pillar at=(-40,10,1.5) scale=1 spacing=0.72 shadow=5 shadow_alpha=80 outline=true
+  entity pillar_r model=pillar at=(40,10,1.5) scale=1 spacing=0.72 shadow=5 shadow_alpha=80 outline=true
+  entity ring model=ring at=(0,4,20) scale=3 spacing=0.42 shadow=0 outline=true yaw="-t*0.4"
+  entity amber model=amber_orb at=(x=22,y=2,z="14+2*sin(t*1.2+1)") scale=1 spacing=0.82 shadow=0 outline=true
+  entity jade model=jade_orb at=(x=-22,y=2,z="15+2*sin(t*1.1)") scale=1 spacing=0.82 shadow=0 outline=true
+  entity crystal model=crystal at=(x=0,y=22,z="11+2*sin(t*1.4+1.5)") scale=1 spacing=0.78 shadow=0 outline=true yaw="-t*0.5"
+  particle dust {
+    count=18
+    seed=13
+    life=2.8
+    origin=(0,4,14)
+    spawn=(50,30,18)
+    velocity=(0,0,1)
+    spread=(2,2,3)
+    gravity=(0,0,0)
+    size=1
+    halo=2
+    color=ice
+    color2=cyan
+    alpha=110
+    layer=back
+  }
+  effect {
+    vignette=30
+    scanlines=4
+  }
+}

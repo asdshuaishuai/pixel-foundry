@@ -182,16 +182,16 @@ scene harbor 320x180 space=2.5d {
   backdrop ellipse cx=174 cy=121 rx=11 ry=4 color=ink alpha=135
   backdrop text x=8 y=170 text="TRACK  EVENT" color=steel scale=1
   backdrop event_text x=86 y=170 color=yellow scale=1
-  entity cottage_a model=cottage at=(-96,-8,0) yaw="0.18*sin(t*0.4)" scale=3 spacing=0.85 shadow=8 outline=true
+  entity cottage_a model=cottage at=(-96,-8,0) yaw="0.18*sin(t*0.4)" scale=3 spacing=0.85 shadow=14 shadow_alpha=120 outline=true
   entity roof_a model=roof at=(-96,-8,8) yaw="0.18*sin(t*0.4)" scale=3 spacing=0.8 outline=true
-  entity cottage_b model=cottage at=(-62,4,0) yaw="t*0.25" scale=3 spacing=0.85 shadow=9 outline=true
+  entity cottage_b model=cottage at=(-62,4,0) yaw="t*0.25" scale=3 spacing=0.85 shadow=15 shadow_alpha=120 outline=true
   entity roof_b model=roof at=(-62,4,8) yaw="t*0.25" scale=3 spacing=0.8 outline=true
-  entity cottage_c model=cottage at=(-20,-6,0) yaw="-0.2*sin(t*0.5)" scale=3 spacing=0.85 shadow=8 outline=true
+  entity cottage_c model=cottage at=(-20,-6,0) yaw="-0.2*sin(t*0.5)" scale=3 spacing=0.85 shadow=14 shadow_alpha=120 outline=true
   entity roof_c model=roof at=(-20,-6,8) yaw="-0.2*sin(t*0.5)" scale=3 spacing=0.8 outline=true
-  entity tower_l model=tower at=(64,-10,0) yaw=0 scale=3 spacing=0.85 shadow=6 outline=true
-  entity tower_roof_l model=tower_roof at=(64,-10,8) scale=3 spacing=0.8 outline=true
+  entity tower_l model=tower at=(64,-10,0) yaw=0 scale=3 spacing=0.85 shadow=13 shadow_alpha=120 outline=true
+  entity tower_roof_l model=tower_roof at=(64,-10,20) scale=3 spacing=0.8 outline=true
   entity lamp_l model=lamp at=(64,-10,20) scale=2 spacing=0.8 outline=false
   entity hero clip=hero_walk at=(14,14,0) scale=3 spacing=1 shadow=7 shadow_alpha=125 outline=true lit=false
-  entity crate model=crate at=(42,24,0) scale=3 spacing=0.95 shadow=7 shadow_alpha=115 outline=true
+  entity crate model=crate at=(42,24,0) scale=3 spacing=0.95 shadow=9 shadow_alpha=125 outline=true
   track hero events { 0 "WALK" 1 1 "STEP" 2 }
 }

@@ -1,0 +1,125 @@
+// Native Migration — showcase_gallery's dark colonnade rotunda: luminous
+// window slits, colonnade pillars, polished dais + pedestal, floating glass
+// orb, three orbiting emissive lanterns, projected shadows and floor halos.
+palette theme {
+  ink #1a1c2c  dark #333c57  slate #566c86  steel #94b0c2  white #f4f4f4
+  navy #29346f  blue #3b5dc9  cyan #41a6f6  ice #73eff7  teal #25797f
+  plum #5d275d  red #b13e53  orange #ef7d57  yellow #ffcd75
+  lime #a7f070  green #38b764  dusk #20274d  floor_mid #1f2a50
+}
+
+model dais {
+  box w=54 h=40 slices=2 colors=(ink,navy,slate,steel)
+  normals
+  material specular=0.3 shine=18 rim=0 bands=2
+}
+
+model pedestal {
+  box w=26 h=22 slices=3 colors=(ink,dark,slate,white)
+  normals
+  material specular=0.2 shine=12 rim=0 bands=3
+}
+
+model column {
+  cylinder size=11 slices=18 colors=(ink,dark,slate,steel)
+  normals
+  material specular=0.14 shine=10 rim=0.12 bands=3
+}
+
+model glass_orb {
+  sphere size=15 slices=14 colors=(teal,cyan,ice,white) style=dielectric
+  normals
+  emissive all 72
+  material specular=0.55 shine=18 rim=0.2 bands=4
+}
+
+model lantern_cyan {
+  sphere size=7 slices=7 colors=(blue,cyan,ice,white) style=smooth
+  normals
+  emissive all 150
+  material specular=0.1 shine=4 rim=0.45 bands=3
+}
+
+model lantern_amber {
+  sphere size=7 slices=7 colors=(orange,yellow,white,white) style=smooth
+  normals
+  emissive all 150
+  material specular=0.1 shine=4 rim=0.45 bands=3
+}
+
+model lantern_lime {
+  sphere size=7 slices=7 colors=(green,lime,yellow,white) style=smooth
+  normals
+  emissive all 150
+  material specular=0.1 shine=4 rim=0.45 bands=3
+}
+
+scene rotunda 320x180 space=3d {
+  camera orbit origin=160,108 yaw="0.3*sin(t*0.22)" elevation="0.66+0.025*sin(t*0.37)" zoom=1 target=0,4
+  light dir=(0.35,-0.35,0.82) ambient=0.28
+
+  backdrop gradient x=0 y=0 w=320 h=108 colors=(ink,dusk)
+  backdrop gradient x=0 y=108 w=320 h=72 colors=(floor_mid,ink)
+  backdrop line x=0 y=108 x2=319 y2=108 color=slate alpha=110
+  backdrop gradient x=24 y=6 w=24 h=98 colors=(ice,cyan,blue,ink)
+  backdrop gradient x=272 y=6 w=24 h=98 colors=(yellow,orange,red,ink)
+  backdrop rect x=24 y=6 w=24 h=2 color=ink alpha=210
+  backdrop rect x=272 y=6 w=24 h=2 color=ink alpha=210
+  backdrop rect x=24 y=24 w=24 h=2 color=ink alpha=210
+  backdrop rect x=272 y=24 w=24 h=2 color=ink alpha=210
+  backdrop rect x=24 y=42 w=24 h=2 color=ink alpha=210
+  backdrop rect x=272 y=42 w=24 h=2 color=ink alpha=210
+  backdrop rect x=24 y=60 w=24 h=2 color=ink alpha=210
+  backdrop rect x=272 y=60 w=24 h=2 color=ink alpha=210
+  backdrop rect x=24 y=78 w=24 h=2 color=ink alpha=210
+  backdrop rect x=272 y=78 w=24 h=2 color=ink alpha=210
+  backdrop rect x=24 y=96 w=24 h=2 color=ink alpha=210
+  backdrop rect x=272 y=96 w=24 h=2 color=ink alpha=210
+  backdrop line x=23 y=5 x2=49 y2=5 color=slate alpha=170
+  backdrop line x=23 y=104 x2=49 y2=104 color=slate alpha=170
+  backdrop line x=23 y=5 x2=23 y2=104 color=slate alpha=170
+  backdrop line x=49 y=5 x2=49 y2=104 color=slate alpha=170
+  backdrop line x=271 y=5 x2=297 y2=5 color=slate alpha=170
+  backdrop line x=271 y=104 x2=297 y2=104 color=slate alpha=170
+  backdrop line x=271 y=5 x2=271 y2=104 color=slate alpha=170
+  backdrop line x=297 y=5 x2=297 y2=104 color=slate alpha=170
+  backdrop gradient x=27 y=112 w=18 h=54 colors=(cyan,ink) alpha=65
+  backdrop gradient x=275 y=112 w=18 h=54 colors=(orange,ink) alpha=65
+  backdrop line x=8 y=0 x2=84 y2=108 color=navy alpha=38
+  backdrop line x=30 y=0 x2=91 y2=108 color=navy alpha=38
+  backdrop line x=52 y=0 x2=98 y2=108 color=navy alpha=38
+  backdrop line x=74 y=0 x2=105 y2=108 color=navy alpha=38
+  backdrop line x=96 y=0 x2=112 y2=108 color=navy alpha=38
+  backdrop line x=118 y=0 x2=119 y2=108 color=navy alpha=38
+  backdrop line x=140 y=0 x2=126 y2=108 color=navy alpha=38
+  backdrop line x=160 y=0 x2=160 y2=108 color=navy alpha=38
+  backdrop line x=180 y=0 x2=194 y2=108 color=navy alpha=38
+  backdrop line x=202 y=0 x2=201 y2=108 color=navy alpha=38
+  backdrop line x=224 y=0 x2=208 y2=108 color=navy alpha=38
+  backdrop line x=246 y=0 x2=215 y2=108 color=navy alpha=38
+  backdrop line x=268 y=0 x2=222 y2=108 color=navy alpha=38
+  backdrop line x=290 y=0 x2=229 y2=108 color=navy alpha=38
+  backdrop line x=312 y=0 x2=236 y2=108 color=navy alpha=38
+  backdrop ellipse cx=160 cy=132 rx=128 ry=32 color=ink alpha=110
+  backdrop glow cx=160 cy=126 rx=92 ry=30 color=teal alpha=56
+  backdrop glow cx=160 cy=126 rx=58 ry=19 color=cyan alpha=52
+  backdrop glow cx="160+48*cos(t*1.15)*cos(0.3*sin(t*0.22))-26*sin(t*1.15)*sin(0.3*sin(t*0.22))" cy="108+(0.66+0.025*sin(t*0.37))*(48*cos(t*1.15)*sin(0.3*sin(t*0.22))+26*sin(t*1.15)*cos(0.3*sin(t*0.22)))" rx=34 ry=14 color=cyan alpha=44
+  backdrop glow cx="160+48*cos(t*1.15+2.094)*cos(0.3*sin(t*0.22))-26*sin(t*1.15+2.094)*sin(0.3*sin(t*0.22))" cy="108+(0.66+0.025*sin(t*0.37))*(48*cos(t*1.15+2.094)*sin(0.3*sin(t*0.22))+26*sin(t*1.15+2.094)*cos(0.3*sin(t*0.22)))" rx=34 ry=14 color=orange alpha=44
+  backdrop glow cx="160+48*cos(t*1.15+4.188)*cos(0.3*sin(t*0.22))-26*sin(t*1.15+4.188)*sin(0.3*sin(t*0.22))" cy="108+(0.66+0.025*sin(t*0.37))*(48*cos(t*1.15+4.188)*sin(0.3*sin(t*0.22))+26*sin(t*1.15+4.188)*cos(0.3*sin(t*0.22)))" rx=34 ry=14 color=lime alpha=44
+  backdrop glow cx="160+48*cos(t*1.15)*cos(0.3*sin(t*0.22))-26*sin(t*1.15)*sin(0.3*sin(t*0.22))" cy="108+(0.66+0.025*sin(t*0.37))*(48*cos(t*1.15)*sin(0.3*sin(t*0.22))+26*sin(t*1.15)*cos(0.3*sin(t*0.22)))-(18+5*sin(t*2.1))" rx=16 ry=16 color=cyan alpha=68
+  backdrop glow cx="160+48*cos(t*1.15+2.094)*cos(0.3*sin(t*0.22))-26*sin(t*1.15+2.094)*sin(0.3*sin(t*0.22))" cy="108+(0.66+0.025*sin(t*0.37))*(48*cos(t*1.15+2.094)*sin(0.3*sin(t*0.22))+26*sin(t*1.15+2.094)*cos(0.3*sin(t*0.22)))-(14+4*sin(t*1.7+1))" rx=17 ry=17 color=orange alpha=68
+  backdrop glow cx="160+48*cos(t*1.15+4.188)*cos(0.3*sin(t*0.22))-26*sin(t*1.15+4.188)*sin(0.3*sin(t*0.22))" cy="108+(0.66+0.025*sin(t*0.37))*(48*cos(t*1.15+4.188)*sin(0.3*sin(t*0.22))+26*sin(t*1.15+4.188)*cos(0.3*sin(t*0.22)))-(22+4*sin(t*1.9+2))" rx=17 ry=17 color=lime alpha=68
+  backdrop glow cx=160 cy="86-(10+2.2*sin(t*1.4))" rx=29 ry=29 color=cyan alpha=56
+  backdrop text x=8 y=168 text="02 GALLERY" color=steel scale=1
+
+  entity dais model=dais at=(0,4,0) scale=2 spacing=0.9 sort_bias=-9000 shadow=0 outline=false
+  entity pedestal model=pedestal at=(0,4,1) scale=2 spacing=0.9 shadow=16 shadow_alpha=100 outline=true
+  entity column_l0 model=column at=(-76,-30,0) scale=2 spacing=0.86 shadow=11 shadow_alpha=96 outline=true
+  entity column_r0 model=column at=(76,-30,0) scale=2 spacing=0.86 shadow=11 shadow_alpha=96 outline=true
+  entity column_l1 model=column at=(-98,46,0) scale=2 spacing=0.86 shadow=11 shadow_alpha=96 outline=true
+  entity column_r1 model=column at=(98,46,0) scale=2 spacing=0.86 shadow=11 shadow_alpha=96 outline=true
+  entity glass model=glass_orb at=(0,4,"10+2.2*sin(t*1.4)") scale=2 spacing=0.84 shadow=14 shadow_alpha=110 outline=true
+  entity lantern_cyan model=lantern_cyan at=(x="48*cos(t*1.15)", y="4+26*sin(t*1.15)", z="18+5*sin(t*2.1)") scale=2 spacing=0.85 shadow=0 outline=true
+  entity lantern_amber model=lantern_amber at=(x="48*cos(t*1.15+2.094)", y="4+26*sin(t*1.15+2.094)", z="14+4*sin(t*1.7+1)") scale=2 spacing=0.85 shadow=0 outline=true
+  entity lantern_lime model=lantern_lime at=(x="48*cos(t*1.15+4.188)", y="4+26*sin(t*1.15+4.188)", z="22+4*sin(t*1.9+2)") scale=2 spacing=0.85 shadow=0 outline=true
+}

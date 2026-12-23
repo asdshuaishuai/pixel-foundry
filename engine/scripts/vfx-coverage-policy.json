@@ -1,0 +1,33 @@
+{
+  "schema": "pixel-foundry.vfx-coverage-policy.v2",
+  "id": "vfx-raw-frame-v2",
+  "version": 2,
+  "effectCount": 244,
+  "expectedFrames": 2054,
+  "seed": 17,
+  "scales": [1, 2],
+  "frameChannels": [
+    "index",
+    "rgba",
+    "light",
+    "display",
+    "fieldDisplay",
+    "coverage",
+    "palette",
+    "materials",
+    "generation"
+  ],
+  "eventTimes": "exact",
+  "activeEvent": "exact plus ceil-aligned canonical tick",
+  "extraFractions": [0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875],
+  "extraFractionEffectIds": [67, 68, 122, 209, 210],
+  "focusTimes": {
+    "67": [190, 380, 570, 760, 950, 1140, 1330, 1520, 1710, 1880],
+    "68": [90, 180, 270, 360, 450, 540, 630, 720, 810, 890],
+    "122": [250, 400, 433, 467, 500, 750, 1000, 1100, 1200, 1250, 1500, 1750, 2000, 2250, 2450],
+    "209": [320, 640, 960, 1280, 1600, 1920, 2240, 2560, 2880, 3160],
+    "210": [260, 520, 780, 800, 1000, 1200, 1560, 1820, 2080, 2340, 2580],
+    "145": [350, 700, 1050, 1333, 1750, 2100, 2450, 2800, 3150, 3450]
+  },
+  "holyIds": [139, 140, 141, 142, 143, 144, 145, 146, 147, 148]
+}

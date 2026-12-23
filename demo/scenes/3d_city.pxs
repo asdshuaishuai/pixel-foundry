@@ -1,0 +1,261 @@
+// Migrated from the native twilight harbour showcase into .pxs: terraced hill
+// silhouettes, slice-stack cottages/castle/lighthouse, harbour boats, floating
+// islands, waterfall, sweeping beam, lanterns and fireflies.
+palette theme {
+  ink #1a1c2c  dark #333c57  slate #566c86  steel #94b0c2  white #f4f4f4
+  navy #29346f  blue #3b5dc9  cyan #41a6f6  ice #73eff7  teal #25797f
+  plum #5d275d  red #b13e53  orange #ef7d57  yellow #ffcd75
+  lime #a7f070  green #38b764
+}
+
+model house_a {
+  box w=9 h=7 slices=5 colors=(plum,red,orange,yellow)
+  normals
+  material specular=0.16 shine=7 rim=0.16 bands=3
+}
+
+model house_b {
+  box w=9 h=7 slices=4 colors=(teal,cyan,ice,white)
+  normals
+  material specular=0.16 shine=7 rim=0.16 bands=3
+}
+
+model house_c {
+  box w=7 h=7 slices=4 colors=(navy,blue,slate,steel)
+  normals
+  material specular=0.16 shine=7 rim=0.16 bands=3
+}
+
+model castle {
+  box w=11 h=9 slices=9 colors=(ink,dark,slate,steel)
+  normals
+  material specular=0.16 shine=7 rim=0.16 bands=3
+}
+
+model tower {
+  box w=7 h=7 slices=8 colors=(dark,steel,orange,red)
+  normals
+  material specular=0.16 shine=7 rim=0.16 bands=3
+}
+
+model roof_a {
+  cone size=11 slices=4 colors=(ink,plum,red,orange)
+  normals
+  material specular=0.14 shine=6 rim=0.16 bands=3
+}
+
+model roof_b {
+  cone size=9 slices=3 colors=(plum,red,orange,yellow)
+  normals
+  material specular=0.14 shine=6 rim=0.16 bands=3
+}
+
+model roof_c {
+  cone size=9 slices=3 colors=(navy,blue,plum,red)
+  normals
+  material specular=0.14 shine=6 rim=0.16 bands=3
+}
+
+model lighthouse {
+  cylinder size=9 slices=14 colors=(steel,white,red,orange)
+  normals
+  material specular=0.28 shine=9 rim=0.3 bands=0
+}
+
+model lantern {
+  sphere size=5 slices=5 colors=(orange,yellow,white,white) style=smooth
+  normals
+  emissive all 255
+  material specular=0.1 shine=4 rim=0.2 bands=0
+}
+
+model boat_a {
+  box w=15 h=7 slices=4 colors=(plum,red,yellow,white)
+  normals
+  material specular=0.22 shine=8 rim=0.18 bands=3
+}
+
+model boat_b {
+  box w=15 h=7 slices=4 colors=(navy,cyan,orange,white)
+  normals
+  material specular=0.22 shine=8 rim=0.18 bands=3
+}
+
+model island {
+  sphere size=27 slices=10 colors=(ink,dark,slate,steel) style=rock
+  normals
+  material specular=0.1 shine=6 rim=0.2 bands=3
+}
+
+model meadow {
+  cylinder size=19 slices=3 colors=(teal,green,lime,yellow)
+  normals
+  material specular=0.1 shine=6 rim=0.18 bands=0
+}
+
+scene twilight_harbour 320x180 space=3d {
+  camera orbit origin=160,112 yaw=0 elevation=0.62 zoom=1 target=0,0
+  light dir=(-0.42,-0.25,0.85) ambient=0.42
+
+  backdrop gradient colors=(ink,navy,plum,red,orange,yellow)
+  backdrop water x=0 y=118 w=320 h=62 color=plum color2=cyan speed=4 amp=2 step=6 seed=4 alpha=255
+  backdrop stars count=46 seed=13 y_max=56 color=ice alpha=190
+  backdrop ellipse cx=36 cy=52 rx=22 ry=2 color=plum alpha=80
+  backdrop ellipse cx=92 cy=44 rx=28 ry=2 color=red alpha=70
+  backdrop ellipse cx=184 cy=58 rx=30 ry=2 color=plum alpha=80
+  backdrop ellipse cx=262 cy=49 rx=22 ry=2 color=orange alpha=60
+  backdrop ellipse cx=270 cy=30 rx=8 ry=8 color=yellow
+  backdrop ellipse cx=266 cy=26 rx=7 ry=7 color=ink alpha=235
+  backdrop ellipse cx=271 cy=31 rx=1 ry=1 color=white
+  backdrop polygon points=(0,114, 0,98, 22,88, 44,98, 66,86, 90,99, 118,89, 148,101, 178,92, 210,100, 240,88, 272,99, 300,92, 320,101, 320,120, 0,120) color=navy alpha=235
+  backdrop polygon points=(120,118, 150,104, 184,110, 220,103, 252,112, 286,104, 320,112, 320,122, 120,122) color=plum alpha=225
+  backdrop polygon points=(0,114, 0,88, 16,86, 28,78, 48,76, 64,68, 88,62, 108,66, 128,78, 142,94, 154,114, 138,128, 104,140, 58,150, 0,156) color=ink
+  backdrop rect x=4 y=108 w=134 h=4 color=dark
+  backdrop rect x=4 y=106 w=134 h=2 color=teal
+  backdrop rect x=22 y=96 w=106 h=4 color=dark
+  backdrop rect x=22 y=94 w=106 h=2 color=teal
+  backdrop rect x=40 y=84 w=76 h=5 color=slate
+  backdrop rect x=40 y=82 w=76 h=2 color=teal
+  backdrop rect x=58 y=73 w=49 h=5 color=slate
+  backdrop rect x=58 y=71 w=49 h=2 color=teal
+  backdrop rect x=72 y=65 w=30 h=5 color=dark
+  backdrop rect x=72 y=63 w=30 h=2 color=green
+  backdrop rect x=14 y=96 w=2 h=8 color=plum
+  backdrop polygon points=(11,99, 18,99, 15,91) color=teal
+  backdrop rect x=48 y=82 w=2 h=8 color=plum
+  backdrop polygon points=(45,85, 52,85, 49,77) color=green
+  backdrop polygon points=(252,124, 264,118, 286,120, 306,124, 320,122, 320,134, 304,136, 282,132, 260,130) color=dark
+  backdrop line x=256 y=124 x2=314 y2=128 color=plum thick=1
+  backdrop rect x=258 y=124 w=2 h=6 color=dark
+  backdrop rect x=272 y=125 w=2 h=6 color=dark
+  backdrop rect x=286 y=126 w=2 h=6 color=dark
+  backdrop rect x=300 y=127 w=2 h=6 color=dark
+  backdrop polygon points=(286,99, "171+42*sin(t*0.65)", "117+8*sin(t*0.9)", "185+42*sin(t*0.65)", "125+8*sin(t*0.9)") color=yellow alpha=26
+  backdrop glow cx=286 cy=99 rx=18 ry=18 color=yellow alpha=95
+  backdrop glow cx=286 cy=99 rx=7 ry=7 color=white alpha=120
+  backdrop text x=8 y=168 text="TWILIGHT HARBOUR" color=steel scale=1
+
+  entity castle model=castle at=(-72,-62.90,0) scale=2 spacing=0.92 shadow=10 shadow_alpha=96 outline=true
+  entity castle_roof model=roof_a at=(-72,-62.90,16.56) scale=2 spacing=0.92 shadow=0 outline=true
+  entity house_a0 model=house_a at=(-100,-50.00,0) scale=2 spacing=0.92 shadow=8 shadow_alpha=96 outline=true
+  entity roof_a0 model=roof_a at=(-100,-50.00,9.2) scale=2 spacing=0.92 shadow=0 outline=true
+  entity house_b0 model=house_b at=(-52,-48.39,0) scale=2 spacing=0.92 shadow=8 shadow_alpha=96 outline=true
+  entity roof_b0 model=roof_b at=(-52,-48.39,7.36) scale=2 spacing=0.92 shadow=0 outline=true
+  entity tower0 model=tower at=(-58,-62.90,0) scale=2 spacing=0.92 shadow=7 shadow_alpha=96 outline=true
+  entity tower_roof model=roof_b at=(-58,-62.90,14.72) scale=2 spacing=0.92 shadow=0 outline=true
+  entity house_c0 model=house_c at=(-124,-29.03,0) scale=2 spacing=0.92 shadow=7 shadow_alpha=96 outline=true
+  entity roof_c0 model=roof_c at=(-124,-29.03,7.36) scale=2 spacing=0.92 shadow=0 outline=true
+  entity house_a1 model=house_a at=(-90,-29.03,0) scale=2 spacing=0.92 shadow=8 shadow_alpha=96 outline=true
+  entity roof_a1 model=roof_a at=(-90,-29.03,9.2) scale=2 spacing=0.92 shadow=0 outline=true
+  entity house_b1 model=house_b at=(-70,-27.42,0) scale=2 spacing=0.92 shadow=8 shadow_alpha=96 outline=true
+  entity roof_b1 model=roof_b at=(-70,-27.42,7.36) scale=2 spacing=0.92 shadow=0 outline=true
+  entity house_c1 model=house_c at=(-32,-25.81,0) scale=2 spacing=0.92 shadow=7 shadow_alpha=96 outline=true
+  entity roof_c1 model=roof_c at=(-32,-25.81,7.36) scale=2 spacing=0.92 shadow=0 outline=true
+  entity house_b2 model=house_b at=(-140,-9.68,0) scale=2 spacing=0.92 shadow=8 shadow_alpha=96 outline=true
+  entity roof_b2 model=roof_b at=(-140,-9.68,7.36) scale=2 spacing=0.92 shadow=0 outline=true
+  entity house_a2 model=house_a at=(-106,-8.06,0) scale=2 spacing=0.92 shadow=8 shadow_alpha=96 outline=true
+  entity roof_a2 model=roof_a at=(-106,-8.06,9.2) scale=2 spacing=0.92 shadow=0 outline=true
+  entity house_c2 model=house_c at=(-38,-6.45,0) scale=2 spacing=0.92 shadow=7 shadow_alpha=96 outline=true
+  entity roof_c2 model=roof_c at=(-38,-6.45,7.36) scale=2 spacing=0.92 shadow=0 outline=true
+
+  entity lighthouse model=lighthouse at=(126,9.68,0) scale=2 spacing=0.8 shadow=9 shadow_alpha=80 outline=true
+  entity lantern model=lantern at=(126,9.68,22.4) scale=2 spacing=0.42 shadow=0 outline=true
+
+  entity boat_a model=boat_a at=(x="62+56*sin(t*0.26)", y="33.87+2.42*sin(t*1.1)", z=0) scale=2 spacing=0.95 shadow=0 outline=true yaw="0.12*sin(t*0.26+1.57)"
+  entity boat_b model=boat_b at=(x="106+34*sin(t*0.2+2.2)", y="56.45+1.94*sin(t*1.3+0.7)", z=0) scale=2 spacing=0.95 shadow=0 outline=true yaw="0.1*sin(t*0.2+3.5)"
+
+  entity island_a model=island at=(x="76+4*sin(t*0.18)", y="-66.13+3.55*sin(t*0.7)", z="24+2.2*sin(t*0.7)") scale=2 spacing=0.75 shadow=0 outline=true yaw="0.14*sin(t*0.22)"
+  entity meadow_a model=meadow at=(x="76+4*sin(t*0.18)", y="-66.13+3.55*sin(t*0.7)", z="38+2.2*sin(t*0.7)") scale=2 spacing=0.18 shadow=0 outline=false
+  entity island_b model=island at=(x="-120+3*sin(t*0.15+0.8)", y="-75.81+2.42*sin(t*0.55+1.1)", z="30+1.5*sin(t*0.55+1.1)") scale=1 spacing=0.72 shadow=0 outline=true yaw="t*0.16"
+  entity meadow_b model=meadow at=(x="-120+3*sin(t*0.15+0.8)", y="-75.81+2.42*sin(t*0.55+1.1)", z="36+1.5*sin(t*0.55+1.1)") scale=1 spacing=0.18 shadow=0 outline=false
+
+  particle waterfall {
+    count=14
+    seed=11
+    life=1.4
+    origin=(x="93+4*sin(t*0.18)", y="-66+3.55*sin(t*0.7)", z="24+2.2*sin(t*0.7)")
+    spawn=(1,1,1)
+    velocity=(0,0,-30)
+    spread=(1,1,2)
+    gravity=(0,0,-8)
+    size=1
+    halo=2
+    color=ice
+    color2=cyan
+    alpha=185
+    layer=back
+  }
+
+  particle smoke {
+    count=12
+    seed=17
+    life=2.8
+    origin=(-55,-45,14)
+    spawn=(28,8,2)
+    velocity=(0.8,0,-2.2)
+    spread=(2,1,1)
+    gravity=(0,0,0.3)
+    size=1
+    halo=3
+    color=steel
+    color2=slate
+    alpha=100
+    layer=front
+  }
+
+  particle fireflies {
+    count=26
+    seed=5
+    life=4.5
+    origin=(0,-12,8)
+    spawn=(130,42,16)
+    velocity=(1.6,0,0.8)
+    spread=(4,2,2)
+    gravity=(0,0,0.25)
+    size=1
+    halo=3
+    color=orange
+    color2=yellow
+    alpha=150
+    layer=front
+  }
+
+  particle lanterns {
+    count=7
+    seed=21
+    life=6.5
+    origin=(36,26,5)
+    spawn=(36,8,2)
+    velocity=(0.6,0,8)
+    spread=(2,1,1)
+    gravity=(0,0,0)
+    size=1
+    halo=7
+    color=orange
+    color2=yellow
+    alpha=185
+    layer=front
+  }
+
+  particle beacon {
+    count=1
+    seed=1
+    life=1.4
+    origin=(126,9.68,23.2)
+    spawn=(0,0,0)
+    velocity=(0,0,0)
+    spread=(0,0,0)
+    gravity=(0,0,0)
+    size=1
+    halo=12
+    color=yellow
+    color2=white
+    alpha=190
+    layer=front
+  }
+
+  effect {
+    vignette=32
+    scanlines=3
+  }
+}

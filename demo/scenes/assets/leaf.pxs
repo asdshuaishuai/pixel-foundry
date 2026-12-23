@@ -1,0 +1,9 @@
+// Nested asset library: leaf imports common and adds one derived model.
+library leaf
+import common
+
+model bloom {
+  sphere size=10 slices=10 colors=(plum,red,orange,yellow) style=dielectric
+  normals
+  material specular=0.55 shine=16 rim=0.25 bands=0
+}

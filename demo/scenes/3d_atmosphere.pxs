@@ -1,0 +1,127 @@
+// Migrated from the native floating-island showcase into .pxs: sunset sky,
+// scrolling cloud bands, bobbing slice-stack islands, trees and waterfall mist.
+palette theme {
+  ink #1a1c2c  dark #333c57  slate #566c86  steel #94b0c2  white #f4f4f4
+  navy #29346f  blue #3b5dc9  cyan #41a6f6  ice #73eff7  teal #25797f
+  plum #5d275d  red #b13e53  orange #ef7d57  yellow #ffcd75
+  lime #a7f070  green #38b764
+}
+
+model island {
+  sphere size=27 slices=10 colors=(ink,dark,slate,steel) style=rock
+  normals
+  material specular=0.12 shine=7 rim=0.25 bands=3
+}
+
+model meadow {
+  cylinder size=19 slices=3 colors=(teal,green,lime,yellow)
+  normals
+  material specular=0.1 shine=6 rim=0.2 bands=0
+}
+
+model trunk {
+  cylinder size=5 slices=9 colors=(ink,dark,slate,steel)
+  normals
+  material specular=0.08 shine=6 rim=0.18 bands=0
+}
+
+model canopy {
+  sphere size=13 slices=10 colors=(teal,green,lime,yellow) style=smooth
+  normals
+  material specular=0.1 shine=6 rim=0.18 bands=0
+}
+
+model islet {
+  sphere size=13 slices=6 colors=(ink,dark,slate,steel) style=rock
+  normals
+  material specular=0.1 shine=6 rim=0.22 bands=3
+}
+
+model islet_moss {
+  cylinder size=8 slices=2 colors=(teal,green,lime,yellow)
+  normals
+  material specular=0.1 shine=6 rim=0.18 bands=0
+}
+
+scene atmosphere 320x180 space=3d {
+  camera orbit origin=160,110 yaw=0 elevation=0.58 zoom=1 target=0,0
+  light dir=(0.55,0.25,0.6) ambient=0.42
+  backdrop gradient colors=(ink,navy,plum,red,orange)
+  backdrop rect x=0 y=118 w=320 h=62 color=ink alpha=150
+  backdrop stars count=54 seed=5 y_max=68 color=ice alpha=175
+  backdrop glow cx=242 cy=58 rx=74 ry=58 color=orange alpha=58
+  backdrop glow cx=242 cy=58 rx=48 ry=40 color=yellow alpha=74
+  backdrop glow cx=242 cy=58 rx=26 ry=24 color=white alpha=72
+  backdrop ellipse cx=242 cy=58 rx=11 ry=11 color=yellow
+  backdrop ellipse cx=242 cy=58 rx=8 ry=8 color=yellow
+  backdrop ellipse cx=242 cy=58 rx=4 ry=4 color=white
+  backdrop polygon points=(242,58, 12,96, 6,132, 220,72) color=yellow alpha=20
+  backdrop polygon points=(242,58, 88,152, 120,170, 242,72) color=orange alpha=18
+  backdrop polygon points=(242,58, 158,160, 196,180, 242,72) color=yellow alpha=20
+  backdrop clouds x=0 y=44 w=320 h=46 color=plum color2=navy count=5 seed=3 speed=5 amp=8 scale=14 alpha=190
+  backdrop clouds x=0 y=64 w=320 h=44 color=slate color2=plum count=4 seed=7 speed=9 amp=9 scale=16 alpha=175
+  backdrop text x=8 y=168 text="ATMOSPHERE" color=steel scale=1
+
+  entity island model=island at=(x="-58+4*sin(t*0.15)", y="-20+2*cos(t*0.21)", z="26+2.2*sin(t*0.8)") scale=2 spacing=0.8 shadow=0 outline=true yaw="0.12*sin(t*0.3)"
+  entity meadow model=meadow at=(x="-58+4*sin(t*0.15)", y="-20+2*cos(t*0.21)", z="39.2+2.2*sin(t*0.8)") scale=2 spacing=0.18 shadow=0 outline=false
+  entity trunk model=trunk at=(x="-60+4*sin(t*0.15)", y="-18+2*cos(t*0.21)", z="39.2+2.2*sin(t*0.8)") scale=1 spacing=0.72 shadow=0 outline=true yaw="0.8+t*0.25"
+  entity canopy model=canopy at=(x="-60+4*sin(t*0.15)", y="-18+2*cos(t*0.21)", z="43.6+2.2*sin(t*0.8)") scale=1 spacing=0.72 shadow=0 outline=true yaw="0.8+t*0.25"
+  entity islet model=islet at=(x="72+3*sin(t*0.12+1)", y=-24, z="30+1.6*sin(t*0.6+1.4)") scale=1 spacing=0.72 shadow=0 outline=true yaw="t*0.18"
+  entity moss model=islet_moss at=(x="72+3*sin(t*0.12+1)", y=-24, z="34+1.6*sin(t*0.6+1.4)") scale=1 spacing=0.18 shadow=0 outline=false
+
+  particle waterfall {
+    count=18
+    seed=11
+    life=1.4
+    origin=(x="-41+4*sin(t*0.15)", y="-25+2*cos(t*0.21)", z="26+2.2*sin(t*0.8)")
+    spawn=(1,1,1)
+    velocity=(0,0,-32)
+    spread=(1,1,2)
+    gravity=(0,0,-7)
+    size=1
+    halo=2
+    color=ice
+    color2=cyan
+    alpha=190
+    layer=back
+  }
+
+  particle mist {
+    count=26
+    seed=9
+    life=3.5
+    origin=(0,0,14)
+    spawn=(95,40,12)
+    velocity=(1.5,0,0.4)
+    spread=(2,1,1)
+    gravity=(0,0,0)
+    size=1
+    halo=3
+    color=orange
+    color2=plum
+    alpha=75
+    layer=back
+  }
+
+  particle birds {
+    count=4
+    seed=13
+    life=10
+    origin=(0,0,34)
+    spawn=(140,10,8)
+    velocity=(7,0.2,0)
+    spread=(3,1,1)
+    gravity=(0,0,0)
+    size=1
+    halo=0
+    color=plum
+    color2=ink
+    alpha=185
+    layer=front
+  }
+
+  effect {
+    vignette=28
+    scanlines=2
+  }
+}

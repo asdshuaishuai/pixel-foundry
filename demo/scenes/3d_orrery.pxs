@@ -1,0 +1,104 @@
+// Pixel Foundry .pxs sample — classic 3D mechanical orrery:
+// model clip (sun pulse) + 3D trig orbits + torus armillary ring + rig-free
+// slice planets, track frame events and halo sparks under an orbit camera.
+palette theme {
+  ink #1a1c2c  dark #333c57  slate #566c86  steel #94b0c2  white #f4f4f4
+  navy #29346f  blue #3b5dc9  cyan #41a6f6  ice #73eff7  teal #25797f
+  plum #5d275d  red #b13e53  orange #ef7d57  yellow #ffcd75
+  lime #a7f070  green #38b764  legend0 #0b1024  legend1 #1b1538
+}
+
+model sun_a {
+  sphere size=9 slices=9 colors=(red,orange,yellow,white) style=smooth
+  normals
+  emissive all 255
+  material specular=0.15 shine=4 rim=0.5 bands=0
+}
+
+model sun_b {
+  sphere size=9 slices=9 colors=(orange,yellow,white,white) style=smooth
+  normals
+  emissive all 255
+  material specular=0.2 shine=5 rim=0.5 bands=0
+}
+
+model planet_amber {
+  sphere size=5 slices=5 colors=(red,orange,yellow,white) style=metal
+  normals
+  material specular=0.4 shine=12 rim=0.18 bands=0
+}
+
+model planet_jade {
+  sphere size=7 slices=7 colors=(teal,cyan,ice,white) style=dielectric
+  normals
+  material specular=0.35 shine=10 rim=0.16 bands=0
+}
+
+model planet_ruby {
+  sphere size=7 slices=7 colors=(plum,red,orange,yellow) style=giant
+  normals
+  material specular=0.3 shine=8 rim=0.18 bands=3
+}
+
+model moon {
+  sphere size=5 slices=5 colors=(slate,steel,white,white) style=smooth
+  normals
+  material specular=0.1 shine=5 rim=0.15 bands=0
+}
+
+model armillary_ring {
+  torus size=15 slices=5 major=5.2 minor=1.35 colors=(dark,slate,steel,white)
+  normals
+  material specular=0.35 shine=14 rim=0.15 bands=3
+}
+
+model plinth {
+  cylinder size=9 slices=12 colors=(ink,dark,slate,steel)
+  normals
+  material specular=0.12 shine=8 rim=0.12 bands=3
+}
+
+clip sun_pulse {
+  frames sun_a sun_b
+  durations 0.45 0.45
+  loop loop
+}
+
+scene orrery 320x180 space=3d {
+  camera orbit origin=160,114 yaw="0.25+0.35*sin(t*0.4)" elevation="0.64+0.03*sin(t*0.5)" zoom=1 target=0,6
+  light dir=(-0.4,-0.3,0.86) ambient=0.42
+  backdrop gradient colors=(legend0,navy,plum)
+  backdrop glow cx=160 cy=94 rx=72 ry=56 color=orange alpha=65
+  backdrop glow cx=160 cy=94 rx=38 ry=32 color=yellow alpha=60
+  backdrop stars count=82 seed=17 y_max=88 color=white alpha=180
+  backdrop text x=8 y=8 text="PIXEL FOUNDRY 3D" color=white scale=1
+  backdrop text x=8 y=20 text="CLIP EVENT" color=steel scale=1
+  backdrop event_text x=74 y=20 color=yellow scale=1
+  entity plinth model=plinth at=(0,6,0) scale=2 spacing=0.9 shadow=9 shadow_alpha=100 outline=true
+  entity ring model=armillary_ring at=(0,6,24) scale=4 spacing=0.4 shadow=0 outline=true yaw="t*0.35"
+  entity sun clip=sun_pulse at=(0,6,25) scale=2 spacing=0.84 shadow=0 outline=true
+  entity planet_a model=planet_amber at=(x="40*cos(t*1.05)", y="6+34*sin(t*1.05)", z="30+7*sin(t*1.05)") scale=2 spacing=0.84 shadow=0 outline=true yaw="t*0.8"
+  entity planet_b model=planet_jade at=(x="63*cos(t*0.66+2.0)", y="6+50*sin(t*0.66+2.0)", z="36+10*sin(t*0.66+2.0)") scale=2 spacing=0.84 shadow=0 outline=true yaw="t*0.5+1"
+  entity planet_c model=planet_ruby at=(x="86*cos(t*0.43+4.0)", y="6+68*sin(t*0.43+4.0)", z="42+13*sin(t*0.43+4.0)") scale=2 spacing=0.84 shadow=0 outline=true yaw="t*0.35+2"
+  entity moon_b model=moon at=(x="63*cos(t*0.66+2.0)+12*cos(t*2.2+1)", y="6+50*sin(t*0.66+2.0)+8*sin(t*2.2+1)", z="47+4*sin(t*2.2+1)") scale=2 spacing=0.84 shadow=0 outline=true yaw="t*1.4"
+  track sun events { 0 "PULSE" 1 1 "FLARE" 2 }
+  particle sparks {
+    count=26
+    seed=6
+    life=1.8
+    origin=(0,6,32)
+    spawn=(16,14,8)
+    velocity=(0,0,4)
+    spread=(5,5,10)
+    gravity=(0,0,-3)
+    size=1
+    halo=3
+    color=yellow
+    color2=orange
+    alpha=190
+    layer=front
+  }
+  effect {
+    vignette=30
+  }
+}

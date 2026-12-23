@@ -2,5 +2,10 @@ _build/
 .mooncakes/
 node_modules/
 *.tmp
+*.tgz
+*.log
 .commandcode/
 .DS_Store
+.env
+.env.*
+!.env.example

@@ -57,4 +57,24 @@ scene bot_stage 320x180 space=3d {
 
   entity plinth model=plinth at=(0,0,0) scale=2 spacing=1 sort_bias=-10000 shadow=0 outline=false
   entity bot rig=bot at=(0,0,2) scale=2 spacing=1 shadow=10 shadow_alpha=110 outline=true
+  effect {
+    vignette=42
+    scanlines=8
+  }
+  particle sparks {
+    count=24
+    seed=4
+    life=1.6
+    origin=(0,0,26)
+    spawn=(16,5,4)
+    velocity=(0,0,9)
+    spread=(5,3,10)
+    gravity=(0,0,-15)
+    size=2
+    halo=3
+    color=yellow
+    color2=orange
+    alpha=190
+    layer=back
+  }
 }

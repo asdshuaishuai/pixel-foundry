@@ -1,0 +1,117 @@
+// Migrated from the native solar-system showcase: eight slice-stack planets on
+// inclined trig orbits, glowing sun, Earth moon, Saturn ring and dust motes.
+palette theme {
+  ink #1a1c2c  dark #333c57  slate #566c86  steel #94b0c2  white #f4f4f4
+  navy #29346f  blue #3b5dc9  cyan #41a6f6  ice #73eff7  teal #25797f
+  plum #5d275d  red #b13e53  orange #ef7d57  yellow #ffcd75
+  lime #a7f070  green #38b764
+}
+
+model sun {
+  sphere size=15 slices=14 colors=(orange,yellow,white,white) style=dielectric
+  normals
+  emissive all 255
+  material specular=0.15 shine=4 rim=0.6 bands=0
+}
+
+model mercury {
+  sphere size=5 slices=5 colors=(slate,steel,white,white) style=rock
+  normals
+  material specular=0.32 shine=10 rim=0.22 bands=0
+}
+
+model venus {
+  sphere size=7 slices=7 colors=(orange,yellow,white,yellow) style=smooth
+  normals
+  material specular=0.32 shine=10 rim=0.22 bands=0
+}
+
+model earth {
+  sphere size=9 slices=9 colors=(navy,blue,green,white) style=earth
+  normals
+  material specular=0.32 shine=10 rim=0.22 bands=0
+}
+
+model mars {
+  sphere size=6 slices=6 colors=(plum,red,orange,yellow) style=rock
+  normals
+  material specular=0.32 shine=10 rim=0.22 bands=0
+}
+
+model jupiter {
+  sphere size=13 slices=13 colors=(red,orange,yellow,white) style=giant
+  normals
+  material specular=0.35 shine=10 rim=0.25 bands=3
+}
+
+model saturn {
+  sphere size=11 slices=11 colors=(orange,yellow,white,ice) style=giant
+  normals
+  material specular=0.35 shine=10 rim=0.25 bands=3
+}
+
+model uranus {
+  sphere size=8 slices=8 colors=(teal,cyan,ice,white) style=dielectric
+  normals
+  material specular=0.32 shine=10 rim=0.22 bands=0
+}
+
+model neptune {
+  sphere size=8 slices=8 colors=(navy,blue,cyan,ice) style=dielectric
+  normals
+  material specular=0.32 shine=10 rim=0.22 bands=0
+}
+
+model moon {
+  sphere size=5 slices=5 colors=(slate,steel,white,white) style=rock
+  normals
+  material specular=0.32 shine=10 rim=0.22 bands=0
+}
+
+model saturn_ring {
+  torus size=15 slices=5 major=5.2 minor=1.15 colors=(yellow,orange,ice,white)
+  normals
+  material specular=0.3 shine=12 rim=0.2 bands=0
+}
+
+scene solar 320x180 space=3d {
+  camera orbit origin=160,100 yaw="0.55+t*0.055" elevation="0.58+0.035*sin(t*0.21)" zoom=1 target=0,0
+  light dir=(-0.45,-0.3,0.84) ambient=0.3
+  backdrop gradient colors=(ink,navy,ink)
+  backdrop glow cx=160 cy=92 rx=96 ry=72 color=navy alpha=48
+  backdrop glow cx=70 cy=38 rx=74 ry=52 color=plum alpha=34
+  backdrop glow cx=262 cy=130 rx=82 ry=52 color=teal alpha=26
+  backdrop stars count=120 seed=11 y_max=172 color=ice alpha=150
+  backdrop text x=8 y=168 text="SOLAR SYSTEM" color=steel scale=1
+  entity sun model=sun at=(0,0,23.08) scale=2 spacing=0.84 shadow=0 outline=true yaw="t*0.35"
+  entity mercury model=mercury at=(x="24*cos(0.3+1.935*t)", y="24*sin(0.3+1.935*t)*cos(0.07)", z="30.8+24*sin(0.3+1.935*t)*sin(0.07)") scale=2 spacing=0.8 shadow=0 outline=true yaw="t*0.63"
+  entity venus model=venus at=(x="34*cos(1.7+1.395*t)", y="34*sin(1.7+1.395*t)*cos(0.1)", z="29.2+34*sin(1.7+1.395*t)*sin(0.1)") scale=2 spacing=0.8 shadow=0 outline=true yaw="t*0.76+1"
+  entity earth model=earth at=(x="46*cos(2.9+1.035*t)", y="46*sin(2.9+1.035*t)", z=27.6) scale=2 spacing=0.8 shadow=0 outline=true yaw="t*0.89+2"
+  entity mars model=mars at=(x="58*cos(4.1+0.792*t)", y="58*sin(4.1+0.792*t)*cos(0.12)", z="30+58*sin(4.1+0.792*t)*sin(0.12)") scale=2 spacing=0.8 shadow=0 outline=true yaw="t*1.02+3"
+  entity jupiter model=jupiter at=(x="78*cos(5.2+0.495*t)", y="78*sin(5.2+0.495*t)*cos(0.16)", z="24.4+78*sin(5.2+0.495*t)*sin(0.16)") scale=2 spacing=0.8 shadow=0 outline=true yaw="t*1.15+4"
+  entity saturn model=saturn at=(x="96*cos(0.9+0.36*t)", y="96*sin(0.9+0.36*t)*cos(0.2)", z="26+96*sin(0.9+0.36*t)*sin(0.2)") scale=2 spacing=0.8 shadow=0 outline=true yaw="t*1.28+5"
+  entity saturn_ring model=saturn_ring at=(x="96*cos(0.9+0.36*t)", y="96*sin(0.9+0.36*t)*cos(0.2)", z="31.6+96*sin(0.9+0.36*t)*sin(0.2)") scale=3 spacing=0.4 shadow=0 sort_bias=-3 outline=true yaw="t*1.1+5"
+  entity uranus model=uranus at=(x="110*cos(2.2+0.243*t)", y="110*sin(2.2+0.243*t)*cos(0.24)", z="28.4+110*sin(2.2+0.243*t)*sin(0.24)") scale=2 spacing=0.8 shadow=0 outline=true yaw="t*1.41+6"
+  entity neptune model=neptune at=(x="122*cos(3.6+0.18*t)", y="122*sin(3.6+0.18*t)*cos(0.18)", z="28.4+122*sin(3.6+0.18*t)*sin(0.18)") scale=2 spacing=0.8 shadow=0 outline=true yaw="t*1.54+7"
+  entity moon model=moon at=(x="46*cos(2.9+1.035*t)+11*cos(t*2.6)", y="46*sin(2.9+1.035*t)+7.15*sin(t*2.6)", z="35.4+3*sin(t*2.6)") scale=1 spacing=0.8 shadow=0 outline=true yaw="t*1.2"
+  particle motes {
+    count=64
+    seed=7
+    life=4
+    size=1
+    halo=2
+    origin=(0,0,34)
+    spawn=(120,120,22)
+    velocity=(0,0,0.2)
+    spread=(1,1,1)
+    gravity=(0,0,0)
+    color=steel
+    color2=slate
+    alpha=120
+    layer=back
+  }
+  effect {
+    vignette=22
+    scanlines=2
+  }
+}

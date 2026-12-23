@@ -1,0 +1,107 @@
+// Pixel Foundry .pxs sample — resource reuse: two independent 3D scenes share
+// the same palette, slice models and hierarchical rig from one source file.
+palette theme {
+  ink #1a1c2c  dark #333c57  slate #566c86  steel #94b0c2  white #f4f4f4
+  navy #29346f  blue #3b5dc9  cyan #41a6f6  ice #73eff7  teal #25797f
+  plum #5d275d  red #b13e53  orange #ef7d57  yellow #ffcd75
+  lime #a7f070  green #38b764  c0 #1b1028  c1 #0d1526
+}
+
+material chrome {
+  specular=0.5
+  shine=13
+  rim=0.18
+  bands=0
+}
+
+model pedestal {
+  box w=40 h=26 slices=2 colors=(ink,dark,slate,steel)
+  normals
+  material specular=0.1 shine=8 rim=0 bands=2
+}
+
+model orb_gold {
+  sphere size=9 slices=9 colors=(orange,yellow,white,white) style=metal
+  normals
+  material=chrome
+}
+
+model orb_ice {
+  sphere size=9 slices=9 colors=(navy,cyan,ice,white) style=dielectric
+  normals
+  material specular=0.34 shine=10 rim=0.15 bands=0
+}
+
+model pillar {
+  cylinder size=5 slices=7 colors=(ink,slate,steel,white)
+  normals
+  material specular=0.1 shine=7 rim=0.12 bands=3
+}
+
+rig beacon {
+  part base model=pillar offset=(0,0,0) pivot=(0,0) yaw=0
+  part head model=orb_gold parent=base offset=(0,0,5) pivot=(0,0) yaw="sin(t*1.8)*0.45"
+}
+
+scene warm 160x120 space=3d {
+  camera orbit origin=80,76 yaw="0.30+0.25*sin(t*0.5)" elevation=0.70 zoom=1 target=0,0
+  light dir=(-0.45,-0.28,0.85) ambient=0.40
+  backdrop gradient colors=(c0,plum,orange)
+  backdrop glow cx=80 cy=88 rx=54 ry=22 color=orange alpha=95
+  backdrop ellipse cx=80 cy=100 rx=42 ry=11 color=ink alpha=120
+  backdrop text x=6 y=6 text="REUSE WARM" color=white scale=1
+  entity pedestal model=pedestal at=(0,0,0) scale=2 spacing=1 sort_bias=-10000 shadow=0 outline=true
+  entity beacon rig=beacon at=(-16,0,4) scale=2 spacing=0.9 shadow=10 outline=true
+  entity orb model=orb_gold at=(18,6,"10+2*sin(t*1.4)") scale=2 spacing=0.82 shadow=8 outline=true yaw="t*0.7"
+  particle embers {
+    count=18
+    seed=2
+    life=1.4
+    origin=(0,0,16)
+    spawn=(18,8,6)
+    velocity=(0,0,6)
+    spread=(4,4,8)
+    gravity=(0,0,-8)
+    size=1
+    halo=4
+    color=yellow
+    color2=orange
+    alpha=200
+    layer=front
+  }
+  effect {
+    vignette=25
+  }
+}
+
+scene cool 160x120 space=3d {
+  camera orbit origin=80,76 yaw="-0.35+0.20*sin(t*0.45)" elevation="0.66+0.03*sin(t*0.6)" zoom=1 target=0,0
+  light dir=(0.45,-0.30,0.84) ambient=0.34
+  backdrop gradient colors=(c1,navy,teal,cyan)
+  backdrop glow cx=80 cy=88 rx=54 ry=22 color=cyan alpha=85
+  backdrop ellipse cx=80 cy=100 rx=42 ry=11 color=ink alpha=120
+  backdrop stars count=24 seed=9 y_max=44 color=ice alpha=170
+  backdrop text x=6 y=6 text="REUSE COOL" color=ice scale=1
+  entity pedestal model=pedestal at=(0,0,0) scale=2 spacing=1 sort_bias=-10000 shadow=0 outline=true
+  entity pillar model=pillar at=(-16,0,4) scale=2 spacing=0.9 shadow=8 outline=true
+  entity orb model=orb_ice at=(14,4,"12+3*sin(t*1.1)") scale=2 spacing=0.82 shadow=8 outline=true yaw="-t*0.5"
+  particle snow {
+    count=20
+    seed=7
+    life=2.6
+    origin=(0,0,22)
+    spawn=(24,12,8)
+    velocity=(0,0,-8)
+    spread=(3,3,2)
+    gravity=(0,0,0)
+    size=1
+    halo=0
+    color=ice
+    color2=white
+    alpha=200
+    layer=front
+  }
+  effect {
+    scanlines=12
+  }
+}
