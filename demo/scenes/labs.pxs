@@ -1,0 +1,241 @@
+scene labs_scene 320x180 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator turntable {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_lab 240x144 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator slice_lab {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_tokens 240x72 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator sprite_tokens {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_forge 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator four_view_forge {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_rig 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator rig_lab {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_blend 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator palette_blend {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_pattern 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator pattern_lab {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_snapshot 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator snapshot_lab {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_timeline 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator timeline_lab {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_math 320x180 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator math_graphics {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_field 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator field_kit {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_warp 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator warp_graph {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_curve 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator curve_core {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_sdf 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator sdf_atlas {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_pbr 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator slice_pbr {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_transmittance 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator transmittance {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_fourier 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator fourier_contour {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_grammar 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator grammar_turtle {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_grid 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator grid_laplacian {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_geometry 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator projective_geometry {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_flame 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator fractal_flames {
+    seed = seed
+    speed = speed
+  }
+}
+
+scene labs_hq 320x132 space=2d {
+  params {
+    number seed = 17 min=0 max=9999 step=1
+    number speed = 1 min=0.1 max=3 step=0.1
+  }
+  generator pixel_hq {
+    seed = seed
+    speed = speed
+  }
+}

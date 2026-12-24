@@ -1,7 +1,14 @@
 ///|
-fn dsl_render_entities_2d(scene : DslScene, time : Double) -> Unit {
+fn dsl_render_entities_2d(scene : DslScene, time : Double) -> Bool {
   for i in 0..<scene.entities.length() {
     let e = scene.entities[i]
+    match e.art {
+      Some(art) =>
+        if !dsl_render_art_entity(scene, e, art, time) {
+          return false
+        }
+      None => ()
+    }
     match e.sprite_frames {
       Some(frames) => {
         if frames.length() == 0 {
@@ -10,9 +17,10 @@ fn dsl_render_entities_2d(scene : DslScene, time : Double) -> Unit {
         let fi = dsl_entity_frame_index(e, time)
         let sp = frames[fi]
         let tick = @math.floor(time * 60.0)
-        let sx = round_int(dsl_eval(e.x, time, tick))
-        let sy = round_int(dsl_eval(e.y, time, tick))
-        let mut sc = round_int(dsl_eval(e.scale, time, tick))
+        let env = scene.param_env()
+        let sx = round_int(dsl_eval_with_env(e.x, time, tick, env))
+        let sy = round_int(dsl_eval_with_env(e.y, time, tick, env))
+        let mut sc = round_int(dsl_eval_with_env(e.scale, time, tick, env))
         if sc < 1 {
           sc = 1
         }
@@ -36,30 +44,33 @@ fn dsl_render_entities_2d(scene : DslScene, time : Double) -> Unit {
       None => ()
     }
   }
+  true
 }
 
 ///|
 fn dsl_update_camera(scene : DslScene, time : Double) -> Unit {
   let tick = @math.floor(time * 60.0)
+  let env = scene.param_env()
   let cam = scene.camera
   scene.camera_state.set_origin(
-    dsl_eval(cam.origin_x, time, tick),
-    dsl_eval(cam.origin_y, time, tick),
+    dsl_eval_with_env(cam.origin_x, time, tick, env),
+    dsl_eval_with_env(cam.origin_y, time, tick, env),
   )
   scene.camera_state.set_orbit(
-    dsl_eval(cam.yaw, time, tick),
-    dsl_eval(cam.elevation, time, tick),
+    dsl_eval_with_env(cam.yaw, time, tick, env),
+    dsl_eval_with_env(cam.elevation, time, tick, env),
   )
-  scene.camera_state.set_zoom(dsl_eval(cam.zoom, time, tick))
+  scene.camera_state.set_zoom(dsl_eval_with_env(cam.zoom, time, tick, env))
   scene.camera_state.set_target(
-    dsl_eval(cam.target_x, time, tick),
-    dsl_eval(cam.target_y, time, tick),
+    dsl_eval_with_env(cam.target_x, time, tick, env),
+    dsl_eval_with_env(cam.target_y, time, tick, env),
   )
 }
 
 ///|
 fn dsl_render_entities_stage(scene : DslScene, time : Double) -> Unit {
   let tick = @math.floor(time * 60.0)
+  let env = scene.param_env()
   match scene.stage {
     Some(stage) => {
       for i in 0..<scene.entities.length() {
@@ -77,40 +88,42 @@ fn dsl_render_entities_stage(scene : DslScene, time : Double) -> Unit {
             None =>
               stage.set_pos(
                 idx,
-                dsl_eval(e.x, time, tick),
-                dsl_eval(e.y, time, tick),
-                dsl_eval(e.z, time, tick),
+                dsl_eval_with_env(e.x, time, tick, env),
+                dsl_eval_with_env(e.y, time, tick, env),
+                dsl_eval_with_env(e.z, time, tick, env),
               )
           }
         } else {
           stage.set_pos(
             idx,
-            dsl_eval(e.x, time, tick),
-            dsl_eval(e.y, time, tick),
-            dsl_eval(e.z, time, tick),
+            dsl_eval_with_env(e.x, time, tick, env),
+            dsl_eval_with_env(e.y, time, tick, env),
+            dsl_eval_with_env(e.z, time, tick, env),
           )
         }
-        stage.set_yaw(idx, dsl_eval(e.yaw, time, tick))
+        stage.set_yaw(idx, dsl_eval_with_env(e.yaw, time, tick, env))
         stage.set_pitch_roll(
           idx,
-          dsl_eval(e.pitch, time, tick),
-          dsl_eval(e.roll, time, tick),
+          dsl_eval_with_env(e.pitch, time, tick, env),
+          dsl_eval_with_env(e.roll, time, tick, env),
         )
-        let mut sc = round_int(dsl_eval(e.scale, time, tick))
+        let mut sc = round_int(dsl_eval_with_env(e.scale, time, tick, env))
         if sc < 1 {
           sc = 1
         }
-        stage.set_scale(idx, sc, dsl_eval(e.spacing, time, tick))
+        stage.set_scale(idx, sc, dsl_eval_with_env(e.spacing, time, tick, env))
         stage.set_sway(
           idx,
-          dsl_eval(e.sway_x, time, tick),
-          dsl_eval(e.sway_phase, time, tick),
+          dsl_eval_with_env(e.sway_x, time, tick, env),
+          dsl_eval_with_env(e.sway_phase, time, tick, env),
         )
-        let mut sr = dsl_eval(e.shadow, time, tick)
+        let mut sr = dsl_eval_with_env(e.shadow, time, tick, env)
         if sr < 0.0 {
           sr = 0.0
         }
-        let sa = @math.floor(dsl_eval(e.shadow_alpha, time, tick) + 0.5).to_int()
+        let sa = @math.floor(
+          dsl_eval_with_env(e.shadow_alpha, time, tick, env) + 0.5,
+        ).to_int()
         stage.set_shadow(
           idx,
           sr,
@@ -122,11 +135,18 @@ fn dsl_render_entities_stage(scene : DslScene, time : Double) -> Unit {
             sa
           },
         )
-        stage.set_sort_bias(idx, dsl_eval(e.sort_bias, time, tick))
+        stage.set_sort_bias(
+          idx,
+          dsl_eval_with_env(e.sort_bias, time, tick, env),
+        )
         match e.rig_yaws {
           Some(yaws) =>
             for pi in 0..<yaws.length() {
-              stage.set_rig_part_yaw(idx, pi, dsl_eval(yaws[pi], time, tick))
+              stage.set_rig_part_yaw(
+                idx,
+                pi,
+                dsl_eval_with_env(yaws[pi], time, tick, env),
+              )
             }
           None => ()
         }

@@ -55,20 +55,12 @@ let g_gallery_bg : Surface = build_gallery_bg()
 let g_gallery_surface : Surface = Surface::new(320, 180)
 
 ///|
-let g_gallery_scratch : Surface = Surface::new(320, 180)
-
-///|
 let g_gallery_light : StackLight = {
   x: 0.35,
   y: -0.35,
   z: 0.82,
   ambient: 0.28,
 }
-
-///|
-let g_gallery_camera : OrbitCamera = OrbitCamera::new(
-  160.0, 108.0, 0.0, 0.66, 1.0,
-)
 
 ///|
 let g_gallery_dais : SliceStack = build_sprite_box(
@@ -177,124 +169,11 @@ fn build_gallery_stage() -> Stage {
 }
 
 ///|
-let g_gallery_stage : Stage = build_gallery_stage()
-
-///|
 fn render_showcase_gallery(t : Double) -> Unit {
-  copy_surface(g_gallery_bg, g_gallery_surface)
-  let yaw = @math.sin(t * 0.22) * 0.3
-  let elev = 0.66 + @math.sin(t * 0.37) * 0.025
-  g_gallery_camera.set_orbit(yaw, elev)
-  g_gallery_camera.set_target(0.0, 4.0)
-  // update animated entities: glass orb bob + three lantern orbits
-  let bob = 10.0 + @math.sin(t * 1.4) * 2.2
-  g_gallery_stage.set_pos(6, 0.0, 4.0, bob)
-  let a0 = t * 1.15
-  g_gallery_stage.set_pos(
-    7,
-    48.0 * @math.cos(a0),
-    4.0 + 26.0 * @math.sin(a0),
-    18.0 + @math.sin(t * 2.1) * 5.0,
-  )
-  let a1 = a0 + 2.094
-  g_gallery_stage.set_pos(
-    8,
-    48.0 * @math.cos(a1),
-    4.0 + 26.0 * @math.sin(a1),
-    14.0 + @math.sin(t * 1.7 + 1.0) * 4.0,
-  )
-  let a2 = a0 + 4.188
-  g_gallery_stage.set_pos(
-    9,
-    48.0 * @math.cos(a2),
-    4.0 + 26.0 * @math.sin(a2),
-    22.0 + @math.sin(t * 1.9 + 2.0) * 4.0,
-  )
-  // floor halos under lanterns + central glow before stage
-  let lant_col = FixedArray::from_array([c_cyan, c_orange, c_lime])
-  for i in 0..<3 {
-    let epos_x = if i == 0 {
-      48.0 * @math.cos(a0)
-    } else if i == 1 {
-      48.0 * @math.cos(a1)
-    } else {
-      48.0 * @math.cos(a2)
-    }
-    let epos_y = if i == 0 {
-      4.0 + 26.0 * @math.sin(a0)
-    } else if i == 1 {
-      4.0 + 26.0 * @math.sin(a1)
-    } else {
-      4.0 + 26.0 * @math.sin(a2)
-    }
-    let p = g_gallery_camera.project(epos_x, epos_y, 0.0)
-    draw_pixel_glow(
-      g_gallery_surface,
-      round_int(p.x),
-      round_int(p.y),
-      34.0,
-      14.0,
-      lant_col[i],
-      44,
-    )
-  }
-  render_stage(
-    g_gallery_surface, g_gallery_scratch, g_gallery_stage, g_gallery_camera, 0.0,
-    c_ink,
-  )
-  // additive-looking halos after stage around emissive bodies
-  let glass_center = g_gallery_camera.project(0.0, 4.0, bob + 3.0)
-  draw_pixel_glow(
+  showcase_draw_gallery(
     g_gallery_surface,
-    round_int(glass_center.x),
-    round_int(glass_center.y),
-    29.0,
-    29.0,
-    c_cyan,
-    56,
+    ShowcaseParams::default(),
+    t,
+    g_showcase_render_context,
   )
-  let lp = g_gallery_camera.project(
-    48.0 * @math.cos(a0),
-    4.0 + 26.0 * @math.sin(a0),
-    20.0,
-  )
-  draw_pixel_glow(
-    g_gallery_surface,
-    round_int(lp.x),
-    round_int(lp.y),
-    16.0,
-    16.0,
-    c_cyan,
-    68,
-  )
-  let lp1 = g_gallery_camera.project(
-    48.0 * @math.cos(a1),
-    4.0 + 26.0 * @math.sin(a1),
-    16.0,
-  )
-  draw_pixel_glow(
-    g_gallery_surface,
-    round_int(lp1.x),
-    round_int(lp1.y),
-    17.0,
-    17.0,
-    c_orange,
-    68,
-  )
-  let lp2 = g_gallery_camera.project(
-    48.0 * @math.cos(a2),
-    4.0 + 26.0 * @math.sin(a2),
-    24.0,
-  )
-  draw_pixel_glow(
-    g_gallery_surface,
-    round_int(lp2.x),
-    round_int(lp2.y),
-    17.0,
-    17.0,
-    c_lime,
-    68,
-  )
-  let label = mix(c_steel, c_slate, 0.35)
-  ignore(draw_text(g_gallery_surface, 8, 168, "02 GALLERY", label, 1))
 }

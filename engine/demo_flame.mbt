@@ -35,18 +35,5 @@ let g_flame_demo_bg : Surface = build_flame_demo_bg()
 
 ///|
 fn render_flame_demo(t : Double) -> Unit {
-  copy_surface(g_flame_demo_bg, g_flame_demo)
-  let variant = @math.floor(t * 0.4).to_int() % 2
-  draw_sprite(g_flame_demo, g_flame_spiral[variant], 8, 36, 1, false, false)
-  draw_sprite(g_flame_demo, g_flame_coral[variant], 112, 36, 1, false, false)
-  draw_sprite(g_flame_demo, g_flame_galaxy[variant], 216, 36, 1, false, false)
-  stroke_rect(g_flame_demo, 8, 36, 96, 64, rgb(35, 48, 72), 1)
-  stroke_rect(g_flame_demo, 112, 36, 96, 64, rgb(35, 48, 72), 1)
-  stroke_rect(g_flame_demo, 216, 36, 96, 64, rgb(35, 48, 72), 1)
-  ignore(
-    draw_text(
-      g_flame_demo, 8, 112, "FIXED SEED / FIXED SAMPLES / LOG DENSITY", c_steel,
-      1,
-    ),
-  )
+  labs_draw_flame(g_flame_demo, LabParams::default(), t, g_lab_render_context)
 }

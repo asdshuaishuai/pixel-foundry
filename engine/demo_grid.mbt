@@ -58,63 +58,6 @@ fn build_grid_demo_bg() -> Surface {
 let g_grid_demo_bg : Surface = build_grid_demo_bg()
 
 ///|
-fn render_grid_demo(_t : Double) -> Unit {
-  copy_surface(g_grid_demo_bg, g_grid_demo)
-  draw_grid_field(
-    g_grid_demo,
-    g_grid_raw,
-    8,
-    24,
-    3,
-    rgb(20, 35, 55),
-    rgb(80, 190, 170),
-  )
-  draw_grid_outline(g_grid_demo, g_grid_raw, 8, 24, 3, 0.08, rgb(120, 170, 210))
-  draw_grid_field(
-    g_grid_demo,
-    g_grid_smooth,
-    112,
-    24,
-    3,
-    rgb(35, 30, 55),
-    rgb(190, 110, 190),
-  )
-  draw_grid_outline(
-    g_grid_demo,
-    g_grid_smooth,
-    112,
-    24,
-    3,
-    0.04,
-    rgb(230, 160, 220),
-  )
-  draw_grid_field(
-    g_grid_demo,
-    g_grid_cleanup_before,
-    216,
-    24,
-    3,
-    rgb(60, 35, 35),
-    rgb(180, 80, 70),
-  )
-  draw_grid_field(
-    g_grid_demo,
-    g_grid_cleanup_after,
-    216,
-    24,
-    3,
-    rgb(25, 50, 40),
-    rgb(90, 210, 130),
-  )
-  draw_grid_outline(
-    g_grid_demo,
-    g_grid_cleanup_after,
-    216,
-    24,
-    3,
-    0.02,
-    rgb(160, 240, 190),
-  )
-  ignore(draw_text(g_grid_demo, 8, 116, "COTANGENT / GRID WEIGHTS", c_steel, 1))
-  ignore(draw_text(g_grid_demo, 216, 116, "ISOLATES + HOLES", c_steel, 1))
+fn render_grid_demo(t : Double) -> Unit {
+  labs_draw_grid(g_grid_demo, LabParams::default(), t, g_lab_render_context)
 }

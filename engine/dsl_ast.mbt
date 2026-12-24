@@ -137,6 +137,7 @@ pub struct DslDocument {
   imports : Array[DslImportDef]
   palettes : Array[DslPaletteDef]
   sprites : Array[DslSpriteDef]
+  arts : Array[DslArtDef]
   materials : Array[DslNamedMaterial]
   models : Array[DslModelDef]
   rigs : Array[DslRigDef]
@@ -151,6 +152,7 @@ pub fn DslDocument::new() -> DslDocument {
     imports: [],
     palettes: [],
     sprites: [],
+    arts: [],
     materials: [],
     models: [],
     rigs: [],

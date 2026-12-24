@@ -11,6 +11,7 @@ fn compiler_build_assets(c : Compiler) -> Unit {
   compiler_build_colors(c)
   compiler_build_materials(c)
   compiler_build_sprites(c)
+  compiler_build_arts(c)
   compiler_build_models(c)
   compiler_build_rigs(c)
   compiler_build_clips(c)
@@ -97,6 +98,11 @@ fn compiler_import_library(c : Compiler, library : DslLibrary) -> Unit {
         ),
       )
       c.sprites.push(sprite)
+    }
+  }
+  for art in library.arts {
+    if compiler_import_asset(c, imported, "art", art.name, art.origin) {
+      c.arts.push(art)
     }
   }
   for material in library.materials {
@@ -248,6 +254,7 @@ fn dsl_compile_document_with_libraries(
             colors: [],
             palettes: [],
             sprites: [],
+            arts: [],
             materials: [],
             models: [],
             rigs: [],
@@ -312,6 +319,7 @@ fn dsl_compile_document(
           names: [],
           colors: [],
           sprites: [],
+          arts: [],
           materials: [],
           models: [],
           rigs: [],

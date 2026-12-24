@@ -448,7 +448,6 @@ test "stage outline fallback and per-entity override" {
   }
   assert_true(red2 > 0)
 }
-
 ///|
 fn dsl_budget_test_compiler() -> Compiler {
   {
@@ -456,6 +455,7 @@ fn dsl_budget_test_compiler() -> Compiler {
     colors: [],
     palettes: [],
     sprites: [],
+    arts: [],
     materials: [],
     models: [],
     rigs: [],

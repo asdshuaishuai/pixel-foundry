@@ -1,4 +1,4 @@
-// Generate or verify the explicit raw WebAssembly ABI in pkg/index.d.ts.
+// Generate or verify the explicit raw WebAssembly ABI in wasm-pkg/raw.d.ts.
 // Also verifies the build SHA sidecar. Run with --write after an intentional
 // MoonBit ABI change; the default mode only reads source/interface/WASM artifacts
 // and never invokes a build.
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = resolve(root, '..');
-const declarationsPath = join(root, 'pkg', 'index.d.ts');
+const declarationsPath = join(root, 'wasm-pkg', 'raw.d.ts');
 const startMarker = '// <raw-abi:start>';
 const endMarker = '// <raw-abi:end>';
 const args = process.argv.slice(2);
@@ -75,7 +75,7 @@ for (const line of mbti.split(/\r?\n/)) {
   }
 }
 
-const rawNamesInText = (text) => new Set(text.match(/\bpf_[A-Za-z0-9_]+\b/g) || []);
+const rawNamesInText = (text) => new Set(text.match(/\bpf_[A-Za-z0-9_]*[A-Za-z0-9]\b/g) || []);
 const walkTextFiles = async (dir) => {
   const output = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -94,10 +94,13 @@ for (const name of documentedNames) {
   if (!sourceExports.has(name)) throw new Error(`documented/JS raw export ${name} has no matching #export_name`);
 }
 
-const wasmPath = join(root, 'pkg', 'pixel_foundry.wasm');
+const wasmPath = join(root, 'wasm-pkg', 'pixel_foundry.wasm');
+const publicWasmPath = join(root, 'pkg', 'pixel_foundry.wasm');
 const wasmBytes = await readFile(wasmPath);
+const publicWasmBytes = await readFile(publicWasmPath);
+if (!publicWasmBytes.equals(wasmBytes)) throw new Error(`${publicWasmPath}: public package WASM differs from the raw artifact`);
 const wasmSha256 = createHash('sha256').update(wasmBytes).digest('hex');
-const shaSidecarPath = join(root, 'pkg', 'pixel_foundry.wasm.sha256');
+const shaSidecarPath = join(root, 'wasm-pkg', 'pixel_foundry.wasm.sha256');
 const wasmModule = await WebAssembly.compile(wasmBytes);
 const wasmImports = WebAssembly.Module.imports(wasmModule);
 if (wasmImports.length) throw new Error(`${wasmPath}: expected zero imports, got ${wasmImports.map((entry) => `${entry.module}.${entry.name}`).join(', ')}`);
@@ -111,14 +114,14 @@ for (const entry of actualExports) {
 }
 if (expectedExports.size) throw new Error(`${wasmPath}: missing wasm exports: ${Array.from(expectedExports.keys()).join(', ')}`);
 
-const sidecarText = `${wasmSha256}  pkg/pixel_foundry.wasm\n`;
+const sidecarText = `${wasmSha256}  pixel_foundry.wasm\n`;
 if (write) {
   const temporary = `${shaSidecarPath}.tmp-${process.pid}-${Date.now()}`;
   await writeFile(temporary, sidecarText, { flag: 'wx' });
   await rename(temporary, shaSidecarPath);
 } else {
   const shaSidecar = (await readFile(shaSidecarPath, 'utf8')).trim();
-  const sidecarMatch = /^([a-f0-9]{64})\s+\*?pkg\/pixel_foundry\.wasm$/.exec(shaSidecar);
+  const sidecarMatch = /^([a-f0-9]{64})\s+\*?pixel_foundry\.wasm$/.exec(shaSidecar);
   if (!sidecarMatch || sidecarMatch[1] !== wasmSha256) {
     throw new Error(`${shaSidecarPath}: artifact SHA sidecar is missing or does not match ${wasmPath}`);
   }
@@ -151,9 +154,7 @@ if (write) {
   if (start >= 0 && end >= 0) {
     declarations = declarations.slice(0, start) + generatedBlock + declarations.slice(end + endMarker.length);
   } else {
-    const insertionPoint = declarations.indexOf('export interface PixelFoundry {');
-    if (insertionPoint < 0) throw new Error(`${declarationsPath}: missing PixelFoundry interface insertion point`);
-    declarations = declarations.slice(0, insertionPoint) + generatedBlock + '\n\n' + declarations.slice(insertionPoint);
+    throw new Error(`${declarationsPath}: raw ABI markers missing; cannot safely regenerate the dedicated raw declaration file`);
   }
   await writeFile(declarationsPath, declarations);
 } else {

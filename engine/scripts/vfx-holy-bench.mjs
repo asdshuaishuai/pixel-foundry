@@ -6,7 +6,8 @@
 //        [--baseline <report.json> --compare 1.1] [--max-memory-growth 0]
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { loadPixelFoundry } from '../pkg/index.js';
+import { loadRaw, nativeSurfacePixels, nativeSurfaceSize } from './raw-test-utils.mjs';
+import { createRawVfxApi } from './raw-foundry-api.mjs';
 
 const EFFECT_ID = 145;
 const SEED = 17;
@@ -239,7 +240,7 @@ function compareReports(current, baseline, ratio, maxMemoryGrowth) {
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   const baselineReport = options.baseline ? JSON.parse(await readFile(options.baseline, 'utf8')) : null;
-  const wasmBytes = await readFile(new URL('../pkg/pixel_foundry.wasm', import.meta.url));
+  const wasmBytes = await readFile(new URL('../wasm-pkg/pixel_foundry.wasm', import.meta.url));
   const wasmSha256 = createHash('sha256').update(wasmBytes).digest('hex');
   let golden = null;
   if (options.golden) {
@@ -247,8 +248,15 @@ async function main() {
     golden = { sha256: sha256(bytes), wasmSha256: JSON.parse(bytes.toString('utf8')).wasmSha256 };
     if (golden.wasmSha256 !== wasmSha256) throw new Error('--golden wasmSha256 does not match the current artifact');
   }
-  const pf = await loadPixelFoundry();
-  const api = pf.vfx;
+  const instance = await loadRaw(wasmBytes);
+  const api = createRawVfxApi(instance);
+  const pf = {
+    raw: instance.raw,
+    memory: instance.memory,
+    vfx: api,
+    size: (name) => nativeSurfaceSize(instance.raw, name),
+    pixels: (name) => nativeSurfacePixels(instance.raw, instance.memory, name),
+  };
   if (api.count() !== 244) throw new Error(`expected 244 effects, got ${api.count()}`);
   if (api.name(EFFECT_ID) !== 'Holy pillar' || api.category(EFFECT_ID) !== 'holy' ||
       api.kind(EFFECT_ID) !== 12 || api.variant(EFFECT_ID) !== 6) {

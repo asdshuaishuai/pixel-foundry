@@ -150,6 +150,7 @@ fn dsl_empty_library() -> DslLibrary {
     names: [],
     colors: [],
     sprites: [],
+    arts: [],
     materials: [],
     models: [],
     rigs: [],
@@ -412,10 +413,22 @@ pub fn pf_dsl_load_with_libraries(
 #export_name("pf_dsl_render")
 pub fn pf_dsl_render(handle : Int32, time_ms : Double) -> Int32 {
   match g_dsl_scenes.lookup(handle) {
-    Some(scene) => {
-      dsl_render_scene(scene, time_ms / 1000.0)
-      1
-    }
+    Some(scene) =>
+      match scene.validate_params() {
+        Err(error) => {
+          dsl_store_error_text(error.text())
+          0
+        }
+        Ok(_) => {
+          dsl_render_scene(scene, time_ms / 1000.0)
+          if scene.render_error != "" {
+            dsl_store_error_text("1:1: " + scene.render_error)
+            0
+          } else {
+            1
+          }
+        }
+      }
     None => 0
   }
 }

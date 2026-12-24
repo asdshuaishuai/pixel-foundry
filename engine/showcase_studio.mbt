@@ -38,20 +38,12 @@ let g_studio_bg : Surface = build_studio_bg()
 let g_studio_surface : Surface = Surface::new(320, 180)
 
 ///|
-let g_studio_scratch : Surface = Surface::new(320, 180)
-
-///|
 let g_studio_light : StackLight = {
   x: -0.42,
   y: -0.28,
   z: 0.86,
   ambient: 0.32,
 }
-
-///|
-let g_studio_camera : OrbitCamera = OrbitCamera::new(
-  160.0, 112.0, 0.0, 0.72, 1.0,
-)
 
 ///|
 let g_studio_plinth : SliceStack = build_sprite_box(
@@ -183,19 +175,11 @@ fn build_studio_stage() -> Stage {
 }
 
 ///|
-let g_studio_stage : Stage = build_studio_stage()
-
-///|
 fn render_showcase_studio(t : Double) -> Unit {
-  copy_surface(g_studio_bg, g_studio_surface)
-  // gentle turntable orbit + breathing elevation
-  let yaw = 0.12 + @math.sin(t * 0.34) * 0.38
-  let elev = 0.72 + @math.sin(t * 0.47) * 0.025
-  g_studio_camera.set_orbit(yaw, elev)
-  g_studio_camera.set_target(0.0, 4.0)
-  render_stage(
-    g_studio_surface, g_studio_scratch, g_studio_stage, g_studio_camera, 0.0, c_ink,
+  showcase_draw_studio(
+    g_studio_surface,
+    ShowcaseParams::default(),
+    t,
+    g_showcase_render_context,
   )
-  let label = mix(c_steel, c_slate, 0.35)
-  ignore(draw_text(g_studio_surface, 8, 168, "01 STUDIO", label, 1))
 }

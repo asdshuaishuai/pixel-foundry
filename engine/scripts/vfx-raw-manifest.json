@@ -9,9 +9,9 @@
   },
   "baseline": {
     "file": "vfx-raw-golden.json",
-    "sha256": "6c640962ff7c96c3cdb378410cd6ad0776c6a593c76664fd7bf2cee61301624c",
+    "sha256": "62acf25308d30da5b5300839b2af932b2d4760d9cf5ef2dcbfef712ab2f95032",
     "schema": "pixel-foundry.vfx-raw-invariant.v2",
-    "wasmSha256": "ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957",
+    "wasmSha256": "b4b0926c3f6cb6f6dfc4df1c44579a3beb77a992c1521bd6b010403965491a0b",
     "captureCapabilities": {
       "fieldDisplay": true,
       "generation": true
@@ -23,10 +23,10 @@
     }
   },
   "candidate": {
-    "file": "pf-raw-perf-b-candidate.json",
-    "sha256": "6c640962ff7c96c3cdb378410cd6ad0776c6a593c76664fd7bf2cee61301624c",
+    "file": "pf-vfx-raw-wheel-plane.json",
+    "sha256": "2416ea63c33e179a9e21a1dbece60bd8b3b66b6d2a6471bb6804b810ab224cf2",
     "schema": "pixel-foundry.vfx-raw-invariant.v2",
-    "wasmSha256": "ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957",
+    "wasmSha256": "abc5ac2d26f8bd2b12d22e0d9f7b2338a66afe8ff23a3a9050cb4c3f02cd1d94",
     "captureCapabilities": {
       "fieldDisplay": true,
       "generation": true
@@ -39,9 +39,9 @@
   },
   "companionBaseline": {
     "file": "vfx-golden.json",
-    "sha256": "e4620f937dc1bd90d439b6d1fa70a0a473347758bacddb3a7352d37bb4c3ad7b",
+    "sha256": "5c0b9bb5d725e36fb02c81c1eed3a2523f18283907e7f3b48260ddb874e38b3f",
     "schema": "pixel-foundry.vfx-regression.v2",
-    "wasmSha256": "ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957"
+    "wasmSha256": "abc5ac2d26f8bd2b12d22e0d9f7b2338a66afe8ff23a3a9050cb4c3f02cd1d94"
   },
   "companionPending": false,
   "metadataChanges": [],
@@ -53,6 +53,6 @@
     "pixelChangedFrames": 0,
     "policyChanged": false
   },
-  "performanceBaselineSha256": "6c640962ff7c96c3cdb378410cd6ad0776c6a593c76664fd7bf2cee61301624c",
-  "manifestSha256": "42865b8c01eceb3d5b1a3f06cb389829fa5a6b0cb013add27e932c00136bb99a"
+  "performanceBaselineSha256": "2416ea63c33e179a9e21a1dbece60bd8b3b66b6d2a6471bb6804b810ab224cf2",
+  "manifestSha256": "ef4d4eb1da635a24a1fda9c368077916dc61b9da3666f7e725dbde0b1f454a44"
 }

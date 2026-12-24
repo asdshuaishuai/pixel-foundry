@@ -1,0 +1,36 @@
+scene showcase_studio 320x180 space=2d {
+  generator showcase_studio { speed=1 phase=0 }
+}
+
+scene showcase_gallery 320x180 space=2d {
+  generator showcase_gallery { speed=1 phase=0 }
+}
+
+scene showcase_orrery 320x180 space=2d {
+  generator showcase_orrery { speed=1 phase=0 }
+}
+
+scene showcase_physics 320x180 space=2d {
+  generator showcase_physics { speed=1 phase=0 }
+}
+
+scene showcase_atmosphere 320x180 space=2d {
+  generator showcase_atmosphere { speed=1 phase=0 }
+}
+
+scene showcase_solar 320x180 space=2d {
+  generator showcase_solar { speed=1 phase=0 }
+}
+
+scene showcase_city 320x180 space=2d {
+  generator showcase_city { speed=1 phase=0 }
+}
+
+scene showcase_blackhole 320x180 space=2d {
+  params {
+    number mass = 1.0 min=0.4 max=1.8 step=0.05
+    number spin = 0.6 min=-1 max=1 step=0.05
+    number seed = 17 min=0 max=9999 step=1
+  }
+  generator blackhole { mass=mass spin=spin seed=seed }
+}

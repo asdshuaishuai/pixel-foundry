@@ -34,12 +34,27 @@ fn dsl_compile_scene(
       DslError::new(sd.line, sd.col, "scene size must be 1..2048 pixels"),
     )
   }
+  let params = match DslParamState::from_definitions(sd.params) {
+    Ok(state) => state
+    Err(error) => return Err(error)
+  }
+  let generator = match sd.generator {
+    Some(definition) =>
+      match compiler_compile_generator(sd, definition) {
+        Ok(compiled) => Some(compiled)
+        Err(error) => return Err(error)
+      }
+    None => None
+  }
+  let param_env = params.env()
   compiler_generation_begin(c)
   let output_palette = compiler_output_palette(c, sd)
   let output_palette_length = match output_palette {
     Some(palette) => palette.length()
     None =>
       if compiler_effective_quantization(sd) == DSL_QUANT_RGB565 {
+        sd.color_budget
+      } else if compiler_scene_has_art(sd) {
         sd.color_budget
       } else {
         0
@@ -83,13 +98,19 @@ fn dsl_compile_scene(
     }
     let mut model_frames : FixedArray[SliceStack]? = None
     let mut sprite_frames : FixedArray[Sprite2D]? = None
+    let mut art_opt : DslCompiledArtEntity? = None
     let mut rig_opt : Rig? = None
     let mut rig_yaws_opt : FixedArray[DslExpr]? = None
     let mut durations = FixedArray::from_array([1.0])
     let mut loop_mode = LOOP_LOOP
     let mut base_mat = StackMaterial::none()
     if sd.space == SPACE_2D {
-      if e.rig != "" {
+      if e.art != "" {
+        art_opt = compiler_compile_art_entity(c, e, param_env)
+        if art_opt is None {
+          continue
+        }
+      } else if e.rig != "" {
         compiler_fail(
           c,
           e.line,
@@ -97,8 +118,7 @@ fn dsl_compile_scene(
           "2d scene does not support rig entities",
         )
         continue
-      }
-      if e.clip != "" {
+      } else if e.clip != "" {
         let ci = compiler_get_clip_index(c, e.clip)
         if ci < 0 {
           compiler_fail(c, e.line, e.col, "unknown clip '" + e.clip + "'")
@@ -130,7 +150,7 @@ fn dsl_compile_scene(
           c,
           e.line,
           e.col,
-          "2d entity '" + e.name + "' needs sprite or clip",
+          "2d entity '" + e.name + "' needs art, sprite or clip",
         )
         continue
       }
@@ -247,6 +267,7 @@ fn dsl_compile_scene(
       name: e.name,
       model_frames,
       sprite_frames,
+      art: art_opt,
       durations,
       loop_mode,
       stage_index: stage_idx,
@@ -294,7 +315,8 @@ fn dsl_compile_scene(
       events: FixedArray::from_array(td.events),
     })
   }
-  let compiled_physics = match compiler_compile_physics(sd, entities) {
+  let compiled_physics = match
+    compiler_compile_physics(sd, entities, param_env) {
     Ok(physics) => physics
     Err(error) => return Err(error)
   }
@@ -379,18 +401,7 @@ fn dsl_compile_scene(
       front: pd.front,
     })
   }
-  let cam = sd.camera
-  let cam0 = OrbitCamera::new(
-    dsl_eval(cam.origin_x, 0.0, 0.0),
-    dsl_eval(cam.origin_y, 0.0, 0.0),
-    dsl_eval(cam.yaw, 0.0, 0.0),
-    dsl_eval(cam.elevation, 0.0, 0.0),
-    dsl_eval(cam.zoom, 0.0, 0.0),
-  )
-  cam0.set_target(
-    dsl_eval(cam.target_x, 0.0, 0.0),
-    dsl_eval(cam.target_y, 0.0, 0.0),
-  )
+  let cam0 = compiler_compile_camera(sd, param_env)
   if !compiler_validate_backdrops(c, sd) {
     return Err(
       c.err.unwrap_or(DslError::new(sd.line, sd.col, "backdrop error")),
@@ -400,7 +411,16 @@ fn dsl_compile_scene(
   for i in 0..<sd.backdrops.length() {
     backdrops.push(compiler_clone_backdrop(c, sd, sd.backdrops[i]))
   }
-  let framebuffer_bytes = compiler_pixel_bytes(width, height) * 2L
+  let alloc_height = match sd.generator {
+    Some(generator) =>
+      if generator.kind.code() == DslGeneratorVfxGallery.code() && height < 840 {
+        840
+      } else {
+        height
+      }
+    None => height
+  }
+  let framebuffer_bytes = compiler_pixel_bytes(width, alloc_height) * 2L
   if !compiler_charge_alloc(
       c,
       framebuffer_bytes,
@@ -426,6 +446,8 @@ fn dsl_compile_scene(
     }
   }
   let scene : DslScene = {
+    name: sd.name,
+    name_bytes: dsl_param_name_bytes(sd.name),
     width,
     height,
     space: sd.space,
@@ -437,6 +459,7 @@ fn dsl_compile_scene(
     physics: compiled_physics,
     effect: compiled_effect,
     particles,
+    generator,
     stage: stage_opt,
     camera_state: cam0,
     surface: Surface::new(width, height),
@@ -447,7 +470,13 @@ fn dsl_compile_scene(
     quantization_explicit: sd.quantization_explicit,
     color_budget: sd.color_budget,
     rgb_bits: FixedArray::from_array(sd.rgb_bits),
+    params,
     output_palette,
+    art_supplies_palette: compiler_scene_has_art(sd),
+    art_palette: None,
+    art_indexed: None,
+    art_mask: None,
+    render_error: "",
     indexed_output: None,
     alloc_bytes: c.alloc_bytes,
     alloc_peak_bytes: c.alloc_peak_bytes,

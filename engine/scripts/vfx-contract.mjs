@@ -6,7 +6,8 @@ import { access, link, readFile, rename, unlink, writeFile } from 'node:fs/promi
 import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { loadPixelFoundry } from '../pkg/index.js';
+import { loadRaw } from './raw-test-utils.mjs';
+import { createRawVfxApi } from './raw-foundry-api.mjs';
 
 export const REGRESSION_SCHEMA = 'pixel-foundry.vfx-regression.v2';
 export const RAW_SCHEMA = 'pixel-foundry.vfx-raw-invariant.v2';
@@ -221,15 +222,15 @@ const pathExists = async (path) => {
 };
 
 async function loadCurrentWasm() {
-  const bytes = await readFile(new URL('../pkg/pixel_foundry.wasm', import.meta.url));
+  const bytes = await readFile(new URL('../wasm-pkg/pixel_foundry.wasm', import.meta.url));
   const wasmSha256 = sha256(bytes);
-  const arrayBuffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-  const pf = await loadPixelFoundry(arrayBuffer);
+  const instance = await loadRaw(bytes);
+  const api = createRawVfxApi(instance);
   const captureCapabilities = {
-    fieldDisplay: typeof pf.raw.pf_vfx_field_display === 'function',
-    generation: typeof pf.raw.pf_vfx_generation === 'function',
+    fieldDisplay: typeof instance.raw.pf_vfx_field_display === 'function',
+    generation: typeof instance.raw.pf_vfx_generation === 'function',
   };
-  return { wasmSha256, pf, captureCapabilities };
+  return { wasmSha256, api, captureCapabilities };
 }
 
 function isHdEffect(effect) {
@@ -1001,8 +1002,8 @@ export async function runVfxContractCli(mode, args) {
       provenance = { sha256: companion.sha256, original: { schema: companion.schema, wasmSha256: companion.wasmSha256 } };
       provenanceFile = companion.file;
     }
-    const { wasmSha256, pf, captureCapabilities } = await loadCurrentWasm();
-    const candidate = await buildManifest(pf.vfx, wasmSha256, mode, captureCapabilities);
+    const { wasmSha256, api, captureCapabilities } = await loadCurrentWasm();
+    const candidate = await buildManifest(api, wasmSha256, mode, captureCapabilities);
     if (provenance) {
       candidate.provenance = {
         baselineFile: basename(provenanceFile),
@@ -1045,7 +1046,7 @@ export async function runVfxContractCli(mode, args) {
     const candidateInfo = await loadCapture(candidatePath, mode, false);
     const { wasmSha256 } = await loadCurrentWasm();
     if (wasmSha256 !== candidateInfo.original.wasmSha256) {
-      throw new Error('current pkg/pixel_foundry.wasm SHA differs from the reviewed candidate; regenerate --write-candidate and --diff after the unique build before promote');
+      throw new Error('current wasm-pkg/pixel_foundry.wasm SHA differs from the reviewed candidate; regenerate --write-candidate and --diff after the unique build before promote');
     }
     if (manifest.initialization === true) {
       verifyInitializationManifest(manifest, candidateInfo);
@@ -1092,7 +1093,7 @@ export async function runVfxContractCli(mode, args) {
   await verifyCompanionBaseline(manifest, mode);
   if (baselineInfo.sha256 !== manifest.candidate.sha256) throw new Error('checked baseline is not the promoted candidate');
   validateManifestAgainstBaseline(manifest, baselineInfo);
-  const { wasmSha256, pf, captureCapabilities } = await loadCurrentWasm();
+  const { wasmSha256, api, captureCapabilities } = await loadCurrentWasm();
   if (wasmSha256 !== baselineInfo.original.wasmSha256) {
     const baselineCapabilities = baselineInfo.original.captureCapabilities || { fieldDisplay: true, generation: true };
     if (baselineCapabilities.fieldDisplay === false || baselineCapabilities.generation === false) {
@@ -1100,7 +1101,7 @@ export async function runVfxContractCli(mode, args) {
     }
     throw new Error('current WASM SHA differs from the frozen baseline');
   }
-  const current = await buildManifest(pf.vfx, wasmSha256, mode, captureCapabilities);
+  const current = await buildManifest(api, wasmSha256, mode, captureCapabilities);
   const comparison = compareCaptures(
     { manifest: current, original: current, sha256: baselineInfo.sha256, legacy: false },
     baselineInfo,

@@ -16,6 +16,7 @@ priv struct Compiler {
   colors : Array[DslColorPair]
   palettes : Array[DslPaletteSnapshot]
   sprites : Array[DslNamedSprite]
+  arts : Array[DslNamedArt]
   materials : Array[DslNamedMaterial]
   models : Array[DslCompiledModel]
   rigs : Array[DslCompiledRig]
@@ -216,6 +217,19 @@ fn compiler_validate_document_names_origin_aware(c : Compiler) -> Bool {
         "sprite",
         sprite.line,
         sprite.col,
+        false,
+      ) {
+      valid = false
+    }
+  }
+  for art in c.doc.arts {
+    if !compiler_claim_origin_name(
+        c,
+        art.name,
+        origin,
+        "art",
+        art.line,
+        art.col,
         false,
       ) {
       valid = false

@@ -222,6 +222,8 @@ pf.field.normal(x, y, seed);
 
 ## 5. 首批实施顺序
 
+> 以下 Sprint 状态是历史实施记录。文中的标签、面板、栏目与 canvas 数量描述当时演示，不代表当前单画廊；当前演示为 73 张唯一卡片，详见 [`demo/README.zh-CN.md`](../demo/README.zh-CN.md)。
+
 ### Sprint 1：渲染质量与曲线地基
 
 1. `Coverage-Aware Raster`：crisp/coverage 双模式。
@@ -266,11 +268,11 @@ pf.field.normal(x, y, seed);
 1. `Nested Library Imports`：✅ load-order flatten、自导入/未知依赖诊断、命名材质复用。
 2. `Multi-error Diagnostics`：✅ 独立声明/实体/导入错误聚合为多行 `line:col`。
 3. `CLI Preflight`：✅ `engine/scripts/preflight.mjs --all` 递归加载库、逐场景编译并渲染全部 `.pxs`（支持缩进/行尾注释的 `library`/`import`）。
-4. `Native Scene Migration`：✅ 新增 `3d_nested_library.pxs` 演示嵌套库与粒子/effect；`3d_material_matrix.pxs`、`3d_solar.pxs`、`3d_atmosphere.pxs`、`3d_city.pxs` 与 `3d_rotunda.pxs` 迁移原生 studio / solar / atmosphere / city / gallery 场景；`showcase_blackhole` 保留原生逐像素透镜样例。
+4. `Native Scene Migration`：✅ 新增 `3d_nested_library.pxs` 演示嵌套库与粒子/effect；`3d_material_matrix.pxs`、`3d_solar.pxs`、`3d_atmosphere.pxs`、`3d_city.pxs`、`3d_rotunda.pxs` 与 `3d_blackhole.pxs` 从原生场景迁移而来，保留为 DSL 示例/画廊内容，不是像素精确原生替代。当时原生 Showcase 面板由 `showcase_native.pxs` 的 `showcase_studio/gallery/orrery/physics/atmosphere/solar/city` 闭集操作保留冻结原生像素，黑色黑洞场景复用 `blackhole`。
 
 ### Sprint 7：Pixel HQ 像素艺术放大
 
-1. `HQ2x/HQ3x/HQ4x Edge Scaling`：✅ 整数 YUV 相似度（Manhattan 阈值 48）+ alpha 保护；对角边子像素三角角切、水平/垂直边与孤立像素保持 crisp、1px 线不扩散；支持 2x/3x/4x、确定性混色与 4096 尺寸保护，SDK `pf.hq.scale` 与第 22 个 Labs 面板 Pixel HQ Lab。
+1. `HQ2x/HQ3x/HQ4x Edge Scaling`：✅ 整数 YUV 相似度（Manhattan 阈值 48）+ alpha 保护；对角边子像素三角角切、水平/垂直边与孤立像素保持 crisp、1px 线不扩散；支持 2x/3x/4x、确定性混色与 4096 尺寸保护。当前通过 Labs 的 `.pxs` `generator pixel_hq` 展示；内部 SDK 不属于公共 npm API。
 2. 状态：该阶段新增 6 项单测（当前累计 170 项）、30 个原生表面黄金哈希与 22-canvas 浏览器验收。
 
 ### Sprint 8：规范、性能与安全收尾（不扩展能力）
@@ -294,24 +296,24 @@ pf.field.normal(x, y, seed);
 
 1. `ART_VARIANT_ANIMATED`（bit3）：✅ variant 0..7 保持静态，8..15 使用 `floor(time_ms*12/1000)` 量化 tick；frame cache key 包含 tick，支持乱序 seek 与同 tick 命中。
 2. 角色表演：✅ 8 帧行走、身体/头部起伏、交替腿臂、8 段围巾次级运动、16 个沙尘粒子、3 只扑翼飞鸟、漂移 haze 与呼吸日光晕；全部由纯数学公式驱动。
-3. 演示控制：✅ Art hero 使用 animated variant，提供播放/暂停、重启与 0–20s seek；静态 preview 保持缓存，统一 rAF 只渲染当前标签。
+3. 演示控制：✅ Art hero 使用 animated variant，提供播放/暂停、重启与 0–20s seek；静态 preview 保持缓存，当时统一 rAF 只渲染当前标签。
 4. 状态：210 项测试通过；静态 M1 黄金全部保持，animated tick0/tick12 黄金、backward seek、palette/ramp/dither A/B 验收通过。animated 冷生成 median 8.42ms / p95 12.78ms，热缓存约 0.0002ms。下一步转向 tilemap/视差、材质 ramp 光照与电影化大气。
 
 ### Sprint 11：Creature Foundry — 骨骼驱动的程序化生物
 
 1. 核心管线：✅ 骨骼树（锥形胶囊 / 圆角盒 / 截面半厚）→ 谐波 clip 前向运动学 → 绕静止轮廓中心的 yaw 正交投影（端面椭球在屏幕两方向的支撑函数；指向观察者时退化为自身截面；圆胶囊与视角无关）→ 逐行骨骼分桶的深度缓冲 SDF 扫描（Quilez round cone、一次横轴缩放的椭圆扫掠、多项式 smin 关节、随视角开合的剪切开口）→ 2.5D 光照与骨骼空间图案（SOLID / TIP / BELLY / BANDS / EYE / SCALES / FLECKS / FACE / HEM / PATCHES / RAYS / FEATHERS / SEAM）→ 色阶 / 选择性描边 / 边缘光 / AA 环 → RGBA + 调色板索引。
 2. 生物库：✅ 旅人（独立头脸 / 鼻口、兜帽开口、双肩披风、腰带 / 袍摆镶边、三段手臂 / 靴子，IDLE + WALK，眨眼）、狐狸（胸 / 腰 / 臀、楔形头、颊毛、关节四肢，IDLE + RUN）、飞鸟（独立头颈、上下喙、覆羽 / 飞羽、扇尾，IDLE + FLY）、锦鲤（宽阔头部、锥形躯干、鳃盖 / 口唇 / 触须、鳍射线、IDLE + SWIM）、甲虫（前胸背板 / 头部、鞘翅中缝、三节足、棒状触角，IDLE + WALK）。每只都有近远双眼；`splayed(z)` 让鳍 / 足沿骨长向观察者展开，眼睛统一为 2×2 暗珠 + 单像素高光。
-3. 可观测性：✅ Creature Foundry 标签 `#creatures`，6 张 WASM 合成卡片（舞台：同一姿态的原生 1× 与 3× HD 重渲染及帧度量；管线：同一帧的 10 个阶段视图；动作表：8 帧 + 8 向转身；调色板：OKLab ramp 与事实；动作 / 特效：颜色层、emission 光层、固定 tick 时间线；纯函数特效：索引色、emission 与命名事件时间线）；生物 / 循环动作 / 特写动作 / 特效选择、描边 / 抗锯齿 / 孤立色清理、3/4/5 阶色阶、转身、暂停 / 定位。`pf.creature` JS 门面与 `index.d.ts`。
+3. 可观测性：✅ 当时 Creature Foundry 标签 `#creatures`，6 张 WASM 合成卡片（舞台：同一姿态的原生 1× 与 3× HD 重渲染及帧度量；管线：同一帧的 10 个阶段视图；动作表：8 帧 + 8 向转身；调色板：OKLab ramp 与事实；动作 / 特效：颜色层、emission 光层、固定 tick 时间线；纯函数特效：索引色、emission 与命名事件时间线）；生物 / 循环动作 / 特写动作 / 特效选择、描边 / 抗锯齿 / 孤立色清理、3/4/5 阶色阶、转身、暂停 / 定位。当前由 `creature_foundry.pxs` 的 `generator creature_lab` 全屏集成，控件元数据来自 `pf.dsl.describe`。
 4. 验收驱动的修复：✅ 验收探针先后暴露并修掉了 7 个真实缺陷——三阶色阶下描边用了色阶网格之外的 stop（色数预算泄漏）；JS 门面把角度当毫弧度传给 ABI（转身滑块实际最多约 20°）；卡片的角度与循环秒数格式化错误；指向观察者的骨骼投影出现 0/0（锦鲤 / 甲虫正面几乎消失）；盒体端面重复计入圆角；转轴取在根关节导致 180° 时狐狸鼻尖被裁；透明度为 0 的 AA 像素携带调色板索引；随后又修正眼睛高光被描边 / 接触阴影压暗、正面眼睛埋入头部、锦鲤 180° 鼻尖出框，以及管线 / 动作表标题溢出；最新一轮又修正压扁胶囊正面退化为圆形的投影错误、眨眼眼线消失、甲虫触角转身出帧，并为动作表每格加入裁剪隔离。
 5. 性能：✅ 光栅化改为逐行骨骼分桶、无元组热路径（MoonBit 元组是堆分配：单次扫描的距离查询 260µs → 44µs）与精确椭圆包围盒；本轮循环原生帧 median 0.66ms / p95 0.68ms、3× HD 3.47ms、舞台 + 管线 9.41ms、动作表 + 调色板 15.80ms，固定 tick 动作帧（含目标） median 1.36ms、动作 + 特效卡片 1.94ms（随机器负载波动）。
 6. 状态：256 项测试通过；`engine/scripts/creature-acceptance.mjs` 校验调色板精确、色数预算、循环至少三个不同帧、四分之一转收窄、整圈还原、展厅卡片确定性与"确实画了这只生物"；`engine/scripts/creature-action-acceptance.mjs` 校验 10 个固定 tick 动作的接触 / 冻结 / 恢复边界、草靶弹簧反应 / 闪光 / 颤振 / 碎草、4 种身体状态、调色板精确、颜色 / 光缓冲独立性与任意 seek 确定性；smoke 固定 10 只生物 × 原生 / 3× HD 黄金、4 张循环卡片与 10 个动作 / 目标黄金与 4 个身体状态黄金；浏览器内循环卡片、动作 / 目标卡片和 4 种状态卡片均与 Node 端逐张一致。
-7. 下一步：(a) 把 `render_creature` / `render_creature_action` 接入 `.pxs`（`creature` 实体声明骨骼与 clip，场景内放置并参与 Stage 光照 / 阴影 / 描边）；(b) 用引擎生物替换 Indexed Art 关键帧里的小旅人；(c) 多目标 / 连击组合、状态持续时间与叠加规则、次级动力学（围巾 / 尾巴的弹簧-阻尼链）；(d) 更多动作（卧 / 跳 / 转身过渡）与动作混合；(e) tilemap / 视差与电影化大气。Pixelfx 的表演 / VFX 参考与 MIT attribution 见 `docs/THIRD-PARTY-NOTICES.md`。
+7. 下一步：(a) 在当前 `generator creature_lab` 全屏路径之上，规划类型化 `creature` 资产声明与 Stage entity dispatch（骨骼、clip、光照 / 阴影 / 描边）；(b) 用引擎生物替换 Indexed Art 关键帧里的小旅人；(c) 多目标 / 连击组合、状态持续时间与叠加规则、次级动力学（围巾 / 尾巴的弹簧-阻尼链）；(d) 更多动作（卧 / 跳 / 转身过渡）与动作混合；(e) tilemap / 视差与电影化大气。Pixelfx 的表演 / VFX 参考与 MIT attribution 见 `docs/THIRD-PARTY-NOTICES.md`。
 
 ### Sprint 12：Pixelfx 审计与纯函数特效迁移
 
 1. 完整审计：✅ 逐文件阅读 Pixelfx `src/core`、共享 helper、21 类 / 244 个效果，以及 docs、authoring contract、QA、gallery、plugin/skill、packaging 与 licensing；视觉检查 Fire / Ice / Lightning / Weather / Critters 分类。
 2. 技术判断：✅ 最值得迁移的是“时间即原料”、命名事件、30 fps 效果时钟与 12 fps 姿态时钟分离、颜色 / additive light 分离、解析粒子、事件对齐 QA 与视觉迭代；不迁移 cadence 依赖的模拟、loop 边界事件缺陷、有损 rig cache、不安全 seek、弱 manifest 校验与 packaging/licensing 缺口。
-3. 首批落地：✅ `creature_effect_*.mbt` 实现 6 个 palette-local 纯函数特效与 24 个命名事件；160×120 字段、30 fps 整数 tick、独立 emission、结束帧为空、任意 seek 确定。`pf.creature.effect*` JS/TypeScript API、第六张展厅卡片与独立播放 / 定位时钟已接通。
+3. 首批落地：✅ `creature_effect_*.mbt` 实现 6 个 palette-local 纯函数特效与 24 个命名事件；160×120 字段、30 fps 整数 tick、独立 emission、结束帧为空、任意 seek 确定。当前由 `generator creature_lab` 的 `view=effect` 场景与独立播放 / 定位时钟集成，公共入口仍只有 `pf.dsl`。
 4. 验收驱动修复：✅ 事件接触表暴露并修正剑闪把弧长当结束角、闪电 leader 在 reveal=0 时空白、冰霜释放帧过暗 / 量化 spread 卡住、冰霜 hold 已进入 melt、火花 release 比 impact 更亮等问题；新增单测固定这些语义。
 5. 状态：256 项 MoonBit 测试通过；`engine/scripts/creature-effect-acceptance.mjs` 校验 6 个配方 / 24 个事件、30 fps 对齐、调色板精确、光缓冲、空结束帧、seed 与 seek 确定性，并导出 `creature_effect_<n>_<name>_events.png` 与 `creature_effects_roster.png`；smoke 固定 6 个特效黄金；浏览器内 6 张特效卡片与 Node 端 hero 事件帧逐张一致，统一页 62 canvas、Creature Foundry `6 / 6` 就绪。
 6. 下一步：继续迁移严格 manifest / validator、版本化 export schema、lazy gallery / inspector、act / rig composition 与 property tests；保持 Pixel Foundry 的零 import 单 WASM、CPU 软件渲染与像素精灵基线。
@@ -327,7 +329,7 @@ pf.field.normal(x, y, seed);
 
 ### Sprint 14：VFX Foundry — 参考项目全量目录独立复刻
 
-1. 架构：✅ 新增独立 `#vfx` 栏目与 `pf.vfx` API；244 个参考项目效果条目编译为 21 类原始 MoonBit recipe，保留稳定 id、名称、类别、variant、duration、fps、loop 与源尺寸。
+1. 架构：✅ 当时新增独立 `#vfx` 栏目；244 个参考项目效果条目编译为 21 类原始 MoonBit recipe，保留稳定 id、名称、类别、variant、duration、fps、loop 与源尺寸。当前演示由 `vfx_foundry.pxs` 的 `generator vfx_gallery` 与 `generator vfx_inspector` 全屏集成；原始帧与缓存 ABI 仅保留给内部回归/benchmark。
 2. 渲染：✅ 160×120 / 30 fps 纯时间帧、6 条 5 阶 palette-local ramp、独立 emission、共享索引绘制工具与 3×5 字体；循环精确回绕，一次性效果在 duration 处为空。第三轮增加独立 `display` RGBA 合成缓冲，主视图叠加 additive light，覆盖透明度改为 4×4 ordered Bayer，VFX/critter 使用无偏色 ramp。第五轮增加独立 `coverage` 显示缓冲，QA 保留 ordered Bayer，主视图使用连续覆盖与连续天空渐变，消除放大后的规则网格。
 3. 内容：✅ moves / fire / explosions / water / ice / lightning / scifi / melee / impacts / projectiles / spawn / arcane / holy / shadow / status / nature / weather / ui / pickups / transitions / critters 全部类别均有专门实现；生物、动作、道具、转场和天气都复用同一注册表。第二轮 fidelity 重做移除通用占位，改为 53 个专用源配方文件，并修正降序循环、天气视口裁剪、信号弹构图与拾取物坐标映射。
 4. 产品面：✅ 960×540 WASM 画廊以 5×3 卡片每页 15 项、原生 1× 帧缩放显示，清晰度可切换到放大 2×（3×3、每页 9 项），并新增 320×240 真正重采样路径（天气 / 水 / 冰 / 闪电 / 奥术 / 神圣 / 暗影），其余分类回退最近邻放大；第七轮还为自然、灵火、科幻、UI、转场、近战、冲击、投射物、状态、生成与神圣接入逐配方调色板。支持搜索、类别、分页、暂停 / 重启、seed 与点击选片；480×300 检查器以 1× 显示最终合成色、emission、规范事件和元数据。JS 不绘制帧。

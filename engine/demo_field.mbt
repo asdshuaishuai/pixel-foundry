@@ -55,19 +55,5 @@ let g_field_bg : Surface = build_field_bg()
 
 ///|
 fn render_field(t : Double) -> Unit {
-  copy_surface(g_field_bg, g_field)
-  let phase = t * 0.12
-  for gy in 0..<5 {
-    for gx in 0..<6 {
-      let world_x = gx.to_double() * 0.42 + phase
-      let world_y = gy.to_double() * 0.38 - phase * 0.3
-      let (nx, ny, _) = polynomial_normal2(world_x, world_y, 3.0, 17)
-      let sx = 16 + gx * 23
-      let sy = 30 + gy * 18
-      let ex = sx.to_double() + nx * 10.0
-      let ey = sy.to_double() + ny * 10.0
-      draw_line_aa(g_field, sx, sy, round_int(ex), round_int(ey), c_ice, 1)
-      g_field.set_pixel(sx, sy, c_yellow)
-    }
-  }
+  labs_draw_field(g_field, LabParams::default(), t, g_lab_render_context)
 }

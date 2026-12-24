@@ -1,24 +1,36 @@
-// Source-level UI reuse contract: the VFX lab card contains an exact-time
-// cursor/event label, so a canonical-tick-only early return is forbidden.
+// Source-level UI reuse contract: VFX cards contain exact-time cursors and
+// event labels, so the generic controller must not quantize their redraw clock.
+import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadPxsManifest, validatePxsManifest } from './pxs-manifest-contract.mjs';
 
-const source = await readFile(new URL('../../demo/vfx-app.js', import.meta.url), 'utf8');
-const start = source.indexOf('paint(now) {');
-const end = source.indexOf('\n    },', start);
-if (start < 0 || end < 0) throw new Error('cannot locate PFVfxApp.paint');
-const paint = source.slice(start, end);
-const failures = [];
-if (/if\s*\([^)]*tick[^)]*===[^)]*lastTick[^)]*\)\s*return/.test(paint)) {
-  failures.push('paint uses a tick-only lastTick early return; exact timeMs card updates are skipped');
+const demoDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../demo');
+const controller = await readFile(resolve(demoDir, 'pxs-app.js'), 'utf8');
+const manifest = await loadPxsManifest(demoDir);
+await validatePxsManifest(manifest, demoDir);
+
+assert.ok(controller.includes('scene.timeMs += delta'), 'controller no longer advances exact timeMs');
+assert.ok(controller.includes('pf.dsl.render(scene.handle, scene.timeMs)'), 'render no longer receives exact scene.timeMs');
+assert.ok(controller.includes('if (scene.definition.quantize)'), 'controller has no explicit per-scene quantization gate');
+assert.equal(/if\s*\([^)]*tick[^)]*===[^)]*lastTick[^)]*\)\s*return/.test(controller), false, 'controller uses a tick-only early return');
+
+// Select by regression/clock metadata rather than the removed `vfx: {}`
+// manifest section. The union also catches an exact-clock card accidentally
+// lost from the VFX golden group.
+const vfxGoldenCards = manifest.scenes.filter((scene) => scene.goldenGroup === 'vfx');
+const exactClockCards = manifest.scenes.filter((scene) => scene.clock === 'exact');
+const selectedCards = [...new Map(
+  [...vfxGoldenCards, ...exactClockCards].map((scene) => [scene.id, scene]),
+).values()];
+assert.deepEqual(vfxGoldenCards.map((scene) => scene.id).sort(), ['vfxGallery', 'vfxStage'], 'VFX golden metadata must select the gallery and inspector');
+for (const scene of vfxGoldenCards) {
+  assert.equal(scene.clock, 'exact', `${scene.id}: VFX cards must redraw at exact timeMs`);
+  assert.equal(scene.quantize, false, `${scene.id}: VFX cards must disable quantization`);
 }
-if (!paint.includes('state.timeMs += delta')) failures.push('paint no longer advances exact timeMs');
-if (!paint.includes('renderAll()')) failures.push('paint no longer repaints gallery and lab');
-if (!source.includes('engine.vfx.renderLab({ effect: effect.id, timeMs, seed: state.seed })')) {
-  failures.push('renderLab no longer receives the exact effectTime(effect) value');
+for (const scene of selectedCards) {
+  assert.notEqual(scene.quantize, true, `${scene.id}: exact-clock card must not opt into tick quantization`);
 }
-if (failures.length) {
-  for (const failure of failures) console.error(`VFX UI CONTRACT FAILED: ${failure}`);
-  process.exitCode = 1;
-} else {
-  console.log('VFX UI CONTRACT OK: exact timeMs reaches lab repaint; no tick-only reuse');
-}
+
+console.log(`VFX UI CONTRACT OK: ${vfxGoldenCards.length} VFX cards selected by metadata; exact timeMs reaches redraw; quantization is opt-in`);

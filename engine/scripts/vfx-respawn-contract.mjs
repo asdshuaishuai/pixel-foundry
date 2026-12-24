@@ -3,7 +3,8 @@
 // constants or centre formulas. Run after the unique build owner produces WASM.
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { loadPixelFoundry } from '../pkg/index.js';
+import { loadRaw } from './raw-test-utils.mjs';
+import { createRawVfxApi } from './raw-foundry-api.mjs';
 
 const args = process.argv.slice(2);
 if (args.some((arg) => arg !== '--static')) throw new Error('usage: node engine/scripts/vfx-respawn-contract.mjs [--static]');
@@ -23,11 +24,10 @@ const hasReservation = /(?:reserve|reserved|allocation|allocated|single[- ]pass|
 if (!hasReservation) failures.push('Respawn fill has no mechanical target-column reservation/single-pass evidence');
 
 if (!staticOnly) {
-  const bytes = await readFile(new URL('pkg/pixel_foundry.wasm', root));
+  const bytes = await readFile(new URL('wasm-pkg/pixel_foundry.wasm', root));
   const wasmSha256 = createHash('sha256').update(bytes).digest('hex');
-  const arrayBuffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-  const pf = await loadPixelFoundry(arrayBuffer);
-  const api = pf.vfx;
+  const instance = await loadRaw(bytes);
+  const api = createRawVfxApi(instance);
   if (api.count() !== 244 || api.name(122) !== 'Respawn beam') throw new Error('effect 122 registry contract changed');
   const strandIndex = 4 * 5 + 2;
   const render = (timeMs) => {

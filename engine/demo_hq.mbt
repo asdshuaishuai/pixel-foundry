@@ -180,8 +180,6 @@ fn build_hq_bg() -> Surface {
 }
 
 ///|
-fn render_hq_demo(_t : Double) -> Unit {
-  copy_surface(g_hq_bg, g_hq_demo)
-  draw_sprite(g_hq_demo, g_hq_nearest_sprite, 8, 29, 4, false, false)
-  draw_sprite(g_hq_demo, g_hq_scaled_sprite, 164, 29, 1, false, false)
+fn render_hq_demo(t : Double) -> Unit {
+  labs_draw_hq(g_hq_demo, LabParams::default(), t, g_lab_render_context)
 }

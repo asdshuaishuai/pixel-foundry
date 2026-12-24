@@ -1,0 +1,11 @@
+{
+  "reason": "Intentional spatial fix: Rig Lab wheels now stand in the y/z plane with the axle along x, steer separately, and spin around that axle. The pre-unification golden remains unchanged as historical evidence.",
+  "times": [0, 500, 1000, 1500, 2000],
+  "rig": {
+    "0": "66d97160f6b0ffbedb9b6547cd0f27ed0968ad7df6a0bbf06b9907e43df37177",
+    "500": "bcd3184abc4fdd6c55c124ddab52319e54e5398492242560d97a0cbb26b9cd18",
+    "1000": "2a81214f523b02a70d5165c382e1ea77b3026d8ef0e634340874c5e8e40b96c5",
+    "1500": "17aa37f836dd834f9b9fca0bf37482d10842945ec29bec07db2f59be35c9cb57",
+    "2000": "40bb40810e82fb1e627196fd4d663994e47dd7e144edb485a58dc6a8cf48ec62"
+  }
+}

@@ -3,6 +3,8 @@ priv struct Parser {
   toks : FixedArray[DslTok]
   mut pos : Int32
   mut err : DslError?
+  mut in_scene : Bool
+  scene_exprs : Array[(DslExpr, Int32, Int32)]
 }
 
 ///|
@@ -112,6 +114,18 @@ fn parser_expect_color(p : Parser) -> String {
 }
 
 ///|
+fn parser_record_scene_expr(
+  p : Parser,
+  expr : DslExpr,
+  line : Int32,
+  col : Int32,
+) -> Unit {
+  if p.in_scene {
+    p.scene_exprs.push((expr, line, col))
+  }
+}
+
+///|
 fn parser_parse_expr_value(p : Parser) -> DslExpr {
   let t = parser_peek(p)
   if t.kind == TOK_NUM {
@@ -123,15 +137,35 @@ fn parser_parse_expr_value(p : Parser) -> DslExpr {
     DslNum(-n.num)
   } else if t.kind == TOK_STR {
     ignore(parser_next(p))
-    match dsl_parse_expr(t.text) {
-      Ok(e) => e
+    let parsed = if p.in_scene {
+      dsl_parse_expr_any_vars(t.text)
+    } else {
+      dsl_parse_expr(t.text)
+    }
+    match parsed {
+      Ok(e) => {
+        parser_record_scene_expr(p, e, t.line, t.col)
+        e
+      }
+      Err(msg) => {
+        parser_fail(p, t.line, t.col, "bad expression: " + msg)
+        DslNum(0.0)
+      }
+    }
+  } else if t.kind == TOK_IDENT && p.in_scene {
+    ignore(parser_next(p))
+    match dsl_parse_expr_any_vars(t.text) {
+      Ok(e) => {
+        parser_record_scene_expr(p, e, t.line, t.col)
+        e
+      }
       Err(msg) => {
         parser_fail(p, t.line, t.col, "bad expression: " + msg)
         DslNum(0.0)
       }
     }
   } else {
-    parser_fail_here(p, "expected number or quoted expression")
+    parser_fail_here(p, "expected number, parameter name or quoted expression")
     DslNum(0.0)
   }
 }
@@ -298,7 +332,13 @@ pub fn dsl_parse(source : String) -> Result[DslDocument, DslError] {
   match dsl_lex(source) {
     Err(e) => Err(e)
     Ok(toks) => {
-      let p : Parser = { toks, pos: 0, err: None, }
+      let p : Parser = {
+        toks,
+        pos: 0,
+        err: None,
+        in_scene: false,
+        scene_exprs: [],
+      }
       let doc = DslDocument::new()
       parser_skip_newlines(p)
       while !parser_at(p, TOK_EOF) && !parser_has_err(p) {
@@ -317,6 +357,8 @@ pub fn dsl_parse(source : String) -> Result[DslDocument, DslError] {
           parse_palette(p, doc)
         } else if head == "sprite" {
           parse_sprite(p, doc)
+        } else if head == "art" {
+          parse_art(p, doc)
         } else if head == "material" {
           parse_named_material(p, doc)
         } else if head == "model" {

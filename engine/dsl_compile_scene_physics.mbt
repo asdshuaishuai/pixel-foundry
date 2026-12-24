@@ -2,6 +2,7 @@
 fn compiler_compile_physics(
   sd : DslSceneDef,
   entities : Array[DslCompiledEntity],
+  param_env : DslParamEnv,
 ) -> Result[DslCompiledPhysics?, DslError] {
   let mut compiled_physics : DslCompiledPhysics? = None
   match sd.physics {
@@ -38,6 +39,7 @@ fn compiler_compile_physics(
         ph.zmax,
         ph.gravity,
       )
+      let ball_seeds : Array[DslPhysicsBallSeed] = []
       let mut bi = 0
       while bi < ph.balls.length() {
         let bd = ph.balls[bi]
@@ -94,15 +96,36 @@ fn compiler_compile_physics(
             ),
           )
         }
-        let px = dsl_eval(ce.x, 0.0, 0.0)
-        let py = dsl_eval(ce.y, 0.0, 0.0)
-        let pz = dsl_eval(ce.z, 0.0, 0.0)
+        let px = dsl_eval_with_env(ce.x, 0.0, 0.0, param_env)
+        let py = dsl_eval_with_env(ce.y, 0.0, 0.0, param_env)
+        let pz = dsl_eval_with_env(ce.z, 0.0, 0.0, param_env)
         let ball = PhysBall::new(px, py, pz, bd.radius, bd.restitution)
         ball.set_velocity(bd.vx, bd.vy, bd.vz)
         let widx = world.add(ball)
         entities[eidx].physics_ball = widx
+        ball_seeds.push({
+          x: px,
+          y: py,
+          z: pz,
+          vx: bd.vx,
+          vy: bd.vy,
+          vz: bd.vz,
+          radius: bd.radius,
+          restitution: bd.restitution,
+        })
       }
-      compiled_physics = Some({ world, state: FixedArray::make(3, 0.0), })
+      compiled_physics = Some({
+        world,
+        state: FixedArray::make(3, 0.0),
+        xmin: ph.xmin,
+        xmax: ph.xmax,
+        ymin: ph.ymin,
+        ymax: ph.ymax,
+        zmin: ph.zmin,
+        zmax: ph.zmax,
+        gravity: ph.gravity,
+        balls: FixedArray::from_array(ball_seeds),
+      })
     }
     None => ()
   }

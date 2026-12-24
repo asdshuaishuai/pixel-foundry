@@ -1,7 +1,10 @@
 // Deterministic acceptance probe for the independent VFX Foundry registry.
 // Usage: node engine/scripts/vfx-acceptance.mjs [--png=dir] [--zoom=2]
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { loadPixelFoundry } from '../pkg/index.js';
+import { loadRaw } from './raw-test-utils.mjs';
+import { createRawVfxApi } from './raw-foundry-api.mjs';
 import { encodePng } from './png.mjs';
 
 const args = process.argv.slice(2);
@@ -12,8 +15,8 @@ const option = (name, fallback) => {
 };
 const pngDir = option('png', '');
 const zoom = Math.max(1, Math.min(4, Number(option('zoom', 2)) | 0));
-const pf = await loadPixelFoundry();
-const api = pf.vfx;
+const instance = await loadRaw();
+const api = createRawVfxApi(instance);
 const hash = (bytes) => {
   let value = 2166136261 >>> 0;
   for (let i = 0; i < bytes.length; i++) value = Math.imul(value ^ bytes[i], 16777619) >>> 0;
@@ -153,6 +156,40 @@ if (pngDir) {
   const file = `${pngDir}/vfx_roster.png`;
   writeFileSync(file, encodePng(roster.width, roster.height, roster.rgba, 1));
   console.log(`wrote ${file} (${roster.width}x${roster.height})`);
+}
+
+// User-facing gallery/inspector acceptance through the public .pxs DSL. The
+// exhaustive registry loop above remains the raw indexed/light/event contract.
+{
+  const pf = await loadPixelFoundry();
+  const source = await readFile(new URL('../../demo/scenes/vfx_foundry.pxs', import.meta.url), 'utf8');
+  if (pf.dsl.sceneCount(source) !== 2) throw new Error('vfx_foundry.pxs: expected 2 scenes');
+  for (const [sceneIndex, name, width, height] of [[0, 'vfxGallery', 960, 540], [1, 'vfxStage', 480, 300]]) {
+    const handle = pf.dsl.load(source, { sceneIndex });
+    if (!handle) throw new Error(`${name}: ${pf.dsl.error()}`);
+    try {
+      const description = pf.dsl.describe(handle);
+      if (description.size.width !== width || description.size.height !== height) throw new Error(`${name}: DSL size`);
+      const values = Object.fromEntries(description.params.map((param) => [param.name, param.defaultValue]));
+      pf.dsl.setParams(handle, values);
+      const hashes = [];
+      for (const timeMs of [0, 500, 1000, 1500, 2000]) {
+        if (!pf.dsl.render(handle, timeMs)) throw new Error(`${name}@${timeMs}: ${pf.dsl.error()}`);
+        const pixels = pf.dsl.pixels(handle);
+        if (pixels.length !== width * height * 4) throw new Error(`${name}@${timeMs}: RGBA length`);
+        let nonzero = 0;
+        for (let offset = 0; offset < pixels.length; offset += 4) {
+          if (pixels[offset] || pixels[offset + 1] || pixels[offset + 2] || pixels[offset + 3]) nonzero += 1;
+        }
+        if (nonzero < 100) throw new Error(`${name}@${timeMs}: DSL frame looks empty`);
+        hashes.push(hash(pixels));
+      }
+      if (new Set(hashes).size < 2) throw new Error(`${name}: DSL frame did not animate`);
+    } finally {
+      pf.dsl.destroy(handle);
+    }
+  }
+  console.log('VFX DSL OK: gallery/inspector panels render through pf.dsl');
 }
 
 const elapsed = performance.now() - started;

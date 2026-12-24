@@ -1,0 +1,57 @@
+art sand_ruins {
+  field = sand_ruins
+  material = sand_ruins
+  palette = sand_ruins
+  ramp = sand_ruins
+  animation = traveler
+  dither = light_bayer4
+  output = indexed
+}
+
+scene art_hero_16 256x224 space=2d profile=indexed_dither color_budget=16 quantization=palette_bayer4 {
+  params {
+    number variant = 14 min=0 max=15 step=1
+    number seed = 1337 min=0 max=9999 step=1
+  }
+  entity hero art=sand_ruins at=(0,0) size=(256,224) profile=16 variant=variant seed=seed
+}
+
+scene art_hero_32 256x224 space=2d profile=indexed color_budget=32 quantization=palette {
+  params {
+    number variant = 14 min=0 max=15 step=1
+    number seed = 1337 min=0 max=9999 step=1
+  }
+  entity hero art=sand_ruins at=(0,0) size=(256,224) profile=32 variant=variant seed=seed
+}
+
+scene art_hero_64 256x224 space=2d profile=indexed color_budget=64 quantization=palette {
+  params {
+    number variant = 14 min=0 max=15 step=1
+    number seed = 1337 min=0 max=9999 step=1
+  }
+  entity hero art=sand_ruins at=(0,0) size=(256,224) profile=64 variant=variant seed=seed
+}
+
+scene art_preview_a4 128x112 space=2d profile=indexed color_budget=32 quantization=palette {
+  entity hero art=sand_ruins at=(0,0) size=(128,112) profile=32 variant=0 seed=1337
+}
+
+scene art_preview_a4d 128x112 space=2d profile=indexed_dither color_budget=32 quantization=palette_bayer4 {
+  entity hero art=sand_ruins at=(0,0) size=(128,112) profile=32 variant=4 seed=1337
+}
+
+scene art_preview_a8d 128x112 space=2d profile=indexed_dither color_budget=32 quantization=palette_bayer4 {
+  entity hero art=sand_ruins at=(0,0) size=(128,112) profile=32 variant=6 seed=1337
+}
+
+scene art_preview_b4 128x112 space=2d profile=indexed color_budget=32 quantization=palette {
+  entity hero art=sand_ruins at=(0,0) size=(128,112) profile=32 variant=1 seed=1337
+}
+
+scene art_preview_b8 128x112 space=2d profile=indexed color_budget=32 quantization=palette {
+  entity hero art=sand_ruins at=(0,0) size=(128,112) profile=32 variant=3 seed=1337
+}
+
+scene art_preview_b8d 128x112 space=2d profile=indexed_dither color_budget=32 quantization=palette_bayer4 {
+  entity hero art=sand_ruins at=(0,0) size=(128,112) profile=32 variant=7 seed=1337
+}

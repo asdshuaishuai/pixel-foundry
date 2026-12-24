@@ -6,6 +6,8 @@ priv struct ExprParser {
   mut pos : Int32
   mut depth : Int32
   mut err : String?
+  vars : FixedArray[String]
+  allow_any_var : Bool
 }
 
 ///|
@@ -204,6 +206,20 @@ fn expr_parse_primary(p : ExprParser) -> DslExpr {
 }
 
 ///|
+fn expr_var_allowed(p : ExprParser, name : String) -> Bool {
+  if name == "t" || name == "tick" || name == "pi" || p.allow_any_var {
+    true
+  } else {
+    for allowed in p.vars {
+      if allowed == name {
+        return true
+      }
+    }
+    false
+  }
+}
+
+///|
 fn expr_parse_primary_inner(p : ExprParser) -> DslExpr {
   expr_skip_ws(p)
   let ch = expr_peek(p)
@@ -258,7 +274,7 @@ fn expr_parse_primary_inner(p : ExprParser) -> DslExpr {
         )
       }
       DslCall(name, FixedArray::from_array(args))
-    } else if name == "t" || name == "tick" || name == "pi" {
+    } else if expr_var_allowed(p, name) {
       DslVar(name)
     } else {
       expr_fail(p, "unknown variable '" + name + "'")
@@ -305,8 +321,19 @@ fn expr_depth_within(root : DslExpr, limit : Int32) -> Bool {
 }
 
 ///|
-pub fn dsl_parse_expr(source : String) -> Result[DslExpr, String] {
-  let p = { chars: source.to_array(), pos: 0, depth: 0, err: None, }
+fn dsl_parse_expr_internal(
+  source : String,
+  vars : FixedArray[String],
+  allow_any_var : Bool,
+) -> Result[DslExpr, String] {
+  let p = {
+    chars: source.to_array(),
+    pos: 0,
+    depth: 0,
+    err: None,
+    vars,
+    allow_any_var,
+  }
   let e = expr_parse_add(p)
   expr_skip_ws(p)
   if p.pos < p.chars.length() {
@@ -327,100 +354,23 @@ pub fn dsl_parse_expr(source : String) -> Result[DslExpr, String] {
 }
 
 ///|
-fn expr_arg(
-  args : FixedArray[DslExpr],
-  i : Int32,
-  t : Double,
-  tick : Double,
-) -> Double {
-  if i < args.length() {
-    dsl_eval(args[i], t, tick)
-  } else {
-    0.0
-  }
+/// Parse an expression with only the built-in variables `t`, `tick` and `pi`.
+pub fn dsl_parse_expr(source : String) -> Result[DslExpr, String] {
+  dsl_parse_expr_internal(source, FixedArray::make(0, ""), false)
 }
 
 ///|
-/// Deterministic expression evaluation. Variables: `t` seconds, `tick` 60 Hz
-/// integer count, `pi`. Functions: sin/cos/tan/abs/floor/sqrt/min/max/clamp/pow.
-pub fn dsl_eval(expr : DslExpr, t : Double, tick : Double) -> Double {
-  match expr {
-    DslNum(v) => v
-    DslVar(name) =>
-      if name == "t" {
-        t
-      } else if name == "tick" {
-        tick
-      } else if name == "pi" {
-        3.141592653589793
-      } else {
-        0.0
-      }
-    DslBin(op, a, b) => {
-      let av = dsl_eval(a, t, tick)
-      let bv = dsl_eval(b, t, tick)
-      if op == DSLEXPR_ADD {
-        av + bv
-      } else if op == DSLEXPR_SUB {
-        av - bv
-      } else if op == DSLEXPR_MUL {
-        av * bv
-      } else if bv == 0.0 {
-        0.0
-      } else {
-        av / bv
-      }
-    }
-    DslCall(name, args) =>
-      if name == "sin" {
-        @math.sin(expr_arg(args, 0, t, tick))
-      } else if name == "cos" {
-        @math.cos(expr_arg(args, 0, t, tick))
-      } else if name == "tan" {
-        @math.sin(expr_arg(args, 0, t, tick)) /
-        @math.cos(expr_arg(args, 0, t, tick))
-      } else if name == "abs" {
-        let v = expr_arg(args, 0, t, tick)
-        if v < 0.0 {
-          -v
-        } else {
-          v
-        }
-      } else if name == "floor" {
-        @math.floor(expr_arg(args, 0, t, tick))
-      } else if name == "sqrt" {
-        expr_arg(args, 0, t, tick).sqrt()
-      } else if name == "min" {
-        let a = expr_arg(args, 0, t, tick)
-        let b = expr_arg(args, 1, t, tick)
-        if a < b {
-          a
-        } else {
-          b
-        }
-      } else if name == "max" {
-        let a = expr_arg(args, 0, t, tick)
-        let b = expr_arg(args, 1, t, tick)
-        if a > b {
-          a
-        } else {
-          b
-        }
-      } else if name == "clamp" {
-        let v = expr_arg(args, 0, t, tick)
-        let lo = expr_arg(args, 1, t, tick)
-        let hi = expr_arg(args, 2, t, tick)
-        if v < lo {
-          lo
-        } else if v > hi {
-          hi
-        } else {
-          v
-        }
-      } else if name == "pow" {
-        @math.pow(expr_arg(args, 0, t, tick), expr_arg(args, 1, t, tick))
-      } else {
-        0.0
-      }
-  }
+/// Parse an expression with an explicit set of additional variable names.
+pub fn dsl_parse_expr_with_vars(
+  source : String,
+  vars : FixedArray[String],
+) -> Result[DslExpr, String] {
+  dsl_parse_expr_internal(source, vars, false)
+}
+
+///|
+/// Scene parsing accepts variable syntax first and validates names after the
+/// complete scene schema is known, so params may be declared after their uses.
+fn dsl_parse_expr_any_vars(source : String) -> Result[DslExpr, String] {
+  dsl_parse_expr_internal(source, FixedArray::make(0, ""), true)
 }

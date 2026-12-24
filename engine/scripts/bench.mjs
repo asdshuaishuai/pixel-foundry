@@ -1,7 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import { loadPixelFoundry, rgba } from '../pkg/index.js';
+import { loadPixelFoundry } from '../pkg/index.js';
+import { loadRaw, rgba } from './raw-test-utils.mjs';
+import { createRawHandleApis } from './raw-handle-api.mjs';
+import { createRawArtApi, createRawCreatureApi } from './raw-foundry-api.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = resolve(root, '..');
@@ -47,9 +50,11 @@ if (!['dsl', 'native', 'kernel', 'performance', 'art', 'creature', 'all'].includ
 }
 
 const pf = await loadPixelFoundry();
-const raw = pf.raw;
-const encoder = new TextEncoder();
-const decoder = new TextDecoder();
+const instance = await loadRaw();
+const { raw, memory } = instance;
+const handles = createRawHandleApis(instance);
+const art = createRawArtApi(instance);
+const creatureApi = createRawCreatureApi(instance);
 const results = [];
 
 const percentile = (sorted, fraction) => {
@@ -87,39 +92,17 @@ const measure = (scene, renderFrame) => {
   results.push({ scene, frames, ...summarize(samples) });
 };
 
-const writeDslSource = (scene, source) => {
-  const capacity = raw.pf_dsl_buffer_cap() | 0;
-  if (capacity <= 0) throw new Error(`${scene}: invalid .pxs scratch capacity ${capacity}`);
-  if (source.length > capacity) throw new RangeError(`${scene}: .pxs source too large: ${source.length} > ${capacity}`);
-  const pointer = raw.pf_dsl_buffer() | 0;
-  if (pointer <= 0 || pointer + source.length > raw.memory.buffer.byteLength) {
-    throw new RangeError(`${scene}: .pxs scratch buffer is outside wasm memory`);
-  }
-  new Uint8Array(raw.memory.buffer, pointer, source.length).set(source);
-  return pointer;
-};
-
 const benchmarkDslSource = async (scene, sourceText) => {
-  const source = encoder.encode(sourceText);
-  const sourcePointer = writeDslSource(scene, source);
   let handle = 0;
   try {
-    handle = raw.pf_dsl_load(source.length, 320, 180) | 0;
-    if (!handle) {
-      const pointer = raw.pf_dsl_error_ptr() | 0;
-      const length = raw.pf_dsl_error_len() | 0;
-      throw new Error(`${scene}: ${decoder.decode(new Uint8Array(raw.memory.buffer, pointer, length))}`);
-    }
+    handle = pf.dsl.load(sourceText, { width: 320, height: 180 });
+    if (!handle) throw new Error(`${scene}: ${pf.dsl.error()}`);
     const renderFrame = (timeMs) => {
-      if (!(raw.pf_dsl_render(handle, timeMs) | 0)) throw new Error(`${scene}: render failed at ${timeMs} ms`);
+      if (!pf.dsl.render(handle, timeMs)) throw new Error(`${scene}: render failed at ${timeMs} ms`);
     };
     measure(scene, renderFrame);
   } finally {
-    try {
-      if (handle) raw.pf_dsl_destroy(handle);
-    } finally {
-      new Uint8Array(raw.memory.buffer, sourcePointer, source.length).fill(0);
-    }
+    if (handle) pf.dsl.destroy(handle);
   }
 };
 
@@ -129,8 +112,8 @@ const benchmarkDsl = async (scene) => {
 };
 
 const nativeWorkloads = [
-  { scene: 'native:labs', render: (timeMs) => pf.render(timeMs) },
-  { scene: 'native:showcase', render: (timeMs) => pf.renderShowcase(timeMs) },
+  { scene: 'native:labs', render: (timeMs) => raw.pf_render_all(timeMs) },
+  { scene: 'native:showcase', render: (timeMs) => raw.pf_render_showcase(timeMs) },
 ];
 
 const kernelFrame = (timeMs) => {
@@ -148,8 +131,8 @@ const kernelFrame = (timeMs) => {
 const kernelWorkloads = [{ scene: 'kernel:canvas', render: kernelFrame }];
 
 const populateStack = (handle, alpha) => {
-  const { width, height, count } = pf.stack.size(handle);
-  const pixels = pf.stack.pixels(handle);
+  const { width, height, count } = handles.stack.size(handle);
+  const pixels = handles.stack.pixels(handle);
   for (let z = 0; z < count; z++) {
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
@@ -166,7 +149,7 @@ const populateStack = (handle, alpha) => {
       }
     }
   }
-  pf.stack.buildNormals(handle);
+  handles.stack.buildNormals(handle);
 };
 
 const benchmarkFourierLongContour = () => {
@@ -177,12 +160,12 @@ const benchmarkFourierLongContour = () => {
   const inputPointer = raw.pf_fourier_input_ptr() | 0;
   const outputPointer = raw.pf_fourier_output_ptr() | 0;
   if (inputPointer < 0 || outputPointer < 0 ||
-      inputPointer + scratchLength * 8 > raw.memory.buffer.byteLength ||
-      outputPointer + scratchLength * 8 > raw.memory.buffer.byteLength) {
+      inputPointer + scratchLength * 8 > memory.buffer.byteLength ||
+      outputPointer + scratchLength * 8 > memory.buffer.byteLength) {
     throw new Error('fourier:long-contour-1024: scratch buffer is outside wasm memory');
   }
-  const input = new Float64Array(raw.memory.buffer, inputPointer, scratchLength);
-  const output = new Float64Array(raw.memory.buffer, outputPointer, scratchLength);
+  const input = new Float64Array(memory.buffer, inputPointer, scratchLength);
+  const output = new Float64Array(memory.buffer, outputPointer, scratchLength);
   try {
     for (let i = 0; i < pointCount; i++) {
       const angle = i / pointCount * Math.PI * 2;
@@ -204,14 +187,14 @@ const benchmarkTransmittanceStack = () => {
   let surface = 0;
   let stack = 0;
   try {
-    surface = pf.surface.create(96, 96);
+    surface = handles.surface.create(96, 96);
     if (!surface) throw new Error('stack:transmittance-offscreen: surface allocation failed');
-    stack = pf.stack.create(20, 20, 10);
+    stack = handles.stack.create(20, 20, 10);
     if (!stack) throw new Error('stack:transmittance-offscreen: stack allocation failed');
     populateStack(stack, (z) => 150 + (z % 4) * 15);
     measure('stack:transmittance-offscreen', (timeMs) => {
-      pf.surface.clear(surface, rgba(8, 11, 21));
-      const result = pf.stack.drawTransmittance(surface, stack, {
+      handles.surface.clear(surface, rgba(8, 11, 21));
+      const result = handles.stack.drawTransmittance(surface, stack, {
         x: 48,
         y: 256,
         yaw: 0.35 + timeMs * 0.0004,
@@ -240,8 +223,8 @@ const benchmarkTransmittanceStack = () => {
       if (result !== surface) throw new Error('stack:transmittance-offscreen: draw returned the wrong surface');
     });
   } finally {
-    if (stack) pf.stack.destroy(stack);
-    if (surface) pf.surface.destroy(surface);
+    if (stack) handles.stack.destroy(stack);
+    if (surface) handles.surface.destroy(surface);
   }
 };
 
@@ -249,14 +232,14 @@ const benchmarkScale4Stack = () => {
   let surface = 0;
   let stack = 0;
   try {
-    surface = pf.surface.create(160, 160);
+    surface = handles.surface.create(160, 160);
     if (!surface) throw new Error('stack:scale4: surface allocation failed');
-    stack = pf.stack.create(24, 24, 12);
+    stack = handles.stack.create(24, 24, 12);
     if (!stack) throw new Error('stack:scale4: stack allocation failed');
     populateStack(stack, 255);
     measure('stack:scale4', (timeMs) => {
-      pf.surface.clear(surface, rgba(8, 11, 21));
-      const result = pf.stack.drawLit(surface, stack, {
+      handles.surface.clear(surface, rgba(8, 11, 21));
+      const result = handles.stack.drawLit(surface, stack, {
         x: 80,
         y: 126,
         yaw: 0.35 + timeMs * 0.0004,
@@ -273,8 +256,8 @@ const benchmarkScale4Stack = () => {
       if (result !== stack) throw new Error('stack:scale4: draw returned the wrong stack');
     });
   } finally {
-    if (stack) pf.stack.destroy(stack);
-    if (surface) pf.surface.destroy(surface);
+    if (stack) handles.stack.destroy(stack);
+    if (surface) handles.surface.destroy(surface);
   }
 };
 
@@ -282,9 +265,9 @@ const benchmarkHq = (factor) => {
   const scene = `hq:${factor}x`;
   let source = 0;
   try {
-    source = pf.surface.create(64, 48);
+    source = handles.surface.create(64, 48);
     if (!source) throw new Error(`${scene}: source surface allocation failed`);
-    const pixels = pf.surface.pixels(source);
+    const pixels = handles.surface.pixels(source);
     for (let y = 0; y < 48; y++) {
       for (let x = 0; x < 64; x++) {
         const diagonal = Math.abs(x - y * 2) < 3;
@@ -300,17 +283,17 @@ const benchmarkHq = (factor) => {
     measure(scene, () => {
       let output = 0;
       try {
-        output = pf.hq.scale(source, factor) | 0;
+        output = handles.hq.scale(source, factor) | 0;
         if (!output) throw new Error(`${scene}: scale returned 0`);
-        if (pf.surface.width(output) !== 64 * factor || pf.surface.height(output) !== 48 * factor) {
+        if (handles.surface.width(output) !== 64 * factor || handles.surface.height(output) !== 48 * factor) {
           throw new Error(`${scene}: unexpected output dimensions`);
         }
       } finally {
-        if (output) pf.surface.destroy(output);
+        if (output) handles.surface.destroy(output);
       }
     });
   } finally {
-    if (source) pf.surface.destroy(source);
+    if (source) handles.surface.destroy(source);
   }
 };
 
@@ -360,7 +343,7 @@ const artWorkloads = [
     run: () => measure('art:cold-generate', (timeMs) => {
       const profile = ((timeMs / 16) | 0) % 3;
       const variant = ((timeMs / 48) | 0) % 8;
-      pf.art.render(profile, variant, timeMs);
+      art.render(profile, variant, timeMs);
     }),
   },
   {
@@ -370,7 +353,7 @@ const artWorkloads = [
       measure('art:animated-cold', () => {
         const profile = frame % 3;
         const tickMs = frame * (1000 / 12);
-        pf.art.render(profile, 14, tickMs);
+        art.render(profile, 14, tickMs);
         frame += 1;
       });
     },
@@ -378,15 +361,15 @@ const artWorkloads = [
   ...[0, 1, 2].map((profile) => ({
     scene: `art:hot-p${[16, 32, 64][profile]}`,
     run: () => {
-      pf.art.render(profile, 0, 0);
-      measure(`art:hot-p${[16, 32, 64][profile]}`, (timeMs) => pf.art.render(profile, 0, timeMs));
+      art.render(profile, 0, 0);
+      measure(`art:hot-p${[16, 32, 64][profile]}`, (timeMs) => art.render(profile, 0, timeMs));
     },
   })),
   ...[0, 1, 2].map((profile) => ({
     scene: `art:animated-hot-p${[16, 32, 64][profile]}`,
     run: () => {
-      pf.art.render(profile, 14, 0);
-      measure(`art:animated-hot-p${[16, 32, 64][profile]}`, (timeMs) => pf.art.render(profile, 14, 0));
+      art.render(profile, 14, 0);
+      measure(`art:animated-hot-p${[16, 32, 64][profile]}`, (timeMs) => art.render(profile, 14, 0));
     },
   })),
 ];
@@ -398,8 +381,8 @@ const creatureWorkloads = [
     run: () => {
       let tick = 0;
       measure('creature:frame-1x', () => {
-        const creature = tick % pf.creature.count();
-        pf.creature.frame({ creature, clip: (tick / 5) % 2, phase: (tick % 8) / 8, yaw: (tick % 8) * 45, scale: 1, style: 5, tones: 5 });
+        const creature = tick % creatureApi.count();
+        creatureApi.frame({ creature, clip: (tick / 5) % 2, phase: (tick % 8) / 8, yaw: (tick % 8) * 45, scale: 1, style: 5, tones: 5 });
         tick += 1;
       });
     },
@@ -409,8 +392,8 @@ const creatureWorkloads = [
     run: () => {
       let tick = 0;
       measure('creature:frame-3x', () => {
-        const creature = tick % pf.creature.count();
-        pf.creature.frame({ creature, clip: (tick / 5) % 2, phase: (tick % 8) / 8, yaw: (tick % 8) * 45, scale: 3, style: 7, tones: 5 });
+        const creature = tick % creatureApi.count();
+        creatureApi.frame({ creature, clip: (tick / 5) % 2, phase: (tick % 8) / 8, yaw: (tick % 8) * 45, scale: 3, style: 7, tones: 5 });
         tick += 1;
       });
     },
@@ -420,7 +403,7 @@ const creatureWorkloads = [
     run: () => {
       let tick = 0;
       measure('creature:lab', (timeMs) => {
-        pf.creature.renderLab({ creature: tick % pf.creature.count(), clip: 1, style: 5, tones: 5, yaw: 0, timeMs });
+        creatureApi.renderLab({ creature: tick % creatureApi.count(), clip: 1, style: 5, tones: 5, yaw: 0, timeMs });
         tick += 1;
       });
     },
@@ -430,7 +413,7 @@ const creatureWorkloads = [
     run: () => {
       let tick = 0;
       measure('creature:sheets', () => {
-        pf.creature.renderSheets({ creature: tick % pf.creature.count(), clip: 1, style: 5, tones: 5 });
+        creatureApi.renderSheets({ creature: tick % creatureApi.count(), clip: 1, style: 5, tones: 5 });
         tick += 1;
       });
     },
@@ -440,8 +423,8 @@ const creatureWorkloads = [
     run: () => {
       let tick = 0;
       measure('creature:action-1x', () => {
-        const action = tick % pf.creature.actionCount();
-        pf.creature.actionFrame({ creature: action, action, timeMs: (tick % 32) * 1000 / 12, yaw: (tick % 8) * 45, scale: 1, style: 5, tones: 5 });
+        const action = tick % creatureApi.actionCount();
+        creatureApi.actionFrame({ creature: action, action, timeMs: (tick % 32) * 1000 / 12, yaw: (tick % 8) * 45, scale: 1, style: 5, tones: 5 });
         tick += 1;
       });
     },
@@ -451,8 +434,8 @@ const creatureWorkloads = [
     run: () => {
       let tick = 0;
       measure('creature:action-lab', (timeMs) => {
-        const action = tick % pf.creature.actionCount();
-        pf.creature.renderActionLab({ creature: action, action, style: 5, tones: 5, yaw: 0, timeMs });
+        const action = tick % creatureApi.actionCount();
+        creatureApi.renderActionLab({ creature: action, action, style: 5, tones: 5, yaw: 0, timeMs });
         tick += 1;
       });
     },

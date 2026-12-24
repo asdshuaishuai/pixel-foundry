@@ -66,6 +66,10 @@ fn compiler_validate_entity(
       ),
     )
   }
+  compiler_validate_art_entity(c, scene, entity)
+  if entity.art != "" {
+    return
+  }
   if scene.space == SPACE_2D {
     if entity.rig != "" {
       compiler_fail(
@@ -112,7 +116,7 @@ fn compiler_validate_entity(
         c,
         entity.line,
         entity.col,
-        "2d entity '" + entity.name + "' needs sprite or clip",
+        "2d entity '" + entity.name + "' needs art, sprite or clip",
       )
     }
   } else {
@@ -178,6 +182,15 @@ fn compiler_validate_scene_with_overrides(
 ) -> Unit {
   ignore(compiler_validate_scene_names(c, scene))
   compiler_validate_indexed_profile(c, scene)
+  compiler_validate_art_scene(c, scene)
+  match scene.generator {
+    Some(generator) =>
+      match compiler_compile_generator(scene, generator) {
+        Ok(_) => ()
+        Err(error) => compiler_fail(c, error.line, error.col, error.message)
+      }
+    None => ()
+  }
   let width = if override_w > 0 { override_w } else { scene.width }
   let height = if override_h > 0 { override_h } else { scene.height }
   if width <= 0 || height <= 0 || width > 2048 || height > 2048 {

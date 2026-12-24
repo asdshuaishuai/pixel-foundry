@@ -1,0 +1,27 @@
+scene vfx_gallery 960x540 space=2d {
+  params {
+    enum category = critters values=(critters,fire,water,weather,ice,lightning,arcane,holy,shadow,nature,scifi,ui,transitions,moves,melee,impacts,projectiles,status,spawn,pickups,all)
+    number page = 0 min=0 max=27 step=1
+    number selected = 233 min=0 max=243 step=1
+    number seed = 17 min=0 max=9999 step=1
+    number clarity = 0 min=0 max=1 step=1
+  }
+  generator vfx_gallery {
+    category = category
+    page = page
+    selected = selected
+    seed = seed
+    clarity = clarity
+  }
+}
+
+scene vfx_inspector 480x300 space=2d {
+  params {
+    number effect = 233 min=0 max=243 step=1
+    number seed = 17 min=0 max=9999 step=1
+  }
+  generator vfx_inspector {
+    effect = effect
+    seed = seed
+  }
+}

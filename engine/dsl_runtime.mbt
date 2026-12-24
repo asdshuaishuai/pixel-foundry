@@ -1,11 +1,11 @@
 ///|
-fn dsl_eval_tick(expr : DslExpr, time : Double) -> Double {
-  dsl_eval(expr, time, @math.floor(time * 60.0))
+fn dsl_eval_tick(expr : DslExpr, time : Double, scene : DslScene) -> Double {
+  dsl_eval_with_env(expr, time, @math.floor(time * 60.0), scene.param_env())
 }
 
 ///|
-fn dsl_alpha_value(expr : DslExpr, time : Double) -> Int32 {
-  let v = @math.floor(dsl_eval_tick(expr, time) + 0.5).to_int()
+fn dsl_alpha_value(expr : DslExpr, time : Double, scene : DslScene) -> Int32 {
+  let v = @math.floor(dsl_eval_tick(expr, time, scene) + 0.5).to_int()
   if v < 0 {
     0
   } else if v > 255 {
@@ -152,6 +152,10 @@ fn dsl_dynamic_output_palette(
 /// Final output pass runs only after every effect has modified the RGBA frame.
 /// Legacy/default scenes take the immediate no-op path and allocate nothing.
 fn dsl_apply_indexed_output(scene : DslScene) -> Unit {
+  match scene.indexed_output {
+    Some(_) => return
+    None => ()
+  }
   if scene.quantization == DSL_QUANT_NONE {
     scene.indexed_output = None
     return
@@ -182,6 +186,17 @@ fn dsl_apply_indexed_output(scene : DslScene) -> Unit {
     DitherNone,
     transparent,
   )
+  match (scene.art_indexed, scene.art_mask) {
+    (Some(art), Some(mask)) =>
+      for i in 0..<mask.length() {
+        if mask[i] != 0 {
+          let x = i % scene.width
+          let y = i / scene.width
+          packed.frame.set_index(x, y, art.get_index(x, y))
+        }
+      }
+    _ => ()
+  }
   scene.indexed_output = Some({
     frame: packed.frame,
     palette: packed.palette,
@@ -194,20 +209,45 @@ fn dsl_apply_indexed_output(scene : DslScene) -> Unit {
 /// `time` seconds: clear, draw backdrops/layers, then 2D entities or the 2.5D /
 /// 3D Stage (projected slice stacks + billboards, sorted with shadows).
 fn dsl_render_scene(scene : DslScene, time : Double) -> Unit {
+  scene.indexed_output = None
+  scene.render_error = ""
+  if scene.art_supplies_palette {
+    scene.output_palette = None
+    scene.art_palette = None
+    match scene.art_mask {
+      Some(mask) =>
+        for i in 0..<mask.length() {
+          mask[i] = (0).to_byte()
+        }
+      None => ()
+    }
+  }
+  match scene.validate_params() {
+    Ok(_) => ()
+    Err(_) => return
+  }
   dsl_advance_physics(scene, time)
   dsl_update_camera(scene, time)
+  dsl_generator_prepare_surface(scene, time)
   scene.surface.clear(rgb(8, 10, 16))
-  let active = dsl_scene_active_event(scene, time)
-  for i in 0..<scene.backdrops.length() {
-    dsl_render_backdrop(scene, scene.backdrops[i], time, active)
+  match scene.generator {
+    Some(generator) => dsl_generator_render(scene, generator, time)
+    None => {
+      let active = dsl_scene_active_event(scene, time)
+      for i in 0..<scene.backdrops.length() {
+        dsl_render_backdrop(scene, scene.backdrops[i], time, active)
+      }
+      dsl_draw_particles(scene, time, false)
+      if scene.space == SPACE_2D {
+        if !dsl_render_entities_2d(scene, time) {
+          return
+        }
+      } else {
+        dsl_render_entities_stage(scene, time)
+      }
+      dsl_draw_particles(scene, time, true)
+    }
   }
-  dsl_draw_particles(scene, time, false)
-  if scene.space == SPACE_2D {
-    dsl_render_entities_2d(scene, time)
-  } else {
-    dsl_render_entities_stage(scene, time)
-  }
-  dsl_draw_particles(scene, time, true)
   dsl_apply_effect(scene, time)
   dsl_apply_indexed_output(scene)
 }

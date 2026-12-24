@@ -100,8 +100,5 @@ let g_sdf_bg : Surface = build_sdf_bg()
 
 ///|
 fn render_sdf(t : Double) -> Unit {
-  copy_surface(g_sdf_bg, g_sdf)
-  let pulse = 3.0 + @math.sin(t * 2.0) * 1.5
-  let heart = bake_sdf(demo_heart_contour(), 40, 40, 4)
-  draw_sdf(g_sdf, heart, 116, 22, 1, c_red, 1.0, pulse)
+  labs_draw_sdf(g_sdf, LabParams::default(), t, g_lab_render_context)
 }

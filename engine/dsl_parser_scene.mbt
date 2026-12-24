@@ -295,6 +295,8 @@ fn parse_scene(p : Parser, doc : DslDocument) -> Unit {
   let scene = DslSceneDef::blank(name, t0.line, t0.col)
   scene.width = w
   scene.height = h
+  p.in_scene = true
+  p.scene_exprs.clear()
   while !parser_at(p, TOK_LBRACE) &&
         !parser_at(p, TOK_NEWLINE) &&
         !parser_at(p, TOK_EOF) &&
@@ -349,6 +351,14 @@ fn parse_scene(p : Parser, doc : DslDocument) -> Unit {
     let head = parser_expect_ident(p, "scene statement")
     if head == "camera" {
       parse_camera_line(p, scene)
+    } else if head == "params" {
+      parse_params(p, scene, line, col)
+    } else if head == "generator" {
+      if scene.generator is Some(_) {
+        parser_fail(p, line, col, "duplicate generator block (only one per scene)")
+      } else {
+        parse_generator(p, scene, line, col)
+      }
     } else if head == "light" {
       parse_light_line(p, scene)
     } else if head == "backdrop" {
@@ -382,5 +392,12 @@ fn parse_scene(p : Parser, doc : DslDocument) -> Unit {
     }
   }
   ignore(parser_expect(p, TOK_RBRACE, "'}'"))
+  if !parser_has_err(p) {
+    match dsl_validate_param_refs(scene.params, p.scene_exprs) {
+      Some(error) => parser_fail(p, error.line, error.col, error.message)
+      None => ()
+    }
+  }
+  p.in_scene = false
   doc.scenes.push(scene)
 }

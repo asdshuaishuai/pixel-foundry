@@ -164,20 +164,12 @@ let g_atmosphere_bg : Surface = build_atmosphere_bg()
 let g_atmosphere_surface : Surface = Surface::new(320, 180)
 
 ///|
-let g_atmosphere_scratch : Surface = Surface::new(320, 180)
-
-///|
 let g_atmosphere_light : StackLight = {
   x: 0.55,
   y: 0.25,
   z: 0.6,
   ambient: 0.42,
 }
-
-///|
-let g_atmosphere_camera : OrbitCamera = OrbitCamera::new(
-  160.0, 110.0, 0.0, 0.58, 1.0,
-)
 
 ///|
 fn build_showcase_island() -> SliceStack {
@@ -275,9 +267,6 @@ fn build_atmosphere_stage() -> Stage {
 }
 
 ///|
-let g_atmosphere_stage : Stage = build_atmosphere_stage()
-
-///|
 fn draw_pixel_bird(
   surface : Surface,
   x : Int32,
@@ -294,148 +283,10 @@ fn draw_pixel_bird(
 
 ///|
 fn render_showcase_atmosphere(t : Double) -> Unit {
-  copy_surface(g_atmosphere_bg, g_atmosphere_surface)
-  // stars twinkling in the upper indigo band
-  let mut i = 0
-  while i < 54 {
-    let x = (i * 61 + 13) % 320
-    let y = (i * 37 + 5) % 68
-    let hsh = showcase_hash(i, 5, 2)
-    if hsh > 0.35 {
-      let tw = 0.35 + 0.65 * (0.5 + 0.5 * @math.sin(t * 2.3 + i.to_double()))
-      let col = if hsh > 0.82 { c_white } else { c_steel }
-      g_atmosphere_surface.set_pixel(
-        x,
-        y,
-        with_alpha(col, round_int(120.0 + 130.0 * tw)),
-      )
-    }
-    i += 1
-  }
-  // low sun + layered glow
-  draw_pixel_glow(g_atmosphere_surface, 242, 58, 74.0, 58.0, c_orange, 58)
-  draw_pixel_glow(g_atmosphere_surface, 242, 58, 48.0, 40.0, c_yellow, 74)
-  draw_pixel_glow(g_atmosphere_surface, 242, 58, 26.0, 24.0, c_white, 72)
-  draw_circle(g_atmosphere_surface, 242, 58, 11, c_yellow, true)
-  draw_circle(
+  showcase_draw_atmosphere(
     g_atmosphere_surface,
-    242,
-    58,
-    8,
-    mix(c_yellow, c_white, 0.55),
-    true,
+    ShowcaseParams::default(),
+    t,
+    g_showcase_render_context,
   )
-  draw_circle(g_atmosphere_surface, 242, 58, 4, c_white, true)
-  // god rays fanning down from the sun
-  let ray_a = with_alpha(c_yellow, 20)
-  let ray_b = with_alpha(c_orange, 18)
-  let rays = FixedArray::from_array([
-    242, 58, 88, 152, 120, 170, 242, 72, 242, 58, 158, 160, 196, 180, 242, 72, 242,
-    58, 12, 96, 6, 132, 220, 72,
-  ])
-  for r in 0..<3 {
-    let base = r * 8
-    let pts = FixedArray::from_array([
-      rays[base],
-      rays[base + 1],
-      rays[base + 2],
-      rays[base + 3],
-      rays[base + 4],
-      rays[base + 5],
-      rays[base + 6],
-      rays[base + 7],
-    ])
-    draw_polygon(
-      g_atmosphere_surface,
-      pts,
-      if r == 1 {
-        ray_b
-      } else {
-        ray_a
-      },
-      true,
-    )
-  }
-  // distant / middle cloud layers scroll at slow parallax speeds
-  draw_scrolled_layer(
-    g_atmosphere_surface,
-    g_atm_cloud_far,
-    round_int(t * 5.0),
-    46,
-  )
-  draw_scrolled_layer(
-    g_atmosphere_surface,
-    g_atm_cloud_mid,
-    round_int(t * 9.0),
-    64,
-  )
-  // floating islands (bobbing gently, tree follows the main island)
-  let bob_a = @math.sin(t * 0.8) * 2.2
-  let bob_b = @math.sin(t * 0.6 + 1.4) * 1.6
-  let ix_a = -58.0 + @math.sin(t * 0.15) * 4.0
-  let iy_a = -20.0 + @math.cos(t * 0.21) * 2.0
-  g_atmosphere_camera.set_orbit(0.0, 0.58)
-  g_atmosphere_camera.set_target(0.0, 0.0)
-  g_atmosphere_stage.set_pos(0, ix_a, iy_a, 26.0 + bob_a)
-  g_atmosphere_stage.set_yaw(0, @math.sin(t * 0.3) * 0.12)
-  g_atmosphere_stage.set_pos(1, ix_a - 2.0, iy_a + 2.0, 40.0 + bob_a)
-  g_atmosphere_stage.set_yaw(1, t * 0.25 + 0.8)
-  g_atmosphere_stage.set_pos(
-    2,
-    72.0 + @math.sin(t * 0.12 + 1.0) * 3.0,
-    -24.0,
-    30.0 + bob_b,
-  )
-  g_atmosphere_stage.set_yaw(2, t * 0.18)
-  // waterfall attached to the main island's cliff edge
-  let edge = g_atmosphere_camera.project(ix_a + 17.0, iy_a - 5.0, 26.0 + bob_a)
-  let wx = round_int(edge.x)
-  let wy = round_int(edge.y)
-  for k in 0..<4 {
-    let x = wx + k * 2
-    let mut yy = wy - 2
-    let mut seg = 0
-    while yy < 120 && yy < 128 {
-      let raw = t * 26.0 + seg.to_double() * 3.0 + k.to_double() * 1.7
-      let phase = raw - @math.floor(raw / 6.0) * 6.0
-      if phase < 3.0 {
-        let col = if phase < 1.2 { c_ice } else { c_cyan }
-        g_atmosphere_surface.set_pixel(x, yy, with_alpha(col, 185))
-        g_atmosphere_surface.set_pixel(x + 1, yy, with_alpha(c_cyan, 120))
-      }
-      yy += 2
-      seg += 1
-    }
-  }
-  draw_pixel_glow(g_atmosphere_surface, wx + 3, wy + 14, 13.0, 20.0, c_cyan, 46)
-  render_stage(
-    g_atmosphere_surface, g_atmosphere_scratch, g_atmosphere_stage, g_atmosphere_camera,
-    0.0, c_ink,
-  )
-  // near cloud bank in front, lower in the frame
-  draw_scrolled_layer(
-    g_atmosphere_surface,
-    g_atm_cloud_near,
-    round_int(t * 14.0),
-    90,
-  )
-  // birds gliding across the sky
-  for b in 0..<4 {
-    let bt = b.to_double()
-    let bx = round_int((t * (10.0 + bt * 3.0) + bt * 76.0) % 360.0 - 20.0)
-    let by = round_int(30.0 + bt * 9.0 + @math.sin(t * 1.2 + bt * 2.0) * 3.0)
-    draw_pixel_bird(
-      g_atmosphere_surface,
-      bx,
-      by,
-      t * 6.5 + bt * 1.7,
-      if b % 2 == 0 {
-        c_ink
-      } else {
-        mix(c_plum, c_ink, 0.35)
-      },
-    )
-  }
-  let label = mix(c_steel, c_slate, 0.35)
-  ignore(draw_text(g_atmosphere_surface, 8, 168, "05 ATMOSPHERE", label, 1))
 }

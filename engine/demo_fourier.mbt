@@ -82,39 +82,10 @@ let g_fourier_demo_bg : Surface = build_fourier_demo_bg()
 
 ///|
 fn render_fourier_demo(t : Double) -> Unit {
-  copy_surface(g_fourier_demo_bg, g_fourier_demo)
-  let blend = 0.5 + @math.sin(t * 0.45) * 0.5
-  let morphed = fourier_morph(
-    g_fourier_star_contour, g_fourier_square_contour, blend, 7,
+  labs_draw_fourier(
+    g_fourier_demo,
+    LabParams::default(),
+    t,
+    g_lab_render_context,
   )
-  let ghost_a = fourier_offset_points(
-    g_fourier_star_contour.low_pass(7).to_points(96),
-    80.0,
-    72.0,
-  )
-  let ghost_b = fourier_offset_points(
-    g_fourier_square_contour.low_pass(7).to_points(96),
-    80.0,
-    72.0,
-  )
-  let ghost_a_int = FixedArray::make(ghost_a.length(), 0)
-  let ghost_b_int = FixedArray::make(ghost_b.length(), 0)
-  for i in 0..<ghost_a.length() {
-    ghost_a_int[i] = round_int(ghost_a[i])
-    ghost_b_int[i] = round_int(ghost_b[i])
-  }
-  draw_polyline(g_fourier_demo, ghost_a_int, rgb(45, 65, 92), 1, true)
-  draw_polyline(g_fourier_demo, ghost_b_int, rgb(35, 55, 78), 1, true)
-  let points = fourier_offset_points(morphed.to_points(96), 80.0, 72.0)
-  let output = FixedArray::make(points.length(), 0)
-  for i in 0..<points.length() {
-    output[i] = round_int(points[i])
-  }
-  draw_polyline(g_fourier_demo, output, c_cyan, 2, true)
-  let phase_raw = t * 0.12
-  let phase = phase_raw - @math.floor(phase_raw)
-  let epicycles = g_fourier_epi_contour.low_pass(6)
-  ignore(draw_fourier_epicycles(g_fourier_demo, epicycles, phase, c_orange, 1))
-  let trace = epicycles.to_int_points(96)
-  draw_polyline(g_fourier_demo, trace, rgb(90, 65, 45), 1, true)
 }

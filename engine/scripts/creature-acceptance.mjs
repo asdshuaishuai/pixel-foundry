@@ -3,8 +3,11 @@
 // With --png it also writes one lab sheet (stage / pipeline / motion / palette / action)
 // per creature as nearest-neighbour PNGs, encoded with Node's zlib only.
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { encodePng, stack } from './png.mjs';
+import { readFile } from 'node:fs/promises';
 import { loadPixelFoundry } from '../pkg/index.js';
+import { encodePng, stack } from './png.mjs';
+import { loadRaw } from './raw-test-utils.mjs';
+import { createRawCreatureApi } from './raw-foundry-api.mjs';
 
 const args = process.argv.slice(2);
 const option = (name, fallback) => {
@@ -14,8 +17,8 @@ const option = (name, fallback) => {
 };
 const pngDir = option('png', '');
 const zoom = Math.max(1, Math.min(6, Number(option('zoom', 2)) | 0));
-const pf = await loadPixelFoundry();
-const api = pf.creature;
+const instance = await loadRaw();
+const api = createRawCreatureApi(instance);
 const YAWS = [0, 45, 90, 135, 180, 225, 270, 315];
 const CARDS = [['creatureStage', 320, 160], ['creaturePipeline', 320, 150], ['creatureMotion', 320, 144], ['creaturePalette', 320, 84], ['creatureAction', 320, 170]];
 const ACTION_CONTACTS = [10, 14, 16, 12, 16, 12, 14, 10, 12, 16];
@@ -128,7 +131,7 @@ for (let creature = 0; creature < count; creature++) {
 }
 
 for (const [name, width, height] of CARDS) {
-  const size = pf.size(name);
+  const size = api.cardSize(name);
   if (size.width !== width || size.height !== height) throw new Error(`lab card ${name}: ${size.width}x${size.height}`);
 }
 const labSignature = (creature) => {
@@ -137,9 +140,9 @@ const labSignature = (creature) => {
   api.renderSheets({ creature, clip: 1, style: 5, tones: 5 });
   api.renderLab({ creature, clip: 1, style: 5, tones: 5, yaw: 0, timeMs: 350 });
   const signature = {};
-  for (const [name] of CARDS) signature[name] = fnv1a(pf.pixels(name), 4);
+  for (const [name] of CARDS) signature[name] = fnv1a(api.cardPixels(name), 4);
   // The stage card must show this creature: opaque pixels of its own palette.
-  const stage = pf.pixels('creatureStage');
+  const stage = api.cardPixels('creatureStage');
   let onPalette = 0;
   for (let i = 0; i < stage.length; i += 4) {
     if (stage[i + 3] === 255 && palette.has(((stage[i + 3] << 24) | (stage[i + 2] << 16) | (stage[i + 1] << 8) | stage[i]) >>> 0)) onPalette += 1;
@@ -160,6 +163,47 @@ for (let creature = 0; creature < count; creature++) {
   signatures.push(first.signature);
 }
 
+// User-facing card acceptance through the public .pxs DSL. The exhaustive raw
+// roster checks above remain the internal indexed/light/debug invariant contract.
+{
+  const pf = await loadPixelFoundry();
+  const source = await readFile(new URL('../../demo/scenes/creature_foundry.pxs', import.meta.url), 'utf8');
+  if (pf.dsl.sceneCount(source) !== 6) throw new Error('creature_foundry.pxs: expected 6 scenes');
+  const cards = [
+    [0, 'creatureStage', 320, 160],
+    [4, 'creatureAction', 320, 170],
+    [5, 'creatureEffect', 320, 170],
+  ];
+  for (const [sceneIndex, name, width, height] of cards) {
+    const handle = pf.dsl.load(source, { sceneIndex });
+    if (!handle) throw new Error(`${name}: ${pf.dsl.error()}`);
+    try {
+      const description = pf.dsl.describe(handle);
+      if (description.size.width !== width || description.size.height !== height) throw new Error(`${name}: DSL card size`);
+      const values = Object.fromEntries(description.params.map((param) => [param.name, param.defaultValue]));
+      pf.dsl.setParams(handle, values);
+      const hashes = [];
+      for (const timeMs of [0, 500, 1000]) {
+        if (!pf.dsl.render(handle, timeMs)) throw new Error(`${name}@${timeMs}: ${pf.dsl.error()}`);
+        const pixels = pf.dsl.pixels(handle);
+        if (pixels.length !== width * height * 4) throw new Error(`${name}@${timeMs}: RGBA length`);
+        let nonzero = 0;
+        const colors = new Set();
+        for (let offset = 0; offset < pixels.length; offset += 4) {
+          if (pixels[offset] || pixels[offset + 1] || pixels[offset + 2] || pixels[offset + 3]) nonzero += 1;
+          colors.add(((pixels[offset] << 24) | (pixels[offset + 1] << 16) | (pixels[offset + 2] << 8) | pixels[offset + 3]) >>> 0);
+        }
+        if (nonzero < 100 || colors.size < 2) throw new Error(`${name}@${timeMs}: DSL card looks empty`);
+        hashes.push(fnv1a(pixels));
+      }
+      if (new Set(hashes).size < 2) throw new Error(`${name}: DSL card did not animate`);
+    } finally {
+      pf.dsl.destroy(handle);
+    }
+  }
+  console.log('CREATURE DSL OK: stage/action/effect cards render through pf.dsl');
+}
+
 for (const record of records) {
   console.log(`${record.name.padEnd(18)} ${record.width}x${record.height}  ink ${String(record.opaque).padStart(4)}  colors ${String(record.colors).padStart(2)} (3 tones ${String(record.colors3).padStart(2)})  frames ${record.frames}  loop ${String(record.loopMs).padStart(4)} ms  index ${record.indexHash}  rgba ${record.rgbaHash}`);
 }
@@ -174,7 +218,7 @@ function exportSheets() {
     api.renderSheets({ creature, clip: 1, style: 5, tones: 5 });
     api.renderLab({ creature, clip: 1, style: 5, tones: 5, yaw: 0, timeMs: 350 });
     api.renderActionLab({ creature, action: creature, style: 5, tones: 5, yaw: 0, timeMs: ACTION_CONTACTS[creature] * 1000 / 12 });
-    const sheets = CARDS.map(([name, width, height]) => ({ width, height, rgba: Buffer.from(pf.pixels(name)) }));
+    const sheets = CARDS.map(([name, width, height]) => ({ width, height, rgba: Buffer.from(api.cardPixels(name)) }));
     const width = sheets[0].width;
     const height = sheets.reduce((sum, sheet) => sum + sheet.height, 0);
     const canvas = stack(sheets, width, height, 0);

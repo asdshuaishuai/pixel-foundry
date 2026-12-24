@@ -153,7 +153,8 @@ fn compiler_validate_indexed_profile(c : Compiler, scene : DslSceneDef) -> Unit 
     scene.profile == DSL_PROFILE_INDEXED_DITHER ||
     quantization == DSL_QUANT_PALETTE ||
     quantization == DSL_QUANT_PALETTE_BAYER4
-  if needs_palette && scene.palette == "" {
+  let art_supplies_palette = compiler_scene_has_art(scene)
+  if needs_palette && scene.palette == "" && !art_supplies_palette {
     compiler_fail(
       c,
       scene.line,

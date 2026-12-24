@@ -8,14 +8,14 @@ fn dsl_draw_pattern(
   alpha : Int32,
 ) -> Unit {
   let surf = scene.surface
-  let x = round_int(dsl_eval_tick(op.x, lt))
-  let y = round_int(dsl_eval_tick(op.y, lt))
-  let w = round_int(dsl_eval_tick(op.w, lt))
-  let h = round_int(dsl_eval_tick(op.h, lt))
+  let x = round_int(dsl_eval_tick(op.x, lt, scene))
+  let y = round_int(dsl_eval_tick(op.y, lt, scene))
+  let w = round_int(dsl_eval_tick(op.w, lt, scene))
+  let h = round_int(dsl_eval_tick(op.h, lt, scene))
   if w <= 0 || h <= 0 || alpha <= 0 {
     return
   }
-  let off = round_int(dsl_eval_tick(op.speed, lt))
+  let off = round_int(dsl_eval_tick(op.speed, lt, scene))
   let tile = if op.scale > 1 { op.scale } else { 8 }
   let tile64 = tile.to_int64()
   let half = if tile / 2 < 1 { 1 } else { tile / 2 }
@@ -92,12 +92,12 @@ fn dsl_render_backdrop(
   let surf = scene.surface
   let col = dsl_scene_color(scene, op.color, rgb(255, 255, 255))
   let col2 = dsl_scene_color(scene, op.color2, col)
-  let alpha = dsl_alpha_value(op.alpha, lt)
+  let alpha = dsl_alpha_value(op.alpha, lt, scene)
   if op.kind == BD_GRADIENT {
-    let mut x = round_int(dsl_eval_tick(op.x, lt))
-    let mut y = round_int(dsl_eval_tick(op.y, lt))
-    let mut w = round_int(dsl_eval_tick(op.w, lt))
-    let mut h = round_int(dsl_eval_tick(op.h, lt))
+    let mut x = round_int(dsl_eval_tick(op.x, lt, scene))
+    let mut y = round_int(dsl_eval_tick(op.y, lt, scene))
+    let mut w = round_int(dsl_eval_tick(op.w, lt, scene))
+    let mut h = round_int(dsl_eval_tick(op.h, lt, scene))
     if w <= 0 {
       x = 0
       w = surf.width
@@ -151,11 +151,11 @@ fn dsl_render_backdrop(
   } else if op.kind == BD_STARS {
     let count = if op.count < 0 { 48 } else { op.count }
     let seed = op.seed
-    let mut ymax = dsl_eval_tick(op.h, lt)
+    let mut ymax = dsl_eval_tick(op.h, lt, scene)
     if ymax <= 0.0 {
       ymax = surf.height.to_double() * 0.4
     }
-    let speed = dsl_eval_tick(op.speed, lt)
+    let speed = dsl_eval_tick(op.speed, lt, scene)
     let mut i = 0
     while i < count {
       let hx = showcase_hash(i, seed, 1)
@@ -175,10 +175,10 @@ fn dsl_render_backdrop(
       i += 1
     }
   } else if op.kind == BD_GLOW {
-    let cx = round_int(dsl_eval_tick(op.x, lt))
-    let cy = round_int(dsl_eval_tick(op.y, lt))
-    let rx = dsl_eval_tick(op.rx, lt)
-    let ry = dsl_eval_tick(op.ry, lt)
+    let cx = round_int(dsl_eval_tick(op.x, lt, scene))
+    let cy = round_int(dsl_eval_tick(op.y, lt, scene))
+    let rx = dsl_eval_tick(op.rx, lt, scene)
+    let ry = dsl_eval_tick(op.ry, lt, scene)
     if alpha <= 0 ||
       rx <= 0.0 ||
       ry <= 0.0 ||
@@ -200,26 +200,26 @@ fn dsl_render_backdrop(
     let draw_ry = dsl_glow_radius(ry, cy, surf.clip_y, clip_bottom.to_int())
     draw_pixel_glow(surf, cx, cy, draw_rx, draw_ry, col, alpha)
   } else if op.kind == BD_ELLIPSE {
-    let cx = round_int(dsl_eval_tick(op.x, lt))
-    let cy = round_int(dsl_eval_tick(op.y, lt))
-    let rx = round_int(dsl_eval_tick(op.rx, lt))
-    let ry = round_int(dsl_eval_tick(op.ry, lt))
+    let cx = round_int(dsl_eval_tick(op.x, lt, scene))
+    let cy = round_int(dsl_eval_tick(op.y, lt, scene))
+    let rx = round_int(dsl_eval_tick(op.rx, lt, scene))
+    let ry = round_int(dsl_eval_tick(op.ry, lt, scene))
     if rx > 0 && ry > 0 && alpha > 0 {
       draw_ellipse(surf, cx, cy, rx, ry, with_alpha(col, alpha), true)
     }
   } else if op.kind == BD_RECT {
-    let x = round_int(dsl_eval_tick(op.x, lt))
-    let y = round_int(dsl_eval_tick(op.y, lt))
-    let w = round_int(dsl_eval_tick(op.w, lt))
-    let h = round_int(dsl_eval_tick(op.h, lt))
+    let x = round_int(dsl_eval_tick(op.x, lt, scene))
+    let y = round_int(dsl_eval_tick(op.y, lt, scene))
+    let w = round_int(dsl_eval_tick(op.w, lt, scene))
+    let h = round_int(dsl_eval_tick(op.h, lt, scene))
     if w > 0 && h > 0 && alpha > 0 {
       surf.fill_rect(x, y, w, h, with_alpha(col, alpha))
     }
   } else if op.kind == BD_LINE {
-    let x0 = round_int(dsl_eval_tick(op.x, lt))
-    let y0 = round_int(dsl_eval_tick(op.y, lt))
-    let x1 = round_int(dsl_eval_tick(op.x2, lt))
-    let y1 = round_int(dsl_eval_tick(op.y2, lt))
+    let x0 = round_int(dsl_eval_tick(op.x, lt, scene))
+    let y0 = round_int(dsl_eval_tick(op.y, lt, scene))
+    let x1 = round_int(dsl_eval_tick(op.x2, lt, scene))
+    let y1 = round_int(dsl_eval_tick(op.y2, lt, scene))
     let thick = round_int(op.thick)
     if alpha > 0 {
       let c = with_alpha(col, alpha)
@@ -232,7 +232,7 @@ fn dsl_render_backdrop(
   } else if op.kind == BD_POLYGON {
     let pts : Array[Int32] = []
     for i in 0..<op.points.length() {
-      pts.push(round_int(dsl_eval_tick(op.points[i], lt)))
+      pts.push(round_int(dsl_eval_tick(op.points[i], lt, scene)))
     }
     if pts.length() >= 6 && alpha > 0 {
       draw_polygon(
@@ -243,15 +243,15 @@ fn dsl_render_backdrop(
       )
     }
   } else if op.kind == BD_TEXT {
-    let x = round_int(dsl_eval_tick(op.x, lt))
-    let y = round_int(dsl_eval_tick(op.y, lt))
+    let x = round_int(dsl_eval_tick(op.x, lt, scene))
+    let y = round_int(dsl_eval_tick(op.y, lt, scene))
     let sc = if op.scale < 1 { 1 } else { op.scale }
     if alpha > 0 {
       ignore(draw_text(surf, x, y, op.text, with_alpha(col, alpha), sc))
     }
   } else if op.kind == BD_EVENT_TEXT {
-    let x = round_int(dsl_eval_tick(op.x, lt))
-    let y = round_int(dsl_eval_tick(op.y, lt))
+    let x = round_int(dsl_eval_tick(op.x, lt, scene))
+    let y = round_int(dsl_eval_tick(op.y, lt, scene))
     let sc = if op.scale < 1 { 1 } else { op.scale }
     if alpha > 0 {
       let text = if active_event == "" { "--" } else { active_event }

@@ -7,10 +7,10 @@ fn dsl_draw_rain(
   alpha : Int32,
 ) -> Unit {
   let surf = scene.surface
-  let x = round_int(dsl_eval_tick(op.x, lt))
-  let y = round_int(dsl_eval_tick(op.y, lt))
-  let mut w = round_int(dsl_eval_tick(op.w, lt))
-  let mut h = round_int(dsl_eval_tick(op.h, lt))
+  let x = round_int(dsl_eval_tick(op.x, lt, scene))
+  let y = round_int(dsl_eval_tick(op.y, lt, scene))
+  let mut w = round_int(dsl_eval_tick(op.w, lt, scene))
+  let mut h = round_int(dsl_eval_tick(op.h, lt, scene))
   let x0 = if w <= 0 { 0 } else { x }
   let y0 = if h <= 0 { 0 } else { y }
   if w <= 0 {
@@ -37,15 +37,15 @@ fn dsl_draw_rain(
   if count == 0 {
     return
   }
-  let mut speed = dsl_eval_tick(op.speed, lt)
+  let mut speed = dsl_eval_tick(op.speed, lt, scene)
   if speed <= 0.0 {
     speed = 90.0
   }
-  let mut wind = dsl_eval_tick(op.amp, lt)
+  let mut wind = dsl_eval_tick(op.amp, lt, scene)
   if wind == 0.0 {
     wind = 18.0
   }
-  let mut slen = round_int(dsl_eval_tick(op.step, lt))
+  let mut slen = round_int(dsl_eval_tick(op.step, lt, scene))
   if slen <= 0 {
     slen = 3
   }
@@ -94,10 +94,10 @@ fn dsl_draw_snow(
   alpha : Int32,
 ) -> Unit {
   let surf = scene.surface
-  let x = round_int(dsl_eval_tick(op.x, lt))
-  let y = round_int(dsl_eval_tick(op.y, lt))
-  let mut w = round_int(dsl_eval_tick(op.w, lt))
-  let mut h = round_int(dsl_eval_tick(op.h, lt))
+  let x = round_int(dsl_eval_tick(op.x, lt, scene))
+  let y = round_int(dsl_eval_tick(op.y, lt, scene))
+  let mut w = round_int(dsl_eval_tick(op.w, lt, scene))
+  let mut h = round_int(dsl_eval_tick(op.h, lt, scene))
   let x0 = if w <= 0 { 0 } else { x }
   let y0 = if h <= 0 { 0 } else { y }
   if w <= 0 {
@@ -124,12 +124,12 @@ fn dsl_draw_snow(
   if count == 0 {
     return
   }
-  let mut speed = dsl_eval_tick(op.speed, lt)
+  let mut speed = dsl_eval_tick(op.speed, lt, scene)
   if speed <= 0.0 {
     speed = 18.0
   }
-  let drift = dsl_eval_tick(op.amp, lt)
-  let mut size = round_int(dsl_eval_tick(op.step, lt))
+  let drift = dsl_eval_tick(op.amp, lt, scene)
+  let mut size = round_int(dsl_eval_tick(op.step, lt, scene))
   if size <= 0 {
     size = 1
   }
@@ -176,10 +176,10 @@ fn dsl_draw_clouds(
   alpha : Int32,
 ) -> Unit {
   let surf = scene.surface
-  let mut x = round_int(dsl_eval_tick(op.x, lt))
-  let y = round_int(dsl_eval_tick(op.y, lt))
-  let mut w = round_int(dsl_eval_tick(op.w, lt))
-  let mut h = round_int(dsl_eval_tick(op.h, lt))
+  let mut x = round_int(dsl_eval_tick(op.x, lt, scene))
+  let y = round_int(dsl_eval_tick(op.y, lt, scene))
+  let mut w = round_int(dsl_eval_tick(op.w, lt, scene))
+  let mut h = round_int(dsl_eval_tick(op.h, lt, scene))
   if w <= 0 {
     x = 0
     w = surf.width
@@ -190,8 +190,8 @@ fn dsl_draw_clouds(
   if w <= 0 || h <= 0 || alpha <= 0 {
     return
   }
-  let speed = dsl_eval_tick(op.speed, lt)
-  let mut amp = dsl_eval_tick(op.amp, lt)
+  let speed = dsl_eval_tick(op.speed, lt, scene)
+  let mut amp = dsl_eval_tick(op.amp, lt, scene)
   if amp <= 0.0 {
     amp = 8.0
   }
@@ -284,10 +284,10 @@ fn dsl_draw_water(
   alpha : Int32,
 ) -> Unit {
   let surf = scene.surface
-  let mut x = round_int(dsl_eval_tick(op.x, lt))
-  let mut y = round_int(dsl_eval_tick(op.y, lt))
-  let mut w = round_int(dsl_eval_tick(op.w, lt))
-  let mut h = round_int(dsl_eval_tick(op.h, lt))
+  let mut x = round_int(dsl_eval_tick(op.x, lt, scene))
+  let mut y = round_int(dsl_eval_tick(op.y, lt, scene))
+  let mut w = round_int(dsl_eval_tick(op.w, lt, scene))
+  let mut h = round_int(dsl_eval_tick(op.h, lt, scene))
   if w <= 0 {
     x = 0
     w = surf.width
@@ -299,12 +299,12 @@ fn dsl_draw_water(
   if w <= 0 || h <= 0 || alpha <= 0 {
     return
   }
-  let speed = dsl_eval_tick(op.speed, lt)
-  let mut amp = dsl_eval_tick(op.amp, lt)
+  let speed = dsl_eval_tick(op.speed, lt, scene)
+  let mut amp = dsl_eval_tick(op.amp, lt, scene)
   if amp <= 0.0 {
     amp = 2.0
   }
-  let mut step = round_int(dsl_eval_tick(op.step, lt))
+  let mut step = round_int(dsl_eval_tick(op.step, lt, scene))
   if step <= 0 {
     step = if op.scale > 1 { op.scale } else { 6 }
   }

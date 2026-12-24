@@ -33,21 +33,5 @@ let g_warp_bg : Surface = build_warp_bg()
 
 ///|
 fn render_warp(t : Double) -> Unit {
-  copy_surface(g_warp_bg, g_warp)
-  let x = 0.45 + @math.sin(t * 0.7) * 0.22
-  let y = 0.35 + @math.cos(t * 0.9) * 0.18
-  let (px, py) = warp_eval(warp_preset(3), x, y)
-  let sx = 200 + round_int((px.value - x) * 70.0)
-  let sy = 66 + round_int((py.value - y) * 70.0)
-  let (nx, ny, _) = warp_normal(warp_preset(3), x, y, 52, 2.0)
-  draw_line_aa(
-    g_warp,
-    sx,
-    sy,
-    sx + round_int(nx * 14.0),
-    sy + round_int(ny * 14.0),
-    c_yellow,
-    1,
-  )
-  g_warp.set_pixel(sx, sy, c_white)
+  labs_draw_warp(g_warp, LabParams::default(), t, g_lab_render_context)
 }

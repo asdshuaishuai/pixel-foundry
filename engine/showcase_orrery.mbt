@@ -65,15 +65,7 @@ let g_orrery_bg : Surface = build_orrery_bg()
 let g_orrery_surface : Surface = Surface::new(320, 180)
 
 ///|
-let g_orrery_scratch : Surface = Surface::new(320, 180)
-
-///|
 let g_orrery_light : StackLight = { x: -0.4, y: 0.25, z: 0.86, ambient: 0.4, }
-
-///|
-let g_orrery_camera : OrbitCamera = OrbitCamera::new(
-  160.0, 108.0, 0.0, 0.66, 1.0,
-)
 
 ///|
 let g_orrery_pedestal : SliceStack = build_sprite_column(
@@ -161,9 +153,6 @@ fn build_orrery_stage() -> Stage {
 }
 
 ///|
-let g_orrery_stage : Stage = build_orrery_stage()
-
-///|
 fn orrery_orbit_point(
   r : Double,
   angle : Double,
@@ -213,93 +202,10 @@ fn orrery_planet_pos(
 
 ///|
 fn render_showcase_orrery(t : Double) -> Unit {
-  copy_surface(g_orrery_bg, g_orrery_surface)
-  let tick = @math.floor(t * 60.0)
-  let tick_s = tick / 60.0
-  let yaw = 0.22 + t * 0.17
-  let elev = 0.66 + @math.sin(t * 0.31) * 0.04
-  g_orrery_camera.set_orbit(yaw, elev)
-  g_orrery_camera.set_target(0.0, ORRERY_SUN_Y)
-  // orbit traces
-  draw_orrery_orbit(
+  showcase_draw_orrery(
     g_orrery_surface,
-    g_orrery_camera,
-    50.0,
-    0.16,
-    with_alpha(c_cyan, 105),
-  )
-  draw_orrery_orbit(
-    g_orrery_surface,
-    g_orrery_camera,
-    78.0,
-    -0.2,
-    with_alpha(c_orange, 105),
-  )
-  draw_orrery_orbit(
-    g_orrery_surface,
-    g_orrery_camera,
-    106.0,
-    0.12,
-    with_alpha(c_steel, 95),
-  )
-  // planet positions from deterministic tick
-  let pa = orrery_planet_pos(50.0, 0.4, 1.05, tick_s, 0.16)
-  let pb = orrery_planet_pos(78.0, 2.2, 0.55, tick_s, -0.2)
-  let pc = orrery_planet_pos(106.0, 4.3, 0.31, tick_s, 0.12)
-  let mb = orrery_orbit_point(15.0, tick_s * 2.4, 0.7)
-  let mc = orrery_orbit_point(17.0, tick_s * 1.8 + 1.4, -0.5)
-  g_orrery_stage.set_pos(2, pa.0, pa.1, pa.2)
-  g_orrery_stage.set_pos(3, pb.0, pb.1, pb.2)
-  g_orrery_stage.set_pos(4, pc.0, pc.1, pc.2)
-  g_orrery_stage.set_pos(
-    5,
-    pb.0 + mb.0,
-    pb.1 + mb.1 - ORRERY_SUN_Y,
-    pb.2 + mb.2 - ORRERY_SUN_Z,
-  )
-  g_orrery_stage.set_pos(
-    6,
-    pc.0 + mc.0,
-    pc.1 + mc.1 - ORRERY_SUN_Y,
-    pc.2 + mc.2 - ORRERY_SUN_Z,
-  )
-  g_orrery_stage.set_yaw(2, t * 0.7)
-  g_orrery_stage.set_yaw(3, t * 0.5 + 1.0)
-  g_orrery_stage.set_yaw(4, t * 0.4 + 2.0)
-  g_orrery_stage.set_yaw(5, t * 2.0)
-  g_orrery_stage.set_yaw(6, t * 1.6)
-  // sun halo behind objects
-  let sunp = g_orrery_camera.project(0.0, ORRERY_SUN_Y, ORRERY_SUN_Z + 4.0)
-  draw_pixel_glow(
-    g_orrery_surface,
-    round_int(sunp.x),
-    round_int(sunp.y),
-    34.0,
-    34.0,
-    c_orange,
-    78,
-  )
-  draw_pixel_glow(
-    g_orrery_surface,
-    round_int(sunp.x),
-    round_int(sunp.y),
-    20.0,
-    20.0,
-    c_yellow,
-    90,
-  )
-  render_stage(
-    g_orrery_surface, g_orrery_scratch, g_orrery_stage, g_orrery_camera, 0.0, c_ink,
-  )
-  let label = mix(c_steel, c_slate, 0.35)
-  ignore(
-    draw_text(
-      g_orrery_surface,
-      8,
-      168,
-      "03 ORRERY  TICK " + tick.to_int().to_string(),
-      label,
-      1,
-    ),
+    ShowcaseParams::default(),
+    t,
+    g_showcase_render_context,
   )
 }

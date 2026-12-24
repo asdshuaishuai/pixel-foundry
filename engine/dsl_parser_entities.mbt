@@ -17,6 +17,23 @@ fn parse_entity_line(
       e.model = parser_expect_ident(p, "model name")
     } else if key == "sprite" {
       e.sprite = parser_expect_ident(p, "sprite name")
+    } else if key == "art" {
+      e.art = parser_expect_ident(p, "art name")
+      e.art_options = true
+    } else if key == "size" {
+      let (w, h) = parser_parse_pair(p)
+      e.art_w = w
+      e.art_h = h
+      e.art_options = true
+    } else if key == "profile" {
+      e.art_profile = parser_parse_expr_value(p)
+      e.art_options = true
+    } else if key == "variant" {
+      e.art_variant = parser_parse_expr_value(p)
+      e.art_options = true
+    } else if key == "seed" {
+      e.art_seed = parser_parse_expr_value(p)
+      e.art_options = true
     } else if key == "clip" {
       e.clip = parser_expect_ident(p, "clip name")
     } else if key == "rig" {

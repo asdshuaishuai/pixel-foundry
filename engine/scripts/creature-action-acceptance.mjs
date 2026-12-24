@@ -1,7 +1,8 @@
 // Deterministic acceptance probe for creature actions, hit-stop and VFX.
 // Usage: node engine/scripts/creature-action-acceptance.mjs [--png=dir] [--zoom=2]
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { loadPixelFoundry } from '../pkg/index.js';
+import { loadRaw } from './raw-test-utils.mjs';
+import { createRawCreatureApi } from './raw-foundry-api.mjs';
 import { encodePng, stack } from './png.mjs';
 
 const args = process.argv.slice(2);
@@ -12,8 +13,8 @@ const option = (name, fallback) => {
 };
 const pngDir = option('png', '');
 const zoom = Math.max(1, Math.min(6, Number(option('zoom', 2)) | 0));
-const pf = await loadPixelFoundry();
-const api = pf.creature;
+const instance = await loadRaw();
+const api = createRawCreatureApi(instance);
 const hash = (bytes) => {
   let value = 2166136261 >>> 0;
   for (let i = 0; i < bytes.length; i++) value = Math.imul(value ^ bytes[i], 16777619) >>> 0;
@@ -90,7 +91,7 @@ for (let action = 0; action < count; action++) {
       }
       if (statusPixels < 4) throw new Error(`status ${status}: not attached to the body`);
       api.renderActionLab({ creature, action, style: 5, tones: 5, yaw: 0, timeMs: contact * 1000 / 12, status, statusIntensity: 1 });
-      const statusCard = Buffer.from(pf.pixels('creatureAction'));
+      const statusCard = Buffer.from(api.cardPixels('creatureAction'));
       statusCards.push({ width: 320, height: 170, rgba: statusCard });
       if (pngDir) {
         mkdirSync(pngDir, { recursive: true });
@@ -101,8 +102,8 @@ for (let action = 0; action < count; action++) {
     }
   }
   api.renderActionLab({ creature, action, style: 5, tones: 5, yaw: 0, timeMs: contact * 1000 / 12 });
-  const card = Buffer.from(pf.pixels('creatureAction'));
-  if (pf.size('creatureAction').width !== 320 || pf.size('creatureAction').height !== 170) throw new Error(`${name}: action card size`);
+  const card = Buffer.from(api.cardPixels('creatureAction'));
+  if (api.cardSize('creatureAction').width !== 320 || api.cardSize('creatureAction').height !== 170) throw new Error(`${name}: action card size`);
   rows.push({ action, creature, name, ticks, contact, freeze, size, targetSize, hit, targetHit, card: hash(card) });
   cards.push({ width: 320, height: 170, rgba: card });
   if (pngDir) {

@@ -95,63 +95,54 @@ fn build_car_body() -> SliceStack {
 }
 
 ///|
-/// A 9x9x4 wheel stack: dark tyre ring / rim with an 8-spoke star and an
-/// off-centre orange marker so yaw rotation reads as spinning.
-fn build_wheel() -> SliceStack {
-  let w = 9
-  let l = 9
-  let n = 4
-  let st = SliceStack::new(w, l, n)
-  for z in 0..<n {
-    for y in 0..<l {
+/// A vertical tyre stack: slice z is wheel height, y is the circular chord,
+/// and x is axle thickness. The wheel therefore stands in the y/z plane like a
+/// real car wheel, with its axle running left-to-right along x.
+pub fn car_wheel_animate(stack : SliceStack, phase : Double) -> Unit {
+  let marker_y = round_int(4.0 + @math.cos(phase) * 2.15)
+  let marker_z = round_int(3.0 + @math.sin(phase) * 2.15)
+  for z in 0..<stack.count {
+    let dz = (z - 3).to_double()
+    let adz = if dz < 0.0 { -dz } else { dz }
+    for y in 0..<stack.height {
       let dy = (y - 4).to_double()
       let ady = if dy < 0.0 { -dy } else { dy }
-      for x in 0..<w {
-        let dx = (x - 4).to_double()
-        let adx = if dx < 0.0 { -dx } else { dx }
-        let r = (dx * dx + dy * dy).sqrt()
-        if r > 4.25 {
+      let radius = (dy * dy + dz * dz).sqrt()
+      for x in 0..<stack.width {
+        if radius > 3.25 {
+          stack.set(z, x, y, TRANSPARENT)
           continue
         }
-        if z < 3 {
-          let mut c = if r > 3.0 {
-            mix(c_ink, c_slate, 0.35)
-          } else {
-            mix(c_steel, c_slate, 0.30)
-          }
-          if r > 4.05 {
-            c = c_ink
-          }
-          st.set(z, x, y, c)
+        let sidewall = x == 0 || x == stack.width - 1
+        let mut color = if radius > 2.55 {
+          if sidewall { mix(c_ink, c_slate, 0.18) } else { mix(c_ink, c_slate, 0.38) }
         } else {
-          let mut c = if r > 3.0 {
-            mix(c_ink, c_slate, 0.35)
-          } else {
-            mix(c_steel, c_slate, 0.25)
-          }
-          if r > 4.05 {
-            c = c_ink
-          }
-          if r <= 3.35 {
-            let dsum = (dx + dy).abs()
-            if adx < 0.8 || ady < 0.8 || dsum < 0.85 || (dx - dy).abs() < 0.85 {
-              c = c_yellow
-            }
-          }
-          if r <= 1.25 {
-            c = c_orange
-          }
-          // asymmetric rim marker shows the spin direction
-          if x == 7 && y == 4 {
-            c = c_red
-          }
-          st.set(z, x, y, c)
+          if sidewall { mix(c_steel, c_slate, 0.42) } else { mix(c_steel, c_slate, 0.22) }
         }
+        if radius > 3.02 {
+          color = c_ink
+        }
+        if radius <= 2.45 && (ady < 0.7 || adz < 0.7 || (dy + dz).abs() < 0.75 || (dy - dz).abs() < 0.75) {
+          color = c_yellow
+        }
+        if radius <= 1.10 {
+          color = c_orange
+        }
+        if y == marker_y && z == marker_z {
+          color = c_red
+        }
+        stack.set(z, x, y, color)
       }
     }
   }
-  st.build_normals()
-  st
+}
+
+///|
+fn build_wheel() -> SliceStack {
+  let stack = SliceStack::new(5, 9, 7)
+  car_wheel_animate(stack, 0.0)
+  stack.build_normals()
+  stack
 }
 
 ///|

@@ -29,23 +29,5 @@ let g_curve_bg : Surface = build_curve_bg()
 
 ///|
 fn render_curve(t : Double) -> Unit {
-  copy_surface(g_curve_bg, g_curve)
-  let source = demo_curve_points()
-  let simplified = simplify_polyline(source, 1.5)
-  let original_values = source.to_int_interleaved()
-  let simplified_values = simplified.to_int_interleaved()
-  draw_polyline(g_curve, original_values, rgb(45, 62, 92), 1, false)
-  draw_polyline(g_curve, simplified_values, c_cyan, 1, false)
-  for point in simplified.points {
-    g_curve.set_pixel(round_int(point.x), round_int(point.y), c_yellow)
-  }
-
-  let sampled = resample_polyline(source, 6.0)
-  let sampled_values = sampled.to_int_interleaved()
-  draw_polyline(g_curve, sampled_values, c_ice, 1, false)
-  for point in sampled.points {
-    g_curve.set_pixel(round_int(point.x), round_int(point.y), c_white)
-  }
-  let offset = offset_polyline(source, 10.0)
-  draw_polyline_dashed(g_curve, offset, 5.0, 4.0, t * 8.0, c_orange, 1)
+  labs_draw_curve(g_curve, LabParams::default(), t, g_lab_render_context)
 }

@@ -2,9 +2,9 @@
 
 [简体中文](DSL.md) · [English](DSL.en.md)
 
-`.pxs` is Pixel Foundry's dedicated text DSL. Use it to declare palettes, pixel sprites, slice models, materials, animation clips, and **2D / 2.5D / 3D scenes**. Parsing, validation, compilation, evaluation, and normal rendering all take place inside a single `engine/pkg/pixel_foundry.wasm` written in MoonBit. JS only writes `.pxs` source bytes into the wasm buffer and reads RGBA framebuffers; it performs no DSL parsing or normal frame drawing (it only draws a visible error placeholder when loading fails).
+`.pxs` is Pixel Foundry's dedicated text DSL. Use it to declare palettes, pixel sprites, compositional Indexed Art assets, slice models, materials, animation clips, and **2D / 2.5D / 3D scenes**. Parsing, validation, compilation, evaluation, and normal rendering all take place inside a single `engine/pkg/pixel_foundry.wasm` written in MoonBit. JS only passes `.pxs` source, reads `describe` metadata, calls `setParams`, and reads framebuffers; it performs no DSL parsing or normal frame drawing (it only draws a visible error placeholder when loading fails).
 
-> For loading wasm on demand, rendering scenes, reading scratch memory, or running validation, see the [Usage Guide](USAGE.en.md). This document defines only the DSL syntax and raw exports.
+> This document is the single canonical `.pxs` syntax and semantics standard. For task-oriented installation, loading, parameterization, and rendering, see the [Usage Guide](USAGE.en.md); for raw WASM pointers and ABI details, see [Internal ABI](INTERNAL-ABI.md). The public npm package `pixel-foundry` exposes only `loadPixelFoundry`, `pf.version`, and `pf.dsl`; `.pxs` is the only public authoring and rendering DSL.
 
 Examples:
 - [`demo/scenes/2d_garden.pxs`](../demo/scenes/2d_garden.pxs) — 2D classic: parallax layers, pattern ground, sprite clips, frame events;
@@ -17,12 +17,18 @@ Examples:
 - [`demo/scenes/3d_gallery.pxs`](../demo/scenes/3d_gallery.pxs) — 3D pixel light corridor: colonnades, floating sliced artifacts, emissive lighting, an orbital camera, and light dust.
 - [`demo/scenes/assets/common.pxs`](../demo/scenes/assets/common.pxs) + [`demo/scenes/3d_library.pxs`](../demo/scenes/3d_library.pxs) — Cross-file asset library: `library common` declares shared assets, and `import common` drives two independent scenes.
 - [`demo/scenes/assets/leaf.pxs`](../demo/scenes/assets/leaf.pxs) + [`demo/scenes/3d_nested_library.pxs`](../demo/scenes/3d_nested_library.pxs) — Nested asset library: `leaf` imports `common`, and the scene imports only `leaf`.
-- [`demo/scenes/3d_material_matrix.pxs`](../demo/scenes/3d_material_matrix.pxs) — DSL migration of the native `showcase_studio`: metal/dielectric roughness sweeps, entity-level material overrides, clearcoat rings, and projected shadows.
-- [`demo/scenes/3d_solar.pxs`](../demo/scenes/3d_solar.pxs) — DSL migration of the native `showcase_solar`: inclined orbits of eight planets, the Sun, the Moon, Saturn's rings, and particle dust.
-- [`demo/scenes/3d_atmosphere.pxs`](../demo/scenes/3d_atmosphere.pxs) — DSL migration of the native `showcase_atmosphere`: a sea of clouds with floating islands, trees, sunset halos, and waterfall particles.
-- [`demo/scenes/3d_city.pxs`](../demo/scenes/3d_city.pxs) — DSL migration of the native `showcase_city`: a twilight harbor, a terraced mountain town, a lighthouse, tour boats, floating islands, and waterfall/firefly/lantern particles.
-- [`demo/scenes/3d_rotunda.pxs`](../demo/scenes/3d_rotunda.pxs) — DSL migration of the native `showcase_gallery`: a dark colonnaded rotunda, glowing window tracery, perspective floor cracks, polished plinths, floating glass spheres, and three orbiting emissive lantern spheres.
+- [`demo/scenes/3d_material_matrix.pxs`](../demo/scenes/3d_material_matrix.pxs) — DSL gallery example migrated from native `showcase_studio`: metal/dielectric roughness sweeps, entity-level material overrides, clearcoat rings, and projected shadows; not a pixel-exact native replacement.
+- [`demo/scenes/3d_solar.pxs`](../demo/scenes/3d_solar.pxs) — DSL gallery example migrated from native `showcase_solar`: inclined orbits of eight planets, the Sun, the Moon, Saturn's rings, and particle dust; not a pixel-exact native replacement.
+- [`demo/scenes/3d_atmosphere.pxs`](../demo/scenes/3d_atmosphere.pxs) — DSL gallery example migrated from native `showcase_atmosphere`: a sea of clouds with floating islands, trees, sunset halos, and waterfall particles; not a pixel-exact native replacement.
+- [`demo/scenes/3d_city.pxs`](../demo/scenes/3d_city.pxs) — DSL gallery example migrated from native `showcase_city`: a twilight harbor, a terraced mountain town, a lighthouse, tour boats, floating islands, and waterfall/firefly/lantern particles; not a pixel-exact native replacement.
+- [`demo/scenes/3d_rotunda.pxs`](../demo/scenes/3d_rotunda.pxs) — DSL gallery example migrated from native `showcase_gallery`: a dark colonnaded rotunda, glowing window tracery, perspective floor cracks, polished plinths, floating glass spheres, and three orbiting emissive lantern spheres; not a pixel-exact native replacement.
+- [`demo/scenes/showcase_native.pxs`](../demo/scenes/showcase_native.pxs) — native Showcase card family: the closed `showcase_studio/gallery/orrery/physics/atmosphere/solar/city` operations preserve frozen native pixels, and the blackhole scene reuses the existing `blackhole` operation.
 - [`demo/scenes/indexed_profile.pxs`](../demo/scenes/indexed_profile.pxs) — Indexed output example: the same composition uses the `legacy`, `indexed_dither` (16 colors), `indexed` (32 colors), and `rgb565` profiles to demonstrate named ramps, palette scope, and the final color budget. `indexed16_profile` / `indexed32_profile` are scene names, not profile tokens.
+- [`demo/scenes/labs.pxs`](../demo/scenes/labs.pxs) — 22 Labs scenes, all driven by closed-set `generator` operations;
+- [`demo/scenes/3d_blackhole.pxs`](../demo/scenes/3d_blackhole.pxs) — a full-screen gravitational-lensing sample using `generator blackhole`;
+- [`demo/scenes/art_sand_ruins.pxs`](../demo/scenes/art_sand_ruins.pxs) — 16/32/64-color keyframes, animation, and static previews composed from a closed typed `art` asset and ordinary 2D `entity art=...` declarations;
+- [`demo/scenes/creature_foundry.pxs`](../demo/scenes/creature_foundry.pxs) — stage, pipeline, action, and pure-function effect views from `generator creature_lab`;
+- [`demo/scenes/vfx_foundry.pxs`](../demo/scenes/vfx_foundry.pxs) — gallery and inspector views from `generator vfx_gallery` / `generator vfx_inspector`.
 
 ## 1. Lexical Basics
 
@@ -48,7 +54,7 @@ palette sweetie16 {
 - Each entry is `color-key color-literal`; multiple pairs may appear on one line.
 - Sprite character art uses palette keys (usually single-character keys such as `k`, `w`, and `r`); color references such as `color=` for scenes/materials/backgrounds are resolved globally by default using the declaration order of **all palettes**, with the first match taking effect.
 - A sprite may also specify `palette=<name>`, in which case lookup first searches the specified palette and then falls back to the global table.
-- When a scene explicitly sets `palette=<name>`, direct scene colors used by backdrops, particles, effect tints, entities, and default outlines are resolved only from the selected palette; a missing key is an error. Sprites/models are still compiled according to their own asset rules and are not automatically recolored by the scene palette.
+- When a scene explicitly sets `palette=<name>`, direct scene colors used by backdrops, particles, effect tints, entities, and default outlines are resolved only from the selected palette; a missing key is an error. Sprites/models are still compiled according to their own asset rules and are not automatically recolored by the scene palette. A scene containing an `art` entity is the exception: Art supplies the active indexed palette itself, so the scene header must not also set `palette=`.
 - Palettes may define named ramps for gradients or subsequent material color bands:
 
 ```text
@@ -59,6 +65,54 @@ palette journey {
 ```
 
 A `ramp` requires at least two stops and may reference only color keys from the same palette. The older `ramp #rrggbb` syntax is still parsed as an ordinary color key.
+
+### 2.1 Compositional Indexed Art Assets `art`
+
+`art` is a top-level typed asset that composes seven closed stages—`field` /
+`material` / `palette` / `ramp` / `animation` / `dither` / `output`—into a reusable
+resource. It is not a generator and does not call raw `pf_art_*`. All seven stage
+fields are required exactly once; unknown fields, duplicate fields, and unknown
+typed values produce `line:col` diagnostics at load time. Field values are not
+arbitrary expressions.
+
+```text
+art sand_ruins {
+  field = sand_ruins
+  material = sand_ruins
+  palette = sand_ruins
+  ramp = sand_ruins
+  animation = traveler
+  dither = light_bayer4
+  output = indexed
+}
+
+scene art_hero_16 256x224 space=2d profile=indexed color_budget=16 quantization=palette {
+  params {
+    number variant = 14 min=0 max=15 step=1
+    number seed = 1337 min=0 max=9999 step=1
+  }
+  entity hero art=sand_ruins at=(0,0) size=(256,224) profile=16 variant=variant seed=seed
+}
+```
+
+The current `sand_ruins` composition uses these stage bindings:
+
+| Stage field | Typed value | Purpose |
+|---|---|---|
+| `field` | `sand_ruins` | Procedural site geometry |
+| `material` | `sand_ruins` | Material, lighting, and depth recipe |
+| `palette` | `sand_ruins` | Active indexed palette identity |
+| `ramp` | `sand_ruins` | Named color ramp |
+| `animation` | `traveler` | Deterministic walking / scarf / sand-dust / bird animation |
+| `dither` | `light_bayer4` | Deterministic Bayer4 dithering |
+| `output` | `indexed` | Exact indexed frame output |
+
+- The entity form is `entity <name> art=<asset> at=(x,y) size=(w,h) profile=16|32|64 variant=<0..15> seed=<int>`. Art entities are 2D-only and cannot also reference `model` / `sprite` / `clip` / `rig`; ordinary 2D `flip_x` is available, and both `size` dimensions are 1..2048.
+- The entity `profile` is a 16/32/64-color palette tier, not a scene-header output profile token. `variant` selects the palette A/B, ramp 4/8, dither, and animation combination; `seed` is an explicit deterministic input.
+- `output=indexed` requires scene `quantization=palette` or `quantization=palette_bayer4` and produces a final `IndexedSurface`: `pf.dsl.pixels(handle)` still returns compatible RGBA, `indices(handle)` returns packed 4/8bpp indices, `palette(handle)` / `paletteCount(handle)` return the active palette, and `uniqueColors(handle)` returns the final unique RGBA count. One to sixteen colors use 4bpp; 17..256 use 8bpp. Every opaque pixel must belong to the active palette and stay within the scene `color_budget`.
+- An indexed scene containing an Art entity may omit the header's `palette=` because Art supplies the active palette. An explicit `palette=` combined with Art is rejected.
+- Multiple Art entities in one scene must share the active palette identity: the same profile tier and palette-B bit. A static mismatch is a compile error; a dynamic mismatch caused by parameters is a render error. The `ramp` / `dither` / `animation` bits do not affect palette identity.
+- `generator indexed_art` has been removed. Raw `pf_art_*` remains an internal regression / benchmark oracle, not a public authoring or demo implementation path; public `pf.dsl` is unchanged.
 
 ## 3. Sprites `sprite`
 
@@ -205,10 +259,30 @@ scene harbor 320x180 space=2.5d {
 
 - Header: `scene <name> <W>x<H> space=2d|2.5d|3d { ... }` (dimensions may also be written as two integers).
 - Optional art-output fields: `profile=legacy|indexed|indexed_dither|rgb565`, `palette=<name>`, `color_budget=1..256`, `quantization=none|palette|palette_bayer4|rgb(r,g,b)`. The default is `legacy + none`, preserving the previous RGBA behavior and golden hash unchanged.
-- A single `.pxs` source file may contain **multiple `scene` blocks** (at least one); top-level `palette / sprite / model / rig / clip / material` assets are shared and reused across all scenes. `pf_dsl_load` loads scene 0 by default, `pf_dsl_load_at(len, scene_index, w, h)` loads any scene by 0-based index, and `pf_dsl_scene_count(len)` returns the number of scenes.
+- A single `.pxs` source file may contain **multiple `scene` blocks** (at least one); top-level `palette / art / sprite / model / rig / clip / material` assets are shared and reused across all scenes. `pf.dsl.load` loads scene 0 by default, `pf.dsl.load(source, { sceneIndex })` loads any scene by 0-based index, and `pf.dsl.sceneCount(source)` returns the number of scenes.
 - Scene statements are separated by newlines; their order is the drawing order (`backdrop`/`layer` are drawn first, followed by entities according to the spatial mode).
 
-### 7.1 Cameras `camera`
+### 7.1 Scene Parameters and UI Metadata `params`
+
+```text
+scene demo 320x180 space=2d {
+  params {
+    number mass = 1.0 min=0.4 max=1.8 step=0.05
+    enum mode = calm values=(calm,storm)
+    bool enabled = true
+  }
+}
+```
+
+- Each scene may contain at most one `params` block; each parameter declaration occupies its own line. Parameter names are unique within the scene and may not use the reserved names `t`, `tick`, or `pi`.
+- `number <name> = <default> [min=<n>] [max=<n>] [step=<n>]`: the default may be a numeric literal, a quoted expression, or a **previously declared** parameter name/expression. `min`, `max`, and `step` must be finite, `min <= max`, and `step > 0`; the default must be in range. `step` is a UI increment hint; `setParams` does not snap or round values.
+- `enum <name> = <member> values=(v0,v1,...)`: at least one member, no duplicate members, and the default member must be present.
+- `bool <name> = true|false`: both the default and JavaScript updates use booleans.
+- Parameters may be referenced by name in scene expressions. Numeric parameters participate directly in arithmetic; enum and boolean values map to option index and `1/0` in numeric expressions. Built-in `t`, `tick`, and `pi` keep their existing semantics.
+- `pf.dsl.describe(handle)` returns the compiled scene name, scene size, and typed descriptors in declaration order: `number` includes `defaultValue/min/max/step`, `enum` includes `defaultValue/values`, and `bool` includes a boolean `defaultValue`. Hosts use this metadata to build sliders, selects, and checkboxes; they must not parse `.pxs` themselves.
+- `pf.dsl.setParams(handle, values)` updates values by name and commits atomically after the whole batch passes unknown-name, type, enum-member, and numeric-range validation. JavaScript enum values are member strings, booleans are `true/false`, and numbers must be finite. A failed update throws and leaves committed parameters unchanged.
+
+### 7.2 Cameras `camera`
 
 ```text
 camera orbit origin=160,112 yaw="0.12+0.38*sin(t*0.34)" elevation="0.72+0.025*sin(t*0.47)" zoom=1 target=0,4
@@ -221,7 +295,7 @@ camera oblique origin=160,112 elevation=0.62 zoom=1 target=0,0
 - Projection: `x = origin_x + rx*zoom`, `y = origin_y + ry*elevation*zoom - wz` (`rx/ry` are the world x/y values after translation by `target` and rotation by `yaw`). The primary painter-depth key is `ry` (the world y component toward the viewer); ties are broken secondarily by world `z` (larger `z` is drawn later/on top).
 - **`2d` scenes ignore the camera**: entity `x/y` coordinates are screen pixels. `2.5d` / `3d` scenes project the entire world through the camera.
 
-### 7.2 Lighting `light`
+### 7.3 Lighting `light`
 
 ```text
 light dir=(-0.42,-0.25,0.85) ambient=0.42
@@ -231,7 +305,7 @@ light dir=(-0.42,-0.25,0.85) ambient=0.42
 - `Stage` normalizes the light direction during construction (a zero vector falls back to `(0,0,1)`); lighting, transmission, and shadow offsets depend only on the normalized direction, so uniformly scaling `dir` does not change pixel output.
 - Applied to sliced entities with `lit=true`: normals are Lambert-lit after being rotated by yaw, combined with `StackMaterial` specular / rim / bands and emissive lighting.
 
-### 7.3 Background Operations `backdrop`
+### 7.4 Background Operations `backdrop`
 
 Each `backdrop <op> key=...` is drawn to the framebuffer in source order; all coordinate/dimension/phase parameters may be numeric values or quoted expressions (using `t` / `tick`).
 
@@ -254,7 +328,7 @@ Each `backdrop <op> key=...` is drawn to the framebuffer in source order; all co
 
 Colors may reference palette keys or `#rrggbb`. `alpha` is 0..255.
 
-### 7.4 Parallax Layers `layer`
+### 7.5 Parallax Layers `layer`
 
 ```text
 layer far parallax=0.3 {
@@ -265,7 +339,7 @@ layer far parallax=0.3 {
 - `layer <name> parallax=<number> { backdrop ... }`: the time variable for all `backdrop` operations inside the layer is scaled to `t * parallax`, so expressions/scrolling/twinkling change with the parallax speed; static operations are unaffected.
 - Layers are drawn at their position in the source; `backdrop` and `layer` share the same ordered drawing queue.
 
-### 7.5 Entities `entity`
+### 7.6 Entities `entity`
 
 ```text
 entity plinth model=plinth at=(0,4,0) scale=2 spacing=1 sort_bias=-10000 shadow=0 outline=false
@@ -275,7 +349,8 @@ entity hero clip=hero_walk at=(14,14,0) scale=3 shadow=7 lit=false
 
 Fields:
 
-- References: `model=<name>` (sliced model), `sprite=<name>` (single-frame billboard), `clip=<name>` (sprite clip → billboard animation, or model clip → sliced frame animation), `rig=<name>` (hierarchical sliced body, 2.5D/3D).
+- References: `model=<name>` (sliced model), `sprite=<name>` (single-frame billboard), `clip=<name>` (sprite clip → billboard animation, or model clip → sliced frame animation), `rig=<name>` (hierarchical sliced body, 2.5D/3D), `art=<name>` (compositional Indexed Art, 2D-only and mutually exclusive with the other references).
+- Art rectangle: `size=(w,h)` sets the 2D output dimensions; `profile=16|32|64` selects the palette tier, while `variant` and `seed` are deterministic inputs. See [§2.1](#21-compositional-indexed-art-assets-art) for the full contract.
 - Coordinates: `at=(x,y[,z])`, `at=(x=..., y=..., z=...)`, or separate `x= y= z=`; all accept expressions/numbers.
 - Transforms: `yaw= pitch= roll= sway_x= sway_phase=` (expressions); `pitch/roll` apply only to sliced models (tilting each slice), while billboards sway horizontally using `sway_x*sin(sway_phase)*scale`.
 - Scaling: `scale=` (an expression, rounded to an integer ≥1), `spacing=` (slice-by-slice layer elevation; ignored in 2D).
@@ -285,11 +360,11 @@ Fields:
 - 2D only: `flip_x=true|false`; 2D `x,y` are the sprite's top-left screen coordinates; `lit/shadow/pitch` are not used.
 
 Spatial modes:
-- **`space=2d`**: entities must be `sprite` or sprite `clip` assets; they are drawn in declaration order in screen space; `outline` uses a 1px outer outline with compositing.
+- **`space=2d`**: entities must be `art`, `sprite`, or sprite `clip` assets; they are drawn in declaration order in screen space; `outline` uses a 1px outer outline with compositing.
 - **`space=2.5d`**: an oblique/top-down/iso `Stage`: sliced models and billboard sprites share world coordinates, painter-depth sorting, and projected shadows; a billboard's bottom center sits at its projected ground point, with its pixels facing the screen.
 - **`space=3d`**: the same `Stage`, typically combined with a `camera orbit` turntable + `StackMaterial` lighting.
 
-### 7.6 Timeline Events `track`
+### 7.7 Timeline Events `track`
 
 ```text
 track hero events { 0 "WALK" 1 1 "STEP" 2 }
@@ -299,7 +374,7 @@ track hero events { 0 "WALK" 1 1 "STEP" 2 }
 - Events are evaluated **statelessly**: at any time `time`, `frame_at(time, durations, loop_mode)` first determines the entity's current frame, then the events on that frame are activated; the `event_text` background operation draws the current active event name (when there are multiple tracks, the last one takes effect).
 - Engine-level stateful event queues/callbacks are still provided by `Timeline` / `AnimTrack` in `timeline.mbt`; the `.pxs` v0 `track` is a declarative frame-event view that supports random access by time.
 
-### 7.7 Expressions
+### 7.8 Expressions
 
 Parameters that need dynamic values in entities/cameras/backgrounds may be written as quoted expression strings or directly as numeric values:
 
@@ -311,7 +386,7 @@ Parameters that need dynamic values in entities/cameras/backgrounds may be writt
 
 Examples: `"0.12 + 0.38 * sin(t * 0.34)"`, `"146 + 42 * sin(t * 0.8)"`, `"107 - abs(sin(t * 3.0)) * 11"`.
 
-### 7.8 Physics `physics` Blocks
+### 7.9 Physics `physics` Blocks
 
 ```text
 physics {
@@ -329,13 +404,10 @@ physics {
   - The initial sphere center is the value of that entity's `at=(x,y,z)` expression at `t=0`; the initial velocity is evaluated at compile time.
   - `radius` is the collision radius in world units (must be > 0), and `restitution` is the bounce coefficient in 0..1 (values outside this range are clamped).
   - Equal-mass 3D spheres: gravity, elastic collisions with all six boundary faces, sphere-sphere separation, and normal impulses (`PhysicsWorld`).
-- Fixed timestep `dt = 1/60s`; physical state is independent for each loaded scene handle:
-  - The first render pre-rolls 120 ticks (2 seconds), so motion is present in the first frame;
-  - Subsequent `pf_dsl_render(handle, time_ms)` calls advance fixed steps according to elapsed time, up to 8 steps per call (elapsed-time cap 0.1s);
-  - Rendering repeatedly at the same time does not advance physics; results are deterministic when renders are called in chronological absolute-time order.
+- Fixed timestep `dt = 1/60s`; physical state is independent for each loaded scene handle. Physics replays fixed steps from the initial state at the requested absolute time; rewind resets and replays rather than retaining old state, so the same absolute time and parameters produce a deterministic result.
 - A physics entity's position in the `Stage` is written every frame as `(ball.x, ball.y, ball.z - radius*0.85)`; the entity's `yaw/pitch/roll/scale/spacing/sway/shadow/lit/material` are still evaluated normally from expressions; the entity's `x/y/z` expressions are used only to determine the initial sphere center.
 
-### 7.9 Particle `particle` Blocks
+### 7.10 Particle `particle` Blocks
 
 ```text
 particle fireflies {
@@ -367,7 +439,7 @@ particle fireflies {
   - `layer=front|back` (default `front`): the `back` layer is drawn before entities (and can be occluded by them), while the `front` layer is drawn after entities.
 - Position formula: `pos = origin + spawn_jitter + (velocity + spread_jitter)*age + 0.5*gravity*age²`.
 
-### 7.10 Screen Post-Processing `effect` Blocks
+### 7.11 Screen Post-Processing `effect` Blocks
 
 ```text
 effect {
@@ -385,7 +457,7 @@ effect {
   - `tint=<color>` + `tint_alpha=<0..255>`: blends the full screen toward the specified color;
 - The original pixel alpha is preserved; pixels with `alpha=0` are skipped.
 
-### 7.11 Indexed Output Profiles
+### 7.12 Indexed Output Profiles
 
 ```text
 scene keyframe 256x224 space=2.5d
@@ -400,12 +472,12 @@ scene keyframe 256x224 space=2.5d
 - `rgb565`: quantizes each channel to 5/6/5 bits, suitable as a retro true-color output path.
 - `color_budget` is the maximum number of unique RGB values among final non-transparent pixels; an `indexed` palette's unique color count may not exceed this value.
 - Quantization occurs strictly after `effect`, so tint, vignette, and scanline effects are also subject to the final color budget.
-- After quantization, `pf_dsl_pixels()` still returns a compatible RGBA view; `pf_dsl_indices()` returns packed 4/8bpp indices, `pf_dsl_palette()` / `pf_dsl_palette_count()` return the active palette, and `pf_dsl_unique_colors()` returns the final unique RGBA count.
-- Indexed queries for legacy scenes or invalid handles return empty/0.
+- After quantization, `pf.dsl.pixels(handle)` still returns a compatible RGBA view; `pf.dsl.indices(handle)` returns packed 4/8bpp indices, `pf.dsl.palette(handle)` / `pf.dsl.paletteCount(handle)` return the active palette, and `pf.dsl.uniqueColors(handle)` returns the final unique RGBA count. `indices` uses 4bpp for 1..16 active colors and 8bpp for 17..256.
+- `legacy` has no indexed output: `paletteCount` / `uniqueColors` return 0 and `palette` is empty; do not treat `indices` as legacy framebuffer data. Every getter returns a borrowed view, so reacquire it after the next render or WASM memory growth.
 
-### 7.12 Cross-File Asset Libraries `library` / `import`
+### 7.13 Cross-File Asset Libraries `library` / `import`
 
-A library file begins with `library <name>` and contains only top-level `palette / sprite / material / model / rig / clip` declarations, with no `scene`:
+A library file begins with `library <name>` and contains only top-level `palette / art / sprite / material / model / rig / clip` declarations, with no `scene`:
 
 ```text
 // assets/common.pxs
@@ -430,9 +502,9 @@ scene demo 160x120 space=3d {
 }
 ```
 
-- The host first compiles a library with `pf_dsl_library_load(len)`, yielding a handle in 1..32; it then compiles the scene with `pf_dsl_load_with_library` / `pf_dsl_load_at_with_library`.
+- The host first compiles a library with `pf.dsl.loadLibrary(source)`, yielding a handle in 1..32; it then compiles the scene with `pf.dsl.load(source, { library })` or `pf.dsl.load(source, { libraries, sceneIndex })`. Dependencies must be loaded first; `pf.dsl.loadLibrary(source, { libraries })` injects already-loaded nested dependencies.
 - The `import` name must exactly match the library handle's `library <name>`; a missing library or name mismatch produces a `line:col` diagnostic.
-- Library assets are copied by reference into the current Compiler during scene compilation; the scene may continue to declare local assets. Imported and local assets share a namespace, and duplicate names are an error.
+- Library assets are copied by reference into the current Compiler during scene compilation; the scene may continue to declare local assets. Imported and local assets share a namespace, and duplicate names are an error. `art` assets participate in library snapshots and imports with document-wide name/origin validation and diamond-dependency deduplication by asset identity.
 - Nested imports are supported: dependency libraries must already be loaded, and compiling a new library flattens its dependencies into its own snapshot. Cycles and forward references are excluded by load order; self-import is an error.
 
 ```text
@@ -445,7 +517,7 @@ model bloom {
 }
 ```
 
-High-level facade calls (using a `pf` already initialized via `loadPixelFoundry()`):
+Public API calls (using a `pf` already initialized via `loadPixelFoundry()`):
 
 ```js
 const common = pf.dsl.loadLibrary(commonSource);
@@ -453,10 +525,68 @@ const leaf = pf.dsl.loadLibrary(leafSource, { libraries: [common] });
 const scene = pf.dsl.load(sceneSource, { libraries: [leaf] });
 ```
 
+### 7.14 Closed Generators `generator`
+
+`generator` is the scene-level full-screen generation entry point. Operation names, field names, and field types form a closed set; unknown operations, unknown fields, missing required fields, and type mismatches produce `line:col` diagnostics at load time. Field values are typed literals or scene-parameter references, not arbitrary expressions.
+
+```text
+scene blackhole 320x180 space=2d {
+  params {
+    number mass = 1.0 min=0.4 max=1.8 step=0.05
+    number spin = 0.6 min=-1 max=1 step=0.05
+    number seed = 17 min=0 max=9999 step=1
+  }
+  generator blackhole {
+    mass = mass
+    spin = spin
+    seed = seed
+  }
+}
+```
+
+Operations and fields in the current contract:
+
+| File / family | Operation | Fields |
+|---|---|---|
+| `demo/scenes/labs.pxs` | `turntable`, `slice_lab`, `sprite_tokens`, `four_view_forge`, `rig_lab`, `palette_blend`, `pattern_lab`, `snapshot_lab`, `timeline_lab`, `math_graphics`, `field_kit`, `warp_graph`, `curve_core`, `sdf_atlas`, `slice_pbr`, `transmittance`, `fourier_contour`, `grammar_turtle`, `grid_laplacian`, `projective_geometry`, `fractal_flames`, `pixel_hq` | All take `seed: number` and `speed: number` |
+| `demo/scenes/showcase_native.pxs` | `showcase_studio`, `showcase_gallery`, `showcase_orrery`, `showcase_physics`, `showcase_atmosphere`, `showcase_solar`, `showcase_city` | All take `speed: number` and `phase: number` |
+| `demo/scenes/3d_blackhole.pxs`; reused by the Showcase blackhole scene | `blackhole` | `mass: number`, `spin: number`, `seed: number` |
+| `demo/scenes/creature_foundry.pxs` | `creature_lab` | `view`, `creature`, `clip`, `action`, `effect`, `yaw`, `style`, `tones`, `status`, `status_intensity`, `seed`, with fields selected by `view` |
+| `demo/scenes/vfx_foundry.pxs` | `vfx_gallery` | `category`, `page`, `selected`, `seed`, `clarity` |
+| `demo/scenes/vfx_foundry.pxs` | `vfx_inspector` | `effect`, `seed` |
+
+The `showcase_*` operations are the closed path used by the native Showcase card family to preserve frozen native pixels; `speed` scales time and `phase` adds a time offset. `3d_material_matrix/3d_solar/3d_atmosphere/3d_city/3d_rotunda.pxs` remain DSL gallery examples, not pixel-exact native replacements. The Showcase blackhole scene reuses `blackhole`; there is no `showcase_blackhole` operation.
+
+`art_sand_ruins.pxs` no longer uses a generator; Indexed Art is composed from the typed `art` asset and ordinary 2D entities in [§2.1](#21-compositional-indexed-art-assets-art). `generator indexed_art` has been removed.
+
+`creature_lab` field contract:
+
+- `view = stage|pipeline|motion|palette|action|effect`.
+- `creature = traveler|fox|bird|koi|beetle|sapling|serpent|mirehopper|veilwing|gatekeeper`.
+- `clip = idle|walk`; `action = strike|pounce|dive|dash|charge|seed_shot|serpent_strike|croak|wing_slash|ground_slam`; `effect = hit_spark|sword_slash|shield_block|frost_nova|lightning|fire_pillar`.
+- `yaw` is an angle; `style` is 0..7; `tones` is 2..5; `status` is 0..4; `status_intensity` is 0..1; `seed` is an integer.
+- `stage` / `pipeline` use `creature/clip/yaw/style/tones`; `motion` uses `creature/style/tones`; `palette` uses `creature`; `action` uses `creature/action/yaw/style/tones/status/status_intensity`; `effect` uses `effect/seed`. Fields that do not apply must be omitted.
+
+`vfx_gallery.category` accepts `critters/fire/water/weather/ice/lightning/arcane/holy/shadow/nature/scifi/ui/transitions/moves/melee/impacts/projectiles/status/spawn/pickups/all`; `page` is a 0-based page number, `selected` and `vfx_inspector.effect` are effect ids in 0..243, `seed` is an integer, and `clarity` is `0` (reference 1×) or `1` (enlarged 2×). Clarity changes only the VFX gallery layout and VFX display mode, not the style of other native capability samples.
+
+These generators are the full-screen integration path for Labs, native Showcase, Creature, and VFX. Indexed Art now uses typed `art` assets and Stage entity dispatch; typed `creature/vfx` asset declarations remain planned.
+
+### 7.15 Time, Seed, and Determinism
+
+- `pf.dsl.render(handle, timeMs)` accepts absolute milliseconds; expressions use `t = timeMs / 1000` and `tick = floor(t * 60)`. The renderer does not read the wall clock.
+- Determinism is family-specific; do not assume every generator is a pure absolute-time function. For the same scene, parameters, and seed, the same sequence of render calls produces the same result. Parameter changes take effect only through `setParams`; seed is an explicit input, not hidden random state.
+- `particle`, background weather, expression animation, and VFX/Creature pure-function frames are random-access by absolute time; the same seed and time reproduce the same result. The host advances `timeMs` when animation is desired.
+- DSL `physics` replays absolute time from the initial state in fixed 1/60s steps. Rewind replays those fixed steps rather than retaining old physical state, so determinism follows from absolute time and parameters.
+- Labs `timeline` intentionally preserves native sequential-state semantics: forward delta is clamped to 0.05s, and rewind resets state. Native Showcase and Labs timing semantics follow their respective native paths.
+- Labs and the seven `showcase_*` operations use `speed` to scale generator time; those operations use `phase` to add a time offset. The demo controller may configure per-scene `fps` / `quantize`, but quantization controls when a redraw occurs, not the absolute `timeMs` received by WASM.
+
 ## 8. Error Diagnostics and Limits
 
 - Syntax/validation errors include `line:col: message` (1-based); when loading fails, the wasm error buffer contains the diagnostic text.
 - The compiler aggregates independent duplicate-declaration, import-name, and duplicate-entity errors, with one diagnostic per line; lexing/parsing remains fail-first.
+- Parameter validation: duplicate `params` blocks and parameter names, reserved names, non-finite numbers, `min > max`, non-positive `step`, empty/duplicate enums, enum defaults outside the list, and unknown parameter references are errors. `setParams` validates a complete batch before committing it.
+- Generator validation: operations and fields must belong to the closed sets above; field types, enum members, numeric ranges, and `view` combinations must be valid. Do not parse generator fields in JavaScript with string concatenation or regular expressions.
+- `.pxs` parsing, validation, compilation, expression evaluation, and normal rendering all happen inside MoonBit/wasm; JavaScript only passes source, reads `describe` metadata, calls `setParams`, and reads framebuffers.
 - Optional CLI preflight: `node engine/scripts/preflight.mjs --all` recursively loads library dependencies, then compiles, renders, and destroys handles for each scene in every `demo/scenes/**/*.pxs` file (including `library`/`import` declarations with indentation or trailing comments). It reports file, scene, and library counts; file paths may also be supplied.
 - Limits: 65536 bytes in the buffer for a single source file; at most 32 loaded scene handles and 32 asset-library handles at once; expressions have a full-AST depth limit of 128 levels (including unary/left-associative binary chains); slices/carve and built-in shapes share a 256×256×64 allocation budget; rain `step` visits only visible rows; weather `count=0` disables the effect; a source file may contain multiple `scene` blocks (each with independent dimensions/space/camera/entities/physical state, sharing top-level assets); resolution is 1..2048; only the declarative statements described above are supported (no user functions/conditionals/loops; cross-file assets are explicitly loaded via `library/import`).
 - Allocation safety: the compiler tracks a cumulative accounting cap of 256 MiB, with a 128 MiB peak cap for generating a single asset/scene; resident accounting for loaded scenes and asset libraries is capped at 256 MiB in total and is returned when handles are destroyed. The parse cache holds at most 16 entries / 2 MiB and may cache successful or failed results, but only immutable ASTs are reused; scenes, Stages, cameras, physics worlds, and framebuffers are always recreated.
@@ -465,99 +595,18 @@ const scene = pf.dsl.load(sceneSource, { libraries: [leaf] });
 - Top-level asset names and scene entity names must be unique; duplicate declarations produce a `line:col` diagnostic.
 - Expressions depend only on `t` / `tick`, with no hidden clock; repeated renders at the same time produce identical results.
 
-## 9. WASM Exports and Calling Order
+## 9. Public API and Internal ABI Boundary
 
-The final engine artifact is a single self-contained `engine/pkg/pixel_foundry.wasm` (zero imports, exporting `memory`):
+The public npm package `pixel-foundry` exports only `loadPixelFoundry` (also available as a default import). The loaded object contains only `pf.version` and `pf.dsl`:
 
-| Export | Description |
-|---|---|
-| `pf_dsl_buffer() -> i32` | Pointer to the 65536-byte UTF-8 source input buffer |
-| `pf_dsl_buffer_cap() -> i32` | Input buffer capacity |
-| `pf_dsl_load(len, width, height) -> i32` | Parses/compiles **scene 0** from the `.pxs` in the input buffer; `width/height` > 0 override the scene dimensions; returns a handle in 1..32 on success, or 0 and writes the error buffer on failure |
-| `pf_dsl_load_at(len, scene_index, width, height) -> i32` | Compiles and loads a multi-scene source by 0-based `scene_index`; returns 0 and writes the error buffer if the scene index is out of range or parsing fails |
-| `pf_dsl_library_load(len) -> i32` | Compiles the current input as a `library <name>` asset library and returns a handle in 1..32; automatically uses already loaded libraries to resolve nested imports |
-| `pf_dsl_library_scratch() -> i32` | Pointer to the scratch array of up to 32 library handles |
-| `pf_dsl_library_load_with_libraries(len, count) -> i32` | Compiles an asset library using the dependency handles in scratch |
-| `pf_dsl_library_destroy(handle) -> i32` | Releases an asset-library handle |
-| `pf_dsl_load_with_library(len, library_handle, width, height) -> i32` | Compiles scene 0 and injects the specified asset library; the source must contain `import <library-name>` |
-| `pf_dsl_load_at_with_library(len, library_handle, scene_index, width, height) -> i32` | Compiles a multi-scene source by index and injects the specified asset library |
-| `pf_dsl_load_with_libraries(len, count, scene_index, width, height) -> i32` | Compiles a scene using multiple library handles from scratch |
-| `pf_dsl_scene_count(len) -> i32` | Parses the `.pxs` source in the current input buffer and returns the number of `scene` blocks (returns 0 and writes the error buffer on failure or when there are no scenes) |
-| `pf_dsl_render(handle, time_ms) -> i32` | Renders at absolute time `time_ms` (milliseconds); returns 1 on success |
-| `pf_dsl_pixels(handle) -> i32` | Returns the scene's RGBA framebuffer pointer (`0xAABBGGRR` pixels, memory byte order `[R,G,B,A]`) |
-| `pf_dsl_indices(handle) -> i32` | Packed 4/8bpp index pointer for an indexed scene; returns empty for legacy |
-| `pf_dsl_palette(handle) -> i32` | Active palette RGBA pointer for an indexed scene |
-| `pf_dsl_palette_count(handle) -> i32` | Active palette color count; returns 0 for legacy |
-| `pf_dsl_unique_colors(handle) -> i32` | Number of unique packed RGBA values in the final frame; returns 0 for legacy |
-| `pf_dsl_size(handle) / pf_dsl_height(handle)` | Framebuffer width/height |
-| `pf_dsl_destroy(handle) -> i32` | Releases the handle slot |
-| `pf_dsl_error_ptr() / pf_dsl_error_len()` | Byte buffer containing the diagnostic text from the most recent failed load |
+- `pf.dsl.loadLibrary(source, options?)` / `destroyLibrary(handle)`;
+- `pf.dsl.load(source, options?)` / `sceneCount(source)`;
+- `pf.dsl.describe(handle)` / `setParams(handle, values)`;
+- `pf.dsl.render(handle, timeMs)`;
+- `pf.dsl.pixels(handle)` / `indices(handle)` / `palette(handle)` / `paletteCount(handle)` / `uniqueColors(handle)`;
+- `pf.dsl.size(handle)` / `imageData(handle)`;
+- `pf.dsl.destroy(handle)` / `error()`.
 
-Indexed Art keyframe exports:
+`load` and `loadLibrary` return `0` on source-loading failure; call `error()` afterward for diagnostics. Handle semantics for `describe`, `setParams`, getters, and `destroy` are covered in the [Usage Guide](USAGE.en.md). The public package does not provide `pf.raw`, `pf.memory`, `pf.creature`, `pf.vfx`, or other facades.
 
-| Export | Description |
-|---|---|
-| `pf_art_render(profile, variant, time_ms) -> i32` | Generates/reuses a 256×224 keyframe; profile 0/1/2=16/32/64 colors; variant bit0=palette A/B, bit1=ramp4/8, bit2=dither off/on, bit3=animated; animated mode uses a 12fps quantized tick |
-| `pf_art_pixels() -> i32` | Current keyframe RGBA pointer |
-| `pf_art_indices() -> i32` | Current keyframe 8bpp index pointer |
-| `pf_art_palette() -> i32` | Palette pointer for the current profile |
-| `pf_art_size() / pf_art_height()` | Fixed at 256 / 224 |
-
-JS calling example (browser module; the page must include `<canvas id="output">` and be same-origin with `demo/`):
-
-```js
-import { loadPixelFoundry } from './engine/pkg/index.js';
-
-const pf = await loadPixelFoundry(); // 默认加载 engine/pkg/index.js 同目录的 pixel_foundry.wasm
-const raw = pf.raw;
-const ctx = document.querySelector('#output').getContext('2d');
-
-const src = new TextEncoder().encode(await (await fetch('./demo/scenes/3d_studio.pxs')).text());
-if (src.length > raw.pf_dsl_buffer_cap()) throw new Error('scene source exceeds the 64 KiB DSL buffer');
-new Uint8Array(pf.memory.buffer, raw.pf_dsl_buffer(), src.length).set(src);
-
-const handle = raw.pf_dsl_load(src.length, 0, 0);
-if (!handle) {
-  const ptr = raw.pf_dsl_error_ptr();
-  const len = raw.pf_dsl_error_len();
-  throw new Error(new TextDecoder().decode(new Uint8Array(pf.memory.buffer, ptr, len)));
-}
-
-try {
-  if (!raw.pf_dsl_render(handle, performance.now())) throw new Error('DSL render failed');
-  const w = raw.pf_dsl_size(handle), h = raw.pf_dsl_height(handle);
-  const rgba = new Uint8ClampedArray(pf.memory.buffer, raw.pf_dsl_pixels(handle), w * h * 4);
-  ctx.putImageData(new ImageData(rgba, w, h), 0, 0); // rgba 是借用视图；跨帧保存需 rgba.slice()
-} finally {
-  raw.pf_dsl_destroy(handle);
-}
-```
-
-Cross-file asset-library calls (using the `pf` / `raw` already initialized in the previous example; reacquire the buffer pointer before each write):
-
-```js
-const libSrc = new TextEncoder().encode(await (await fetch('./demo/scenes/assets/common.pxs')).text());
-if (libSrc.length > raw.pf_dsl_buffer_cap()) throw new Error('library source exceeds the 64 KiB DSL buffer');
-new Uint8Array(pf.memory.buffer, raw.pf_dsl_buffer(), libSrc.length).set(libSrc);
-const library = raw.pf_dsl_library_load(libSrc.length);
-if (!library) {
-  const ptr = raw.pf_dsl_error_ptr(), len = raw.pf_dsl_error_len();
-  throw new Error(new TextDecoder().decode(new Uint8Array(pf.memory.buffer, ptr, len)));
-}
-
-let handle = 0;
-try {
-  const sceneSrc = new TextEncoder().encode(await (await fetch('./demo/scenes/3d_library.pxs')).text());
-  if (sceneSrc.length > raw.pf_dsl_buffer_cap()) throw new Error('scene source exceeds the 64 KiB DSL buffer');
-  new Uint8Array(pf.memory.buffer, raw.pf_dsl_buffer(), sceneSrc.length).set(sceneSrc);
-  handle = raw.pf_dsl_load_at_with_library(sceneSrc.length, library, 0, 0);
-  if (!handle) {
-    const ptr = raw.pf_dsl_error_ptr(), len = raw.pf_dsl_error_len();
-    throw new Error(new TextDecoder().decode(new Uint8Array(pf.memory.buffer, ptr, len)));
-  }
-  if (!raw.pf_dsl_render(handle, performance.now())) throw new Error('DSL render failed');
-} finally {
-  if (handle) raw.pf_dsl_destroy(handle);
-  raw.pf_dsl_library_destroy(library);
-}
-```
+The separate internal package `pixel-foundry-wasm` provides raw WASM: `loadRawPixelFoundry()` returns `{ raw, memory }`. Raw export tables, pointer/memory ownership, and calling order belong to [Internal ABI](INTERNAL-ABI.md), not the public application API.

@@ -1,0 +1,93 @@
+scene creature_stage 320x160 space=2d {
+  params {
+    enum species = traveler values=(traveler,fox,bird,koi,beetle,sapling,serpent,mirehopper,veilwing,gatekeeper)
+    enum clip = walk values=(idle,walk)
+    number yaw = 45 min=-180 max=180 step=1
+    number style = 5 min=0 max=7 step=1
+    number tones = 5 min=2 max=5 step=1
+  }
+  generator creature_lab {
+    view = stage
+    creature = species
+    clip = clip
+    yaw = yaw
+    style = style
+    tones = tones
+  }
+}
+
+scene creature_pipeline 320x150 space=2d {
+  params {
+    enum species = traveler values=(traveler,fox,bird,koi,beetle,sapling,serpent,mirehopper,veilwing,gatekeeper)
+    enum clip = walk values=(idle,walk)
+    number yaw = 45 min=-180 max=180 step=1
+    number style = 5 min=0 max=7 step=1
+    number tones = 5 min=2 max=5 step=1
+  }
+  generator creature_lab {
+    view = pipeline
+    creature = species
+    clip = clip
+    yaw = yaw
+    style = style
+    tones = tones
+  }
+}
+
+scene creature_motion 320x144 space=2d {
+  params {
+    enum species = traveler values=(traveler,fox,bird,koi,beetle,sapling,serpent,mirehopper,veilwing,gatekeeper)
+    number style = 5 min=0 max=7 step=1
+    number tones = 5 min=2 max=5 step=1
+  }
+  generator creature_lab {
+    view = motion
+    creature = species
+    style = style
+    tones = tones
+  }
+}
+
+scene creature_palette 320x84 space=2d {
+  params {
+    enum species = traveler values=(traveler,fox,bird,koi,beetle,sapling,serpent,mirehopper,veilwing,gatekeeper)
+  }
+  generator creature_lab {
+    view = palette
+    creature = species
+  }
+}
+
+scene creature_action 320x170 space=2d {
+  params {
+    enum species = traveler values=(traveler,fox,bird,koi,beetle,sapling,serpent,mirehopper,veilwing,gatekeeper)
+    enum action = strike values=(strike,pounce,dive,dash,charge,seed_shot,serpent_strike,croak,wing_slash,ground_slam)
+    number yaw = 0 min=-180 max=180 step=1
+    number style = 5 min=0 max=7 step=1
+    number tones = 5 min=2 max=5 step=1
+    number status = 1 min=0 max=4 step=1
+    number status_intensity = 1 min=0 max=1 step=0.05
+  }
+  generator creature_lab {
+    view = action
+    creature = species
+    action = action
+    yaw = yaw
+    style = style
+    tones = tones
+    status = status
+    status_intensity = status_intensity
+  }
+}
+
+scene creature_effect 320x170 space=2d {
+  params {
+    enum effect = lightning values=(hit_spark,sword_slash,shield_block,frost_nova,lightning,fire_pillar)
+    number seed = 17 min=0 max=9999 step=1
+  }
+  generator creature_lab {
+    view = effect
+    effect = effect
+    seed = seed
+  }
+}

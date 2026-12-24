@@ -41,37 +41,5 @@ let g_math_bg : Surface = build_math_bg()
 
 ///|
 fn render_math(t : Double) -> Unit {
-  copy_surface(g_math_bg, g_math)
-  draw_parabola(g_math, 0.012, -1.4, 66.0, 4.0, 156.0, c_orange, 1)
-  draw_cardioid(g_math, 48.0, 52.0, 13.0, c_red, 1, t * 0.18)
-  draw_rose(g_math, 118.0, 52.0, 30.0, 5, c_cyan, 1, -t * 0.12)
-
-  let wobble = @math.sin(t * 0.9) * 8.0
-  let bezier = FixedArray::from_array([
-    168,
-    76,
-    196,
-    (24.0 + wobble).to_int(),
-    236,
-    (84.0 - wobble).to_int(),
-    282,
-    38,
-  ])
-  draw_bezier_aa(g_math, bezier, c_yellow, 1, 0.35)
-  let spline = FixedArray::from_array([
-    168, 82, 194, 30, 226, 78, 258, 28, 292, 72,
-  ])
-  draw_bspline(g_math, spline, c_lime, 1, 18)
-  let heart = FixedArray::make(24 * 2, 0)
-  for i in 0..<24 {
-    let theta = 6.283185307179586 * i.to_double() / 24.0
-    let x = 16.0 * @math.sin(theta) * @math.sin(theta) * @math.sin(theta)
-    let y = 13.0 * @math.cos(theta) -
-      5.0 * @math.cos(2.0 * theta) -
-      2.0 * @math.cos(3.0 * theta) -
-      @math.cos(4.0 * theta)
-    heart[i * 2] = round_int(226.0 + x * 1.1)
-    heart[i * 2 + 1] = round_int(56.0 - y * 1.1)
-  }
-  draw_fourier_contour(g_math, heart, 6, c_ice, 1)
+  labs_draw_math(g_math, LabParams::default(), t, g_lab_render_context)
 }

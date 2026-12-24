@@ -2,6 +2,31 @@
 const DSL_PHYS_DT : Double = 0.016666666666666666
 
 ///|
+fn dsl_physics_reset_world(ph : DslCompiledPhysics) -> Unit {
+  let world = PhysicsWorld::new(
+    ph.xmin,
+    ph.xmax,
+    ph.ymin,
+    ph.ymax,
+    ph.zmin,
+    ph.zmax,
+    ph.gravity,
+  )
+  for seed in ph.balls {
+    let ball = PhysBall::new(
+      seed.x,
+      seed.y,
+      seed.z,
+      seed.radius,
+      seed.restitution,
+    )
+    ball.set_velocity(seed.vx, seed.vy, seed.vz)
+    ignore(world.add(ball))
+  }
+  ph.world = world
+}
+
+///|
 /// Advance the optional fixed-step physics world in a compiled scene. The first
 /// render pre-rolls 2 seconds (120 ticks) so the first visible frame is lively;
 /// subsequent calls consume wall-clock delta in fixed 1/60s steps (capped).
@@ -19,7 +44,27 @@ fn dsl_advance_physics(scene : DslScene, time : Double) -> Unit {
         st[2] = 1.0
         return
       }
-      if time <= st[0] {
+      if time < st[0] {
+        // Rewinds rebuild the immutable initial world, repeat the native
+        // two-second pre-roll, then replay absolute fixed steps. Repeated
+        // backward seeks therefore do not depend on the preceding frame path.
+        dsl_physics_reset_world(ph)
+        for i in 0..<120 {
+          ignore(i)
+          ph.world.step(DSL_PHYS_DT)
+        }
+        let replay_time = if time > 0.0 { time } else { 0.0 }
+        let replay_steps = @math.floor(replay_time / DSL_PHYS_DT).to_int()
+        for i in 0..<replay_steps {
+          ignore(i)
+          ph.world.step(DSL_PHYS_DT)
+        }
+        st[0] = time
+        st[1] = replay_time - replay_steps.to_double() * DSL_PHYS_DT
+        st[2] = 1.0
+        return
+      }
+      if time == st[0] {
         return
       }
       let mut dt = time - st[0]
@@ -51,6 +96,7 @@ fn dsl_draw_particles(scene : DslScene, time : Double, front : Bool) -> Unit {
     return
   }
   let tick = @math.floor(time * 60.0)
+  let env = scene.param_env()
   let surf = scene.surface
   let pi_count = scene.particles.length()
   for pi in 0..<pi_count {
@@ -58,10 +104,10 @@ fn dsl_draw_particles(scene : DslScene, time : Double, front : Bool) -> Unit {
     if p.front != front {
       continue
     }
-    let ox = dsl_eval(p.origin_x, time, tick)
-    let oy = dsl_eval(p.origin_y, time, tick)
-    let oz = dsl_eval(p.origin_z, time, tick)
-    let base_alpha = dsl_alpha_value(p.alpha, time)
+    let ox = dsl_eval_with_env(p.origin_x, time, tick, env)
+    let oy = dsl_eval_with_env(p.origin_y, time, tick, env)
+    let oz = dsl_eval_with_env(p.origin_z, time, tick, env)
+    let base_alpha = dsl_alpha_value(p.alpha, time, scene)
     if base_alpha <= 0 {
       continue
     }
@@ -133,19 +179,20 @@ fn dsl_apply_effect(scene : DslScene, time : Double) -> Unit {
   match scene.effect {
     Some(fx) => {
       let tick = @math.floor(time * 60.0)
-      let mut vig = dsl_eval(fx.vignette, time, tick) / 255.0
+      let env = scene.param_env()
+      let mut vig = dsl_eval_with_env(fx.vignette, time, tick, env) / 255.0
       if vig < 0.0 {
         vig = 0.0
       } else if vig > 1.0 {
         vig = 1.0
       }
-      let mut scan = dsl_eval(fx.scanlines, time, tick) / 255.0
+      let mut scan = dsl_eval_with_env(fx.scanlines, time, tick, env) / 255.0
       if scan < 0.0 {
         scan = 0.0
       } else if scan > 1.0 {
         scan = 1.0
       }
-      let mut ta = dsl_eval(fx.tint_alpha, time, tick) / 255.0
+      let mut ta = dsl_eval_with_env(fx.tint_alpha, time, tick, env) / 255.0
       if ta < 0.0 {
         ta = 0.0
       } else if ta > 1.0 {

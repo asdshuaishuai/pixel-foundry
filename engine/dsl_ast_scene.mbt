@@ -189,6 +189,13 @@ pub struct DslEntityDef {
   name : String
   mut model : String
   mut sprite : String
+  mut art : String
+  mut art_profile : DslExpr
+  mut art_variant : DslExpr
+  mut art_seed : DslExpr
+  mut art_w : DslExpr
+  mut art_h : DslExpr
+  mut art_options : Bool
   mut clip : String
   mut rig : String
   mut x : DslExpr
@@ -225,6 +232,13 @@ pub fn DslEntityDef::blank(
     name,
     model: "",
     sprite: "",
+    art: "",
+    art_profile: DslNum(16.0),
+    art_variant: DslNum(0.0),
+    art_seed: DslNum(1337.0),
+    art_w: DslNum(INDEXED_ART_WIDTH.to_double()),
+    art_h: DslNum(INDEXED_ART_HEIGHT.to_double()),
+    art_options: false,
     clip: "",
     rig: "",
     x: dsl_zero(),
@@ -351,6 +365,9 @@ pub struct DslSceneDef {
   mut quantization : Int32
   mut quantization_explicit : Bool
   rgb_bits : Array[Int32]
+  params : Array[DslParamDef]
+  mut params_declared : Bool
+  mut generator : DslGeneratorDef?
   camera : DslCameraDef
   light : DslLightDef
   backdrops : Array[DslBackdropOp]
@@ -380,6 +397,9 @@ pub fn DslSceneDef::blank(
     quantization: DSL_QUANT_NONE,
     quantization_explicit: false,
     rgb_bits: [],
+    params: [],
+    params_declared: false,
+    generator: None,
     camera: DslCameraDef::default(),
     light: DslLightDef::default(),
     backdrops: [],

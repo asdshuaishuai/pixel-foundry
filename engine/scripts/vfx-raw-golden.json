@@ -146,7 +146,7 @@
     1,
     2
   ],
-  "wasmSha256": "ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957",
+  "wasmSha256": "abc5ac2d26f8bd2b12d22e0d9f7b2338a66afe8ff23a3a9050cb4c3f02cd1d94",
   "summary": {
     "effects": 244,
     "categories": 21,
@@ -91685,11 +91685,11 @@
     }
   ],
   "provenance": {
-    "baselineFile": "vfx-raw-golden.json",
-    "baselineSha256": "47168f4626d8d710f92c59d4b35b49a150177c0a1802e8b74a3a2c3afffcb131",
-    "baselineSchema": "pixel-foundry.vfx-raw-invariant.v2",
-    "baselineWasmSha256": "5396250880c95fa8a9fbb0e58b8e9c7fca0251431b11ab9f01e6000be0cba21a",
-    "preChangeWasmSha256": "ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957",
+    "baselineFile": "vfx-golden.json",
+    "baselineSha256": "0bd9a098b7e6692924fa33541b6a0e37e03f31ca821bd3349f19257e9d7bfbb0",
+    "baselineSchema": "pixel-foundry.vfx-regression.v2",
+    "baselineWasmSha256": "b4b0926c3f6cb6f6dfc4df1c44579a3beb77a992c1521bd6b010403965491a0b",
+    "preChangeWasmSha256": "abc5ac2d26f8bd2b12d22e0d9f7b2338a66afe8ff23a3a9050cb4c3f02cd1d94",
     "preservedPreChangeWasmRequired": true
   }
 }

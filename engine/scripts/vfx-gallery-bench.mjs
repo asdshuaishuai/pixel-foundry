@@ -4,7 +4,8 @@
 // thresholds pass.
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { loadPixelFoundry } from '../pkg/index.js';
+import { loadRaw, nativeSurfacePixels } from './raw-test-utils.mjs';
+import { createRawVfxApi } from './raw-foundry-api.mjs';
 
 const EFFECT_ID = 145;
 const SEED = 17;
@@ -67,7 +68,7 @@ function parseArgs(args) {
   if (rounds !== ROUNDS) throw new Error(`--rounds must be ${ROUNDS} for the approved A/B protocol`);
   return {
     baseline,
-    candidate: optionValue(args, 'candidate', new URL('../pkg/pixel_foundry.wasm', import.meta.url)),
+    candidate: optionValue(args, 'candidate', new URL('../wasm-pkg/pixel_foundry.wasm', import.meta.url)),
     golden: optionValue(args, 'golden'),
     rounds,
     frames: positiveInteger(args, 'frames', 20),
@@ -95,16 +96,24 @@ const elapsedMs = (start) => Number(nowNs() - start) / 1e6;
 
 async function loadWasm(path) {
   const bytes = await readFile(path);
-  const arrayBuffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-  const pf = await loadPixelFoundry(arrayBuffer);
-  if (pf.vfx.count() !== 244 || pf.vfx.name(EFFECT_ID) !== 'Holy pillar') {
+  const instance = await loadRaw(bytes);
+  const api = createRawVfxApi(instance);
+  if (api.count() !== 244 || api.name(EFFECT_ID) !== 'Holy pillar') {
     throw new Error(`${path}: expected the 244-effect VFX registry with Holy pillar at 145`);
   }
-  return { pf, bytes, sha256: sha256(bytes), memoryHighWaterBytes: pf.memory.buffer.byteLength };
+  return {
+    raw: instance.raw,
+    memory: instance.memory,
+    vfx: api,
+    pixels: (name) => nativeSurfacePixels(instance.raw, instance.memory, name),
+    bytes,
+    sha256: sha256(bytes),
+    memoryHighWaterBytes: instance.memory.buffer.byteLength,
+  };
 }
 
 const updateMemory = (instance) => {
-  instance.memoryHighWaterBytes = Math.max(instance.memoryHighWaterBytes, instance.pf.memory.buffer.byteLength);
+  instance.memoryHighWaterBytes = Math.max(instance.memoryHighWaterBytes, instance.memory.buffer.byteLength);
 };
 
 const galleryCases = [
@@ -163,7 +172,7 @@ function runWorkload(pf, workload) {
 }
 
 function measure(instance, workload, options) {
-  const { pf } = instance;
+  const pf = instance;
   for (let index = 0; index < options.warmup; index++) {
     runWorkload(pf, workload);
     updateMemory(instance);

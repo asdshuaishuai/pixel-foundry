@@ -73,13 +73,30 @@ priv struct DslCompiledTrack {
 }
 
 ///|
-/// One compiled scene entity: either a sprite billboard clip (2D or 2.5D/3D)
-/// or a slice-stack model (single or Clip frames), plus transform expressions
-/// evaluated deterministically every frame.
+priv struct DslNamedArt {
+  name : String
+  origin : String
+  pipeline : ArtPipeline
+}
+
+///|
+priv struct DslCompiledArtEntity {
+  entity : ArtEntity
+  profile : DslExpr
+  variant : DslExpr
+  seed : DslExpr
+  width : DslExpr
+  height : DslExpr
+}
+
+///|
+/// One compiled scene entity: either a sprite billboard clip (2D or 2.5D/3D),
+/// a slice-stack model, or a typed Art entity, plus transform expressions.
 priv struct DslCompiledEntity {
   name : String
   model_frames : FixedArray[SliceStack]?
   sprite_frames : FixedArray[Sprite2D]?
+  art : DslCompiledArtEntity?
   durations : FixedArray[Double]
   loop_mode : Int32
   stage_index : Int32
@@ -104,10 +121,30 @@ priv struct DslCompiledEntity {
 }
 
 ///|
+priv struct DslPhysicsBallSeed {
+  x : Double
+  y : Double
+  z : Double
+  vx : Double
+  vy : Double
+  vz : Double
+  radius : Double
+  restitution : Double
+}
+
+///|
 priv struct DslCompiledPhysics {
-  world : PhysicsWorld
+  mut world : PhysicsWorld
   // [last_time, accumulator, started(0/1)] in a shared array so handle copies stay live
   state : FixedArray[Double]
+  xmin : Double
+  xmax : Double
+  ymin : Double
+  ymax : Double
+  zmin : Double
+  zmax : Double
+  gravity : Double
+  balls : FixedArray[DslPhysicsBallSeed]
 }
 
 ///|
@@ -151,8 +188,10 @@ priv struct DslCompiledEffect {
 /// scratch surface, optional Stage (2.5D/3D) and camera state.
 #warnings("-unused_field")
 priv struct DslScene {
+  name : String
+  name_bytes : FixedArray[Byte]
   width : Int32
-  height : Int32
+  mut height : Int32
   space : Int32
   colors : Array[DslColorPair]
   camera : DslCameraDef
@@ -162,9 +201,10 @@ priv struct DslScene {
   physics : DslCompiledPhysics?
   effect : DslCompiledEffect?
   particles : Array[DslCompiledParticle]
+  generator : DslCompiledGenerator?
   stage : Stage?
   camera_state : OrbitCamera
-  surface : Surface
+  mut surface : Surface
   scratch : Surface
   outline_color : Int32
   profile : Int32
@@ -172,7 +212,13 @@ priv struct DslScene {
   quantization_explicit : Bool
   color_budget : Int32
   rgb_bits : FixedArray[Int32]
-  output_palette : IndexedPalette?
+  params : DslParamState
+  mut output_palette : IndexedPalette?
+  art_supplies_palette : Bool
+  mut art_palette : IndexedPalette?
+  mut art_indexed : IndexedSurface?
+  mut art_mask : FixedArray[Byte]?
+  mut render_error : String
   mut indexed_output : IndexedOutput?
   alloc_bytes : Int64
   alloc_peak_bytes : Int64
@@ -184,6 +230,7 @@ priv struct DslLibrary {
   names : Array[DslNameEntry]
   colors : Array[DslPaletteSnapshot]
   sprites : Array[DslNamedSprite]
+  arts : Array[DslNamedArt]
   materials : Array[DslNamedMaterial]
   models : Array[DslCompiledModel]
   rigs : Array[DslCompiledRig]

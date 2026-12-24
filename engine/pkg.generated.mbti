@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "asdshuaishuai/pixel-foundry"
 
 // Values
@@ -214,6 +214,14 @@ pub const DSLEXPR_MUL : Int32 = 2
 
 pub const DSLEXPR_SUB : Int32 = 1
 
+pub const DSL_PARAM_BOOL : Int32 = 2
+
+pub const DSL_PARAM_ENUM : Int32 = 1
+
+pub const DSL_PARAM_NUMBER : Int32 = 0
+
+pub const DSL_PARAM_STRING : Int32 = 3
+
 pub const DSL_PROFILE_INDEXED : Int32 = 1
 
 pub const DSL_PROFILE_INDEXED_DITHER : Int32 = 2
@@ -302,7 +310,25 @@ pub const VFX_WIDTH : Int32 = 160
 
 pub fn alpha_of(Int32) -> Int32
 
+pub fn art_animation_from_name(String) -> ArtAnimation?
+
+pub fn art_dither_from_name(String) -> ArtDither?
+
+pub fn art_field_from_name(String) -> ArtField?
+
+pub fn art_material_from_name(String) -> ArtMaterial?
+
+pub fn art_output_from_name(String) -> ArtOutput?
+
+pub fn art_palette_from_name(String) -> ArtPalette?
+
+pub fn art_ramp_from_name(String) -> ArtRamp?
+
 pub fn bake_sdf(Polyline2, Int32, Int32, Int32) -> SdfField
+
+pub fn blackhole_draw(Surface, BlackholeParams, Double) -> Unit
+
+pub fn blackhole_draw_with_sky(Surface, Surface, BlackholeParams, Double) -> Unit
 
 pub fn blend(Int32, Int32) -> Int32
 
@@ -331,6 +357,8 @@ pub fn build_sdf_atlas(Array[SdfField], Int32, Int32) -> SdfAtlas
 pub fn build_slice_soft_shadow(SliceTransmittanceAtlas, Int32) -> SliceSoftShadow
 
 pub fn build_slice_transmittance_atlas(SliceStack, StackLight, Int32) -> SliceTransmittanceAtlas
+
+pub fn car_wheel_animate(SliceStack, Double) -> Unit
 
 pub fn carve_four_views(FourViews) -> SliceStack
 
@@ -524,6 +552,8 @@ pub fn draw_wood_rect(Surface, Int32, Int32, Int32, Int32, Double, Int32, Int32,
 
 pub fn dsl_eval(DslExpr, Double, Double) -> Double
 
+pub fn dsl_eval_with_env(DslExpr, Double, Double, DslParamEnv) -> Double
+
 pub fn dsl_num(Double) -> DslExpr
 
 pub fn dsl_one() -> DslExpr
@@ -531,6 +561,10 @@ pub fn dsl_one() -> DslExpr
 pub fn dsl_parse(String) -> Result[DslDocument, DslError]
 
 pub fn dsl_parse_expr(String) -> Result[DslExpr, String]
+
+pub fn dsl_parse_expr_with_vars(String, FixedArray[String]) -> Result[DslExpr, String]
+
+pub fn dsl_validate_param_refs(Array[DslParamDef], Array[(DslExpr, Int32, Int32)]) -> DslError?
 
 pub fn dsl_zero() -> DslExpr
 
@@ -613,6 +647,52 @@ pub fn indexed_art_unique_colors(IndexedSurface, IndexedPalette) -> Int32
 pub fn interpret_grammar_3d(String, Double, Double, Int32, Double) -> GrammarPlant
 
 pub fn join_points(HPoint, HPoint) -> HLine?
+
+pub fn labs_draw_blend(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_curve(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_field(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_flame(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_forge(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_fourier(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_geometry(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_grammar(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_grid(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_hq(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_math(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_pattern(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_pbr(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_rig(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_scene(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_sdf(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_slice_lab(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_snapshot(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_timeline(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_tokens(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_transmittance(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_draw_warp(Surface, LabParams, Double, LabRenderContext) -> Unit
+
+pub fn labs_render(Surface, LabKind, LabParams, Double, LabRenderContext) -> Unit
 
 pub fn lint_surface(Surface, IndexedPalette) -> IndexedLint
 
@@ -962,15 +1042,49 @@ pub fn pf_dsl_load_with_libraries(Int32, Int32, Int32, Int32, Int32) -> Int32
 
 pub fn pf_dsl_load_with_library(Int32, Int32, Int32, Int32) -> Int32
 
+pub fn pf_dsl_name_len(Int32) -> Int32
+
+pub fn pf_dsl_name_ptr(Int32) -> FixedArray[Byte]
+
 pub fn pf_dsl_palette(Int32) -> FixedArray[Int32]
 
 pub fn pf_dsl_palette_count(Int32) -> Int32
+
+pub fn pf_dsl_param_count(Int32) -> Int32
+
+pub fn pf_dsl_param_default(Int32, Int32) -> Double
+
+pub fn pf_dsl_param_enum_count(Int32, Int32) -> Int32
+
+pub fn pf_dsl_param_enum_name_len(Int32, Int32, Int32) -> Int32
+
+pub fn pf_dsl_param_enum_name_ptr(Int32, Int32, Int32) -> FixedArray[Byte]
+
+pub fn pf_dsl_param_max(Int32, Int32) -> Double
+
+pub fn pf_dsl_param_min(Int32, Int32) -> Double
+
+pub fn pf_dsl_param_name_len(Int32, Int32) -> Int32
+
+pub fn pf_dsl_param_name_ptr(Int32, Int32) -> FixedArray[Byte]
+
+pub fn pf_dsl_param_step(Int32, Int32) -> Double
+
+pub fn pf_dsl_param_type(Int32, Int32) -> Int32
+
+pub fn pf_dsl_param_value(Int32, Int32) -> Double
 
 pub fn pf_dsl_pixels(Int32) -> FixedArray[Int32]
 
 pub fn pf_dsl_render(Int32, Double) -> Int32
 
 pub fn pf_dsl_scene_count(Int32) -> Int32
+
+pub fn pf_dsl_set_param_bool(Int32, Int32, Int32) -> Int32
+
+pub fn pf_dsl_set_param_enum(Int32, Int32, Int32) -> Int32
+
+pub fn pf_dsl_set_param_number(Int32, Int32, Double) -> Int32
 
 pub fn pf_dsl_size(Int32) -> Int32
 
@@ -1574,6 +1688,24 @@ pub fn sdk_surface_stroke_rect(Int32, Int32, Int32, Int32, Int32, Int32, Int32) 
 
 pub fn sdk_surface_width(Int32) -> Int32
 
+pub fn showcase_draw_atmosphere(Surface, ShowcaseParams, Double, ShowcaseRenderContext) -> Unit
+
+pub fn showcase_draw_blackhole(Surface, ShowcaseParams, Double) -> Unit
+
+pub fn showcase_draw_city(Surface, ShowcaseParams, Double, ShowcaseRenderContext) -> Unit
+
+pub fn showcase_draw_gallery(Surface, ShowcaseParams, Double, ShowcaseRenderContext) -> Unit
+
+pub fn showcase_draw_orrery(Surface, ShowcaseParams, Double, ShowcaseRenderContext) -> Unit
+
+pub fn showcase_draw_physics(Surface, ShowcaseParams, Double, ShowcaseRenderContext) -> Unit
+
+pub fn showcase_draw_solar(Surface, ShowcaseParams, Double, ShowcaseRenderContext) -> Unit
+
+pub fn showcase_draw_studio(Surface, ShowcaseParams, Double, ShowcaseRenderContext) -> Unit
+
+pub fn showcase_render(Surface, ShowcaseKind, ShowcaseParams, Double, ShowcaseRenderContext) -> Unit
+
 pub fn simplex2(Double, Double, Int32) -> Double
 
 pub fn simplex_fbm(Double, Double, Int32, Double, Double, Int32) -> Double
@@ -1685,6 +1817,97 @@ pub fn Animation::set_loop_mode(Self, Int32) -> Unit
 pub fn Animation::set_speed(Self, Double) -> Unit
 pub fn Animation::step(Self, Int32) -> Unit
 pub fn Animation::total_duration(Self) -> Double
+
+pub enum ArtAnimation {
+  ArtAnimationTraveler
+}
+
+pub enum ArtDither {
+  ArtDitherLightBayer4
+}
+
+pub struct ArtEntity {
+  pipeline : ArtPipeline
+  instance : ArtInstance
+  mut x : Int32
+  mut y : Int32
+  mut width : Int32
+  mut height : Int32
+  mut flip_x : Bool
+}
+pub fn ArtEntity::blit(Self, Surface, IndexedArtFrame) -> Unit
+pub fn ArtEntity::blit_to(Self, Surface, IndexedArtFrame, IndexedSurface?, FixedArray[Byte]?) -> Unit
+pub fn ArtEntity::new(ArtPipeline, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bool) -> Self
+pub fn ArtEntity::render(Self, Int32, Int32, Int32, Double) -> IndexedArtFrame?
+pub fn ArtEntity::set_transform(Self, Int32, Int32, Int32, Int32, Bool) -> Unit
+
+pub enum ArtField {
+  ArtFieldSandRuins
+}
+
+pub struct ArtInstance {
+  mut seed : Int32
+  mut variant : Int32
+  mut profile : Int32
+  mut time_ms : Double
+  scratch : ArtScratch
+  mut output : IndexedArtFrame?
+}
+pub fn ArtInstance::new(Int32, Int32, Int32) -> Self
+pub fn ArtInstance::render(Self, ArtPipeline, Double) -> IndexedArtFrame?
+
+pub enum ArtMaterial {
+  ArtMaterialSandRuins
+}
+
+pub enum ArtOutput {
+  ArtOutputIndexed
+}
+
+pub struct ArtOverlay {
+  material_mask : FixedArray[Byte]
+  light : FixedArray[Double]
+  depth : FixedArray[Double]
+}
+
+pub enum ArtPalette {
+  ArtPaletteSandRuins
+}
+
+pub struct ArtPipeline {
+  field : ArtField
+  material : ArtMaterial
+  palette : ArtPalette
+  ramp : ArtRamp
+  animation : ArtAnimation
+  dither : ArtDither
+  output : ArtOutput
+}
+pub fn ArtPipeline::sand_ruins() -> Self
+
+pub enum ArtRamp {
+  ArtRampSandRuins
+}
+
+pub struct ArtScratch {
+  mut overlay : ArtOverlay?
+  mut indexed : IndexedSurface?
+  mut surface : Surface?
+}
+pub fn ArtScratch::new() -> Self
+
+pub struct BlackholeParams {
+  center_x : Double
+  center_y : Double
+  einstein_radius : Double
+  shadow_radius : Double
+  disk_inner : Double
+  disk_outer : Double
+  disk_squash : Double
+  show_label : Bool
+}
+pub fn BlackholeParams::default() -> Self
+pub fn BlackholeParams::new(Double, Double, Double, Double, Double, Double, Double, Bool) -> Self
 
 pub struct ColorRamp {
   palette : IndexedPalette
@@ -1953,6 +2176,20 @@ pub enum DitherMode {
   DitherFloydSteinberg
 }
 
+pub struct DslArtDef {
+  name : String
+  field : ArtField
+  material : ArtMaterial
+  palette : ArtPalette
+  ramp : ArtRamp
+  animation : ArtAnimation
+  dither : ArtDither
+  output : ArtOutput
+  line : Int32
+  col : Int32
+}
+pub fn DslArtDef::pipeline(Self) -> ArtPipeline
+
 pub struct DslBackdropOp {
   kind : Int32
   mut parallax : Double
@@ -2025,6 +2262,7 @@ pub struct DslDocument {
   imports : Array[DslImportDef]
   palettes : Array[DslPaletteDef]
   sprites : Array[DslSpriteDef]
+  arts : Array[DslArtDef]
   materials : Array[DslNamedMaterial]
   models : Array[DslModelDef]
   rigs : Array[DslRigDef]
@@ -2047,6 +2285,13 @@ pub struct DslEntityDef {
   name : String
   mut model : String
   mut sprite : String
+  mut art : String
+  mut art_profile : DslExpr
+  mut art_variant : DslExpr
+  mut art_seed : DslExpr
+  mut art_w : DslExpr
+  mut art_h : DslExpr
+  mut art_options : Bool
   mut clip : String
   mut rig : String
   mut x : DslExpr
@@ -2094,6 +2339,33 @@ pub enum DslExpr {
   DslBin(Int32, DslExpr, DslExpr)
   DslCall(String, FixedArray[DslExpr])
 }
+
+pub struct DslGeneratorDef {
+  kind : DslGeneratorKind
+  op : String
+  fields : Array[DslGeneratorField]
+  line : Int32
+  col : Int32
+}
+pub fn DslGeneratorDef::field(Self, String) -> DslGeneratorField?
+
+pub struct DslGeneratorField {
+  name : String
+  field_type : Int32
+  expr : DslExpr
+  line : Int32
+  col : Int32
+}
+
+pub enum DslGeneratorKind {
+  DslGeneratorLabs
+  DslGeneratorBlackhole
+  DslGeneratorCreature
+  DslGeneratorVfxGallery
+  DslGeneratorVfxInspector
+  DslGeneratorShowcase
+}
+pub fn DslGeneratorKind::code(Self) -> Int32
 
 pub struct DslImportDef {
   name : String
@@ -2154,6 +2426,66 @@ pub struct DslPaletteDef {
   name : String
   colors : Array[DslColorDef]
 }
+
+pub struct DslParamDef {
+  name : String
+  name_bytes : FixedArray[Byte]
+  param_type : DslParamType
+  default_value : DslParamValue
+  default_expr : DslExpr?
+  min : Double?
+  max : Double?
+  step : Double?
+  values : FixedArray[String]
+  value_bytes : FixedArray[FixedArray[Byte]]
+  line : Int32
+  col : Int32
+}
+
+pub struct DslParamEnv {
+  names : FixedArray[String]
+  values : Array[DslParamValue]
+}
+pub fn DslParamEnv::empty() -> Self
+pub fn DslParamEnv::lookup(Self, String) -> Double
+
+pub struct DslParamState {
+  schema : FixedArray[DslParamDef]
+  names : FixedArray[String]
+  values : Array[DslParamValue]
+}
+pub fn DslParamState::count(Self) -> Int32
+pub fn DslParamState::definition(Self, Int32) -> DslParamDef?
+pub fn DslParamState::env(Self) -> DslParamEnv
+pub fn DslParamState::from_definitions(Array[DslParamDef]) -> Result[Self, DslError]
+pub fn DslParamState::set_bool(Self, Int32, Bool) -> Result[Unit, DslError]
+pub fn DslParamState::set_enum(Self, Int32, Int32) -> Result[Unit, DslError]
+pub fn DslParamState::set_number(Self, Int32, Double) -> Result[Unit, DslError]
+pub fn DslParamState::set_params(Self, Array[DslParamUpdate]) -> Result[Unit, DslError]
+pub fn DslParamState::validate(Self) -> Result[Unit, DslError]
+pub fn DslParamState::value(Self, Int32) -> DslParamValue?
+
+pub enum DslParamType {
+  DslParamNumber
+  DslParamEnum
+  DslParamBool
+  DslParamString
+}
+pub fn DslParamType::code(Self) -> Int32
+
+pub enum DslParamUpdate {
+  DslParamNumberUpdate(String, Double)
+  DslParamBoolUpdate(String, Bool)
+  DslParamEnumUpdate(String, Int32)
+}
+
+pub enum DslParamValue {
+  DslParamNumberValue(Double)
+  DslParamEnumValue(Int32)
+  DslParamBoolValue(Bool)
+  DslParamStringValue(String)
+}
+pub fn DslParamValue::number(Self) -> Double
 
 pub struct DslParticleDef {
   name : String
@@ -2245,6 +2577,9 @@ pub struct DslSceneDef {
   mut quantization : Int32
   mut quantization_explicit : Bool
   rgb_bits : Array[Int32]
+  params : Array[DslParamDef]
+  mut params_declared : Bool
+  mut generator : DslGeneratorDef?
   camera : DslCameraDef
   light : DslLightDef
   backdrops : Array[DslBackdropOp]
@@ -2461,6 +2796,70 @@ pub fn IndexedSurface::set_rgba(Self, IndexedPalette, Int32, Int32, Int32) -> Un
 pub fn IndexedSurface::to_surface(Self, IndexedPalette) -> Surface
 pub fn IndexedSurface::try_new(Int32, Int32, Int32, IndexedPalette) -> Self?
 
+pub struct LabAnimLog {
+  mut last : String
+  mut count : Int32
+}
+pub fn LabAnimLog::new() -> Self
+pub fn LabAnimLog::push(Self, String) -> Unit
+
+pub enum LabKind {
+  LabScene
+  LabSlice
+  LabTokens
+  LabForge
+  LabRig
+  LabBlend
+  LabPattern
+  LabSnapshot
+  LabTimeline
+  LabMath
+  LabField
+  LabWarp
+  LabCurve
+  LabSdf
+  LabPbr
+  LabTransmittance
+  LabFourier
+  LabGrammar
+  LabGrid
+  LabGeometry
+  LabFlame
+  LabHq
+}
+
+pub struct LabParams {
+  speed : Double
+  phase : Double
+}
+pub fn LabParams::default() -> Self
+pub fn LabParams::new(Double, Double) -> Self
+pub fn LabParams::time(Self, Double) -> Double
+
+pub struct LabRenderContext {
+  scene_scratch : Surface
+  lab_scratch : Surface
+  forge_scratch : Surface
+  rig_scratch : Surface
+  blend_layer : Surface
+  snap_live : Surface
+  snap_restored : Surface
+  pbr_scratch : Surface
+  transmittance_scratch : Surface
+  anim_blend_orb : Sprite2D
+  car_rig : Rig
+  timeline : Timeline
+  anim_log : LabAnimLog
+  timeline_state : LabTimelineState
+}
+pub fn LabRenderContext::new() -> Self
+
+pub struct LabTimelineState {
+  mut last_t : Double
+}
+pub fn LabTimelineState::advance_to(Self, Timeline, Double) -> Unit
+pub fn LabTimelineState::new() -> Self
+
 pub struct OrbitCamera {
   mut yaw : Double
   mut elevation : Double
@@ -2632,6 +3031,59 @@ pub struct SdfField {
   data : FixedArray[Int32]
   quantization : Int32
 }
+
+pub enum ShowcaseKind {
+  ShowcaseStudio
+  ShowcaseGallery
+  ShowcaseOrrery
+  ShowcasePhysics
+  ShowcaseAtmosphere
+  ShowcaseSolar
+  ShowcaseCity
+  ShowcaseBlackhole
+}
+
+pub struct ShowcaseParams {
+  speed : Double
+  phase : Double
+}
+pub fn ShowcaseParams::default() -> Self
+pub fn ShowcaseParams::new(Double, Double) -> Self
+pub fn ShowcaseParams::time(Self, Double) -> Double
+
+pub struct ShowcasePhysicsState {
+  mut last_t : Double
+  mut acc : Double
+  mut started : Bool
+}
+pub fn ShowcasePhysicsState::new() -> Self
+
+pub struct ShowcaseRenderContext {
+  studio_stage : Stage
+  studio_camera : OrbitCamera
+  studio_scratch : Surface
+  gallery_stage : Stage
+  gallery_camera : OrbitCamera
+  gallery_scratch : Surface
+  orrery_stage : Stage
+  orrery_camera : OrbitCamera
+  orrery_scratch : Surface
+  physics_world : PhysicsWorld
+  physics_stage : Stage
+  physics_camera : OrbitCamera
+  physics_scratch : Surface
+  physics_state : ShowcasePhysicsState
+  atmosphere_stage : Stage
+  atmosphere_camera : OrbitCamera
+  atmosphere_scratch : Surface
+  solar_stage : Stage
+  solar_camera : OrbitCamera
+  solar_scratch : Surface
+  city_stage : Stage
+  city_camera : OrbitCamera
+  city_scratch : Surface
+}
+pub fn ShowcaseRenderContext::new() -> Self
 
 pub struct SliceLightBasis {
   dx : Double

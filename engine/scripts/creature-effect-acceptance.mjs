@@ -1,7 +1,8 @@
 // Deterministic acceptance probe for pure named-event creature effects.
 // Usage: node engine/scripts/creature-effect-acceptance.mjs [--png=dir] [--zoom=2]
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { loadPixelFoundry } from '../pkg/index.js';
+import { loadRaw } from './raw-test-utils.mjs';
+import { createRawCreatureApi } from './raw-foundry-api.mjs';
 import { encodePng, stack } from './png.mjs';
 
 const args = process.argv.slice(2);
@@ -12,8 +13,8 @@ const option = (name, fallback) => {
 };
 const pngDir = option('png', '');
 const zoom = Math.max(1, Math.min(6, Number(option('zoom', 2)) | 0));
-const pf = await loadPixelFoundry();
-const api = pf.creature;
+const instance = await loadRaw();
+const api = createRawCreatureApi(instance);
 const hash = (bytes) => {
   let value = 2166136261 >>> 0;
   for (let i = 0; i < bytes.length; i++) value = Math.imul(value ^ bytes[i], 16777619) >>> 0;
@@ -101,12 +102,12 @@ for (let effect = 0; effect < count; effect++) {
   if (hash(api.effectPixels()) === seeded) throw new Error(`${name}: seed does not affect the recipe`);
 
   api.renderEffectLab({ effect, timeMs: heroEvent.frameMs, seed: 17 });
-  const card = Buffer.from(pf.pixels('creatureEffect'));
-  if (pf.size('creatureEffect').width !== 320 || pf.size('creatureEffect').height !== 170) throw new Error(`${name}: effect card size`);
+  const card = Buffer.from(api.cardPixels('creatureEffect'));
+  if (api.cardSize('creatureEffect').width !== 320 || api.cardSize('creatureEffect').height !== 170) throw new Error(`${name}: effect card size`);
   const eventCards = [];
   for (const event of events) {
     api.renderEffectLab({ effect, timeMs: event.frameMs, seed: 17 });
-    eventCards.push({ width: 320, height: 170, rgba: Buffer.from(pf.pixels('creatureEffect')) });
+    eventCards.push({ width: 320, height: 170, rgba: Buffer.from(api.cardPixels('creatureEffect')) });
   }
   if (pngDir) {
     mkdirSync(pngDir, { recursive: true });

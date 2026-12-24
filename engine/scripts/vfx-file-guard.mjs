@@ -11,6 +11,8 @@ const SCHEMA = 'pixel-foundry.vfx-file-guard.v1';
 const EXCLUDED_FILES = new Set([
   'pkg/pixel_foundry.wasm',
   'pkg/pixel_foundry.wasm.sha256',
+  'wasm-pkg/pixel_foundry.wasm',
+  'wasm-pkg/pixel_foundry.wasm.sha256',
   'pkg.generated.mbti',
   'scripts/vfx-golden.json',
   'scripts/vfx-raw-golden.json',
