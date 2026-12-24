@@ -314,13 +314,13 @@ Holy 辅助报告比较的最终统计为 **total=42、improve=41、regress=0**�
 卡片来源族与数量：Labs 22、经典 DSL 17、原生 Showcase 8、Indexed Art 9、输出 profile 4、
 Creature Foundry 6、VFX Foundry 2、Windsong 1。画廊包含 `indexed_profile.pxs` 的 4 张卡片，并排除重复的
 独立 `3d_blackhole.pxs` 卡片；manifest 中的 legacy 字段只用于冻结黄金映射。Windsong 只有一张宽卡片
-`windsong`，由**单个 2D scene** 同时承担《风之旅人》式沙海像素美术与马里奥式自动闯关：1600px 世界以
-100px/s 线性滚动，所有地形/对象用首尾周期的双副本、状态窗口与整除 16 秒的粒子/剪辑周期实现
-16 秒无切场循环；循环内含 2 处断崖、3 只从 Creature Foundry 原始输出裁切内嵌的敌人（BEETLE /
-MIREHOPPER / FOX）、4 个可顶符石、1 个风花弹簧、23 个光粒、waypoint 光门与 LIGHT 计，并叠加同一
-Creature 效果实验室的 HIT SPARK / LIGHTNING STRIKE / FIRE PILLAR 帧；VEILWING 与 BIRD 伴飞，8fps
-双帧剪辑、跑动起伏、落地回弹与围巾快摆增强灵动感。`legacyPanel: 'dsl'` 保持其无冻结黄金身份，
-legacy RGBA 色板替代昂贵的索引量化以保留实时帧率。
+`windsong`，由**单个 2D scene** 同时承担《风之旅人》式沙海像素美术与马里奥式自动闯关：
+480px 节奏段以 120px/s 无限滚动；`floor(t/4)` 段索引哈希还给出 0–0.35 秒的段内相位偏移，并非周期地切换三只来自 Creature Foundry
+原始输出的敌人（BEETLE / MIREHOPPER / FOX）、符石是否出现、风花是否提升跳跃高度与光粒路径，不存在
+固定关卡循环；断崖、符石、敌人、光粒、风花、火花 / 闪电 / 火柱都按当前/下一段双副本或阶跃窗口衔接，
+所有隐藏都用 `floor` 阶跃而不是滑动过渡，避免残影；敌人以 155px/s 屏幕速度真实向主角跑来。背景
+视差层用滚动相位取模与边缘副本无限滚动，叠加缓慢非周期的大气色与光晕呼吸。`legacyPanel: 'dsl'`
+保持其无冻结黄金身份，legacy RGBA 色板替代昂贵的索引量化以保留实时帧率。
 
 **Indexed Art** 使用 `art_sand_ruins.pxs` 中的 typed `art` 资产与普通 2D 实体，不再使用
 `generator indexed_art`。七个 stage `field/material/palette/ramp/animation/dither/output`

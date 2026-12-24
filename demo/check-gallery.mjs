@@ -107,7 +107,7 @@ assert.equal(windsong.file, './scenes/windsong.pxs');
 assert.equal(windsong.layout, 'wide');
 assert.equal(windsong.transport, 'none');
 assert.equal(windsong.sceneIndex, 0);
-assert.equal(windsong.loopMs, 16000);
+assert.equal(windsong.loopMs, undefined);
 assert.equal(windsong.fps, 30);
 assert.equal(windsong.quantize, true);
 assert.equal(windsong.sequence, undefined);
@@ -152,4 +152,4 @@ assert.match(pxsApp, /if \(scene\.definition\.quantize\)/);
 assert.match(unifiedApp, /Gallery\.create\(/);
 assert.equal(/panelKeys|panel-/.test(unifiedApp), false, 'unified bootstrap retains gallery policy');
 
-console.log('DEMO GALLERY CHECK OK: 69 unique cards, exact categories, 4 profiles, 1 blackhole, 235 goldens, cut-free Windsong 16s endless loop, minimal shell, lazy gallery controller split');
+console.log('DEMO GALLERY CHECK OK: 69 unique cards, exact categories, 4 profiles, 1 blackhole, 235 goldens, procedural Windsong endless loop, minimal shell, lazy gallery controller split');

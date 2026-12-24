@@ -99,8 +99,8 @@ window.PFPxsManifest = {
     { id: 'vfxGallery', canvas: 'vfxGallery', file: './scenes/vfx_foundry.pxs', sceneIndex: 0, width: 960, height: 540, category: 'effects', family: 'vfx', title: 'VFX Registry Gallery', summary: '244 个程序化效果的分页缩略图画廊。', layout: 'wide', transport: 'timeline', seekMax: 10000, fps: 30, quantize: false, legacyPanel: 'vfx', goldenGroup: 'vfx', goldenKey: 'gallery', behavior: 'vfx-gallery', clock: 'exact' },
     { id: 'vfxStage', canvas: 'vfxStage', file: './scenes/vfx_foundry.pxs', sceneIndex: 1, width: 480, height: 300, category: 'effects', family: 'vfx', title: 'VFX Inspector', summary: '所选效果的颜色、emission 与事件时间轴。', layout: 'standard', transport: 'timeline', seekMax: 10000, fps: 30, quantize: false, legacyPanel: 'vfx', goldenGroup: 'vfx', goldenKey: 'lab', behavior: 'vfx-inspector', clock: 'exact' },
 
-    // WINDSONG: one continuous, cut-free 16s auto-platforming loop; Journey-style desert art
-    // meets Mario-style running, gap jumps, stomps, rune blocks, a wind-bloom spring and light collecting.
-    { id: 'windsong', canvas: 'windsong', file: './scenes/windsong.pxs', sceneIndex: 0, width: 480, height: 270, category: 'worlds', family: 'windsong', title: 'Windsong · 金色风中的无尽闯关', summary: '风之旅人式沙海美术 × 马里奥式自动闯关：跳断崖、踩甲虫 / 鸣蛙 / 沙狐、顶符石、弹风花、收集光粒并穿过光门，16 秒无切场循环。', layout: 'wide', transport: 'none', loopMs: 16000, fps: 30, quantize: true, legacyPanel: 'dsl', goldenGroup: null, goldenKey: null, behavior: 'default', clock: 'quantized-30fps' },
+    // WINDSONG: an endless, cut-free auto-platformer. Segment hashes vary enemies, rune
+    // blocks, wind-bloom boosts and orb paths continuously; no fixed level loop or wrap.
+    { id: 'windsong', canvas: 'windsong', file: './scenes/windsong.pxs', sceneIndex: 0, width: 480, height: 270, category: 'worlds', family: 'windsong', title: 'Windsong · 金色风中的无尽闯关', summary: '风之旅人式沙海美术 × 马里奥式自动闯关：程序化无限关卡，跳断崖、踩甲虫 / 鸣蛙 / 沙狐、顶符石、弹风花、收光粒，无切场不重样。', layout: 'wide', transport: 'none', fps: 30, quantize: true, legacyPanel: 'dsl', goldenGroup: null, goldenKey: null, behavior: 'default', clock: 'quantized-30fps' },
   ],
 };

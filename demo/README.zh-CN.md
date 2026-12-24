@@ -49,14 +49,16 @@ VFX `clarity` 只改变 VFX 画廊布局与 VFX 显示模式，不改变其它�
 `common` / 嵌套 library 场景重复加载同一个库名。可见性刷新与首帧绘制不再只依赖
 `requestAnimationFrame`；hash 深链、过滤、滚动和场景加载也会同步或通过定时器兜底刷新。
 
-## WINDSONG：单场景连续沙海闯关
+## WINDSONG：程序化无限沙海闯关
 
-`scenes/windsong.pxs` 是自包含的 480×270 单一 2D scene（63,877 字节，低于 65,536 字节上限）：《风之旅人》式金色沙海、披风旅人、长围巾、布鳐与石拱光门承载马里奥式自动闯关。旅人跳过两处断崖，踩掉三只由 Creature Foundry 示例直接提取的怪物，顶亮四块符石，踩风花弹簧腾空，收集 23 个光粒并穿过 waypoint 光门；1600px 世界以 100px/s 滚动，16 秒首尾接续、无限循环，没有切场、剪辑或黑场。
+`scenes/windsong.pxs` 是自包含的 480×270 单一 2D scene（60,196 字节，低于 65,536 字节上限）：《风之旅人》式沙海像素美术承载马里奥式自动闯关。每 4 秒为一个节奏段，每段用哈希把节拍整体偏移 0–0.35 秒；主角依次跳过断崖、顶符石 / 踩敌人 / 弹风花，而每段的敌人（Creature Foundry 的 BEETLE / MIREHOPPER / FOX，按段索引哈希非周期切换）、符石是否出现、风花是否把跳跃抬得更高、光粒高度与地面光粒是否出现都由 `floor(t/4)` 决定，因此没有固定关卡循环，也不会在 16 秒后回到开头。
 
-- 示例怪物：Creature Foundry 的 BEETLE、MIREHOPPER、FOX 分别担任三只敌人，VEILWING 与 BIRD 在天空伴飞；精灵帧取自引擎原始 Creature 输出并裁切内嵌在 `.pxs` 中，仍保持单场景自包含。
-- 示例特效：Creature Foundry 效果实验室的 HIT SPARK（每次踩踏）、LIGHTNING STRIKE（高符石命中）与 FIRE PILLAR（穿过光门时）以裁切帧叠加在实时关卡上；风尘、脚底拖尾、围巾火花、弹簧与光门爆发继续由 `.pxs` 粒子原语生成。
-- 灵动性：8fps 双帧剪辑、奔跑上下弹跳、落地回弹、围巾快速摆动、鸣蛙连续跳、沙狐与甲虫位移抖动、光粒起伏、风花预弹与穿门时的举臂姿态共同作用；LIGHT HUD 的 8 个光格随进度点亮并在循环末淡回。
-- 入口：`loopMs: 16000`、`layout: wide`、`transport: none` 自动播放且无交互控件；所有像素来自公共 `pf.dsl` 对 `windsong.pxs` 的实时渲染，不需要图片、字体、视频、音频或预先录制的 MP4。
+- 所有状态切换（敌人踩扁、光粒收集、符石 active→used、风花出现、顶块弹出、火花 / 闪电 / 火柱窗口）都使用 `floor` 阶跃隐藏，不再用 900px 滑动过渡，消除了残影。
+- 敌人以 155px/s 的屏幕速度真实向主角跑来（相对地面 35px/s），鸣蛙连续跳跃，不再是原地装饰；踩中时由 HIT SPARK 帧、粒子和角色动作给出清晰反馈。
+- 背景视差层（远景山、沙丘、近景沙丘）通过滚动相位取模与边缘副本无限滚动，地面使用随速度滚动的 pattern；叠加缓慢非周期的 atmosphere tint 与光晕呼吸，不会循环回同一瞬间。
+- 示例资产继续内嵌：BEETLE / MIREHOPPER / FOX 三名敌人，VEILWING / BIRD 伴飞；HIT SPARK（踩踏）、LIGHTNING STRIKE（高符石命中）、FIRE PILLAR（风花落地）三套示例特效帧。
+- 8fps 双帧剪辑、跑动起伏、落地回弹、快速围巾摆动、风花预弹与光粒起伏进一步增强灵动感；LIGHT HUD 每段充能并在段末淡回。
+- 入口：`transport: none` 自动播放且无交互控件，`loopMs` 未设置，时间无限前进；所有像素来自公共 `pf.dsl` 对 `windsong.pxs` 的实时渲染，不需要图片、字体、视频、音频或预先录制的 MP4。
 
 ## 空间几何验证
 
@@ -74,7 +76,7 @@ Rig Lab 的车轮现在站立在车轮的 y/z 平面内：slice z 表示轮高�
 画廊已在内置 Chromium 与便携版 Firefox 162.0.1 中实际测试。两者均加载全部 69 张卡片，
 没有场景、控制台、页面或请求错误。Firefox 中 Indexed Art、Creature Stage、VFX 画廊与修正后
 Rig Lab 车轮的 canvas SHA-256 均与预期黄金完全一致。搜索 `Windsong` 只显示一张宽卡片：同一场景内
-旅人自动奔跑、跳坑、顶符石、踩踏甲虫 / 鸣蛙 / 沙狐，弹风花、收集光粒并穿过光门，同时触发 HIT SPARK / LIGHTNING STRIKE / FIRE PILLAR 示例特效；1600px 世界在 16 秒后首尾接续；
+旅人自动奔跑、跳坑、顶符石、踩踏甲虫 / 鸣蛙 / 沙狐，弹风花、收集光粒并穿过光门，同时触发 HIT SPARK / LIGHTNING STRIKE / FIRE PILLAR 示例特效；程序化段索引让关卡持续变化且不设固定循环；
 Chromium 与 Firefox 无头模式下七个闯关阶段采样均不同，帧率约 60fps，无交互控件且无报错。
 
 ![Firefox 162.0.1 中的 Windsong 连续单卡](../screenshots/windsong-gallery.png)

@@ -184,7 +184,7 @@ export async function validatePxsManifest(manifest, demoDir) {
       assert.equal(definition.quantize, false, `${definition.id}: VFX cards must disable quantization`);
     }
     if (definition.id === 'windsong') {
-      assert.equal(definition.loopMs, 16000, 'windsong: continuous loop must stay 16 seconds');
+      assert.equal(definition.loopMs, undefined, 'windsong: endless run must never wrap a fixed level');
       assert.equal(definition.transport, 'none', 'windsong: endless run must autoplay without controls');
       assert.equal(definition.layout, 'wide', 'windsong: endless run must use the wide card');
       assert.equal(definition.quantize, true, 'windsong: 30fps quantization must stay enabled');
