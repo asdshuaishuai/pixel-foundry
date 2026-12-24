@@ -202,8 +202,8 @@ node engine/scripts/check-raw-abi.mjs # 实际 WASM 导出 / .mbti / JS 名称�
 node engine/scripts/check-public-api.mjs # 公共 loader/version/pf.dsl 边界
 npm run docs:check                   # Markdown fences 与本地链接
 npm run demo:contract                # Generic .pxs demo controller contract
-npm run demo:check                    # Single-gallery 73-card manifest, taxonomy, and source-structure contract
-npm run accept:pxs                   # 73 unique gallery cards / 235 frozen golden comparisons
+npm run demo:check                    # Single-gallery 69-card manifest, taxonomy, and source-structure contract
+npm run accept:pxs                   # 69 unique gallery cards / 235 frozen golden comparisons
 npm run art:accept                   # Compositional Art gate: typed art + 2D entity + indexed output
 node engine/scripts/smoke.mjs         # 原生表面 + 句柄 SDK + .pxs 场景 + 诊断 + 像素黄金哈希
 node engine/scripts/art-acceptance.mjs --tick=0  # 静态/动画 indexed profile、palette/ramp/dither、seek 确定性
@@ -234,7 +234,7 @@ node engine/scripts/vfx-gallery-bench.mjs --baseline=/tmp/pf-pre-ws3.wasm --cand
 node engine/scripts/vfx-holy-bench.mjs --frames=30 --warmup=5 --golden=engine/scripts/vfx-golden.json --baseline=/tmp/pf-holy-before.json --compare=1.10 --max-memory-growth=0 --out=/tmp/pf-holy-after.json
 node engine/scripts/bench.mjs --suite=creature --frames=300 --rounds=5 --json
 node engine/scripts/preflight.mjs --all --times=3  # 递归库依赖 + 全 .pxs 逐场景 0/1000/2000ms preflight
-# 浏览器：npm run demo → /demo/index.html（单个 73 卡片画廊；懒加载最多 24 个活动场景）
+# 浏览器：npm run demo → /demo/index.html（单个 69 卡片画廊；懒加载最多 24 个活动场景）
 ```
 
 Historical engine / VFX integration snapshot (2026-12-23, orchestrator gate record from before the DSL-only demo migration; retained as a performance/regression baseline, not current gallery acceptance):
@@ -246,7 +246,7 @@ Historical engine / VFX integration snapshot (2026-12-23, orchestrator gate reco
 | WASM | **2,229,202 bytes**; SHA-256 `ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957` |
 | raw ABI | **429 functions / 1 memory export / 351 `.mbti` signatures / 420 documented-JS names**; zero imports |
 | `.pxs` preflight | Historical record: **18 files / 21 scenes / 2 asset libraries** all passed; the current corpus is **25 files / 74 scenes / 2 asset libraries** |
-| `.pxs` gallery manifest acceptance | **73 unique cards / 235 frozen golden comparisons** |
+| `.pxs` gallery manifest acceptance | **69 unique cards / 235 frozen golden comparisons** |
 | Main VFX regression | 244 effects / 21 categories / 2054 frames; policy `vfx-raw-frame-v2@2`; baseline `e4620f937dc1bd90d439b6d1fa70a0a473347758bacddb3a7352d37bb4c3ad7b`; manifest `2c44d3f41924ecb89a3b25ac813e6ec3b039e23bd78eff3a6cba225e2ee50968` |
 | raw VFX invariant | baseline `6c640962ff7c96c3cdb378410cd6ad0776c6a593c76664fd7bf2cee61301624c`; manifest `42865b8c01eceb3d5b1a3f06cb389829fa5a6b0cb013add27e932c00136bb99a` |
 | VFX acceptance | 244 effects / 21 categories / 732 events; **5789.1ms** |
@@ -298,11 +298,11 @@ Holy A/B auxiliary results (effect 145, 30 frames + 5 warmup frames per workload
 
 The final statistics for the Holy auxiliary report comparison are **total=42, improve=41, regress=0**, with aggregate `before2=82.682345ms → after2=63.755557ms` and ratio **0.771090** (approximately 22.89% lower). Detailed Holy A/B results for 1× / 2× are shown above; Holy remains an auxiliary report, and the approved gate remains gallery bench.
 
-Current gallery acceptance record: the flat manifest contains **73 unique cards**, and `accept:pxs` performs **235 frozen golden comparisons**. The old six-tab / 64-canvas browser record is retained only as pre-migration history, not current UI acceptance evidence; legacy navigation screenshots have been removed from the README pending recapture.
+Current gallery acceptance record: the flat manifest contains **69 unique cards**, and `accept:pxs` performs **235 frozen golden comparisons**. The old six-tab / 64-canvas browser record is retained only as pre-migration history, not current UI acceptance evidence; legacy navigation screenshots have been removed from the README pending recapture.
 
 ## 6. Demo Pages
 
-- **`demo/index.html`**: one minimal demo gallery, not part of the public API. The flat `demo/pxs-manifest.js` manifest generates **73 unique cards** in seven content categories; the old six tabs / panels and marketing-style panel introductions are gone.
+- **`demo/index.html`**: one minimal demo gallery, not part of the public API. The flat `demo/pxs-manifest.js` manifest generates **69 unique cards** in seven content categories; the old six tabs / panels and marketing-style panel introductions are gone.
 - **Controller and lifetime**: `demo/pxs-app.js` reads `describe`, calls `setParams`/`render`, and blits `imageData`; one WASM instance and one rAF serve the gallery. Lazy loading keeps at most **24 scenes active**, destroying scene/library handles for offscreen or filtered cards and reloading them when needed.
 - **Filtering and deep links**: category/search state is written to `?category=<id>&q=<text>` with `replaceState`; card titles use `#<card-id>` to reveal, scroll to, and load their target, and filtering clears a stale hash.
 - **Compatibility entry points**: `demo/dsl.html` and `demo/showcase.html` open the unified gallery and no longer correspond to independent panels.
@@ -310,7 +310,7 @@ Current gallery acceptance record: the flat manifest contains **73 unique cards*
 | Content category | Cards |
 |---|---:|
 | Characters, Creatures & Machines | 7 |
-| Worlds, Architecture & Space | 24 |
+| Worlds, Architecture & Space | 20 |
 | Objects & Material Studies | 7 |
 | Animation & Physics | 4 |
 | Effects & Actions | 5 |
@@ -318,12 +318,13 @@ Current gallery acceptance record: the flat manifest contains **73 unique cards*
 | Tools & Techniques | 11 |
 
 Card source families and counts: Labs 22, classic DSL 17, native Showcase 8, Indexed Art 9,
-output profiles 4, Creature Foundry 6, VFX Foundry 2, and Windsong 5. The gallery includes four
+output profiles 4, Creature Foundry 6, VFX Foundry 2, and Windsong 1. The gallery includes four
 `indexed_profile.pxs` cards and excludes the duplicate standalone `3d_blackhole.pxs` card;
-legacy manifest fields are used only for frozen-golden mapping. The five wide Windsong cards use
-`legacyPanel: 'dsl'` as their non-golden identity and auto-play the five 2D scenes of
-`windsong.pxs` through `loopMs`; `windsong.pxs` intentionally keeps the legacy RGBA palette
-without index quantization so the live gallery retains interactive frame rates.
+legacy manifest fields are used only for frozen-golden mapping. The single wide `windsong` card
+uses the manifest `sequence` to play all five 2D scenes of `windsong.pxs` continuously on one
+canvas (3.0 / 5.0 / 5.2 / 5.2 / 8.6 seconds, 27 seconds total) and loop; `legacyPanel: 'dsl'` is
+its non-golden identity, and `windsong.pxs` intentionally keeps the legacy RGBA palette without
+index quantization so the live gallery retains interactive frame rates.
 
 **Indexed Art** uses typed `art` assets and ordinary 2D entities in
 `art_sand_ruins.pxs`, no longer `generator indexed_art`. All seven stages

@@ -222,7 +222,7 @@ pf.field.normal(x, y, seed);
 
 ## 5. 首批实施顺序
 
-> 以下 Sprint 状态是历史实施记录。文中的标签、面板、栏目与 canvas 数量描述当时演示，不代表当前单画廊；当前演示为 73 张唯一卡片，详见 [`demo/README.zh-CN.md`](../demo/README.zh-CN.md)。
+> 以下 Sprint 状态是历史实施记录。文中的标签、面板、栏目与 canvas 数量描述当时演示，不代表当前单画廊；当前演示为 69 张唯一卡片，详见 [`demo/README.zh-CN.md`](../demo/README.zh-CN.md)。
 
 ### Sprint 1：渲染质量与曲线地基
 

@@ -43,7 +43,8 @@
     let vfxSelection = { selected: 233, effect: 233, seed: 17 };
 
     function handleReserve(card) {
-      return 1 + ((card.definition.libraries || []).length);
+      const chapterCount = card.definition.sequence ? card.definition.sequence.length : 1;
+      return chapterCount + ((card.definition.libraries || []).length);
     }
 
     function activeCards() {

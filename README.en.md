@@ -82,11 +82,11 @@ npm run verify     # Full build, tests, ABI, smoke, preflight, Art, and VFX gate
 | `docs/USAGE.md` | Public `pixel-foundry` / `pf.dsl` guide: installation, describe/setParams, rendering, output, lifecycle, and verification; `docs/USAGE.en.md` is the English version |
 | `docs/INTERNAL-ABI.md` | Maintainer-only raw WASM pointers, memory, parameter ABI, and regression contracts |
 | `docs/RESEARCH-DIRECTIONS.md` | Mappings to arXiv graphics/mathematics papers, theoretical synthesis, project directions, and implementation priorities |
-| `demo/index.html` + `demo/unified-app.js` + `demo/pxs-app.js` + `demo/pxs-manifest.js` + `demo/demo.css` | One demo gallery: a flat manifest generates 73 unique cards in seven content categories, all `.pxs`-driven with one WASM instance and one render loop. Lazy loading keeps at most 24 scenes active and destroys handles for offscreen or filtered cards |
-| `demo/scenes/**/*.pxs` | 25 `.pxs` files: 23 scene sources (74 scenes) and 2 asset libraries; the gallery selects 73 unique cards, including four `indexed_profile.pxs` cards and excluding the duplicate standalone `3d_blackhole.pxs` card |
+| `demo/index.html` + `demo/unified-app.js` + `demo/pxs-app.js` + `demo/pxs-manifest.js` + `demo/demo.css` | One demo gallery: a flat manifest generates 69 unique cards in seven content categories, all `.pxs`-driven with one WASM instance and one render loop. Lazy loading keeps at most 24 scenes active and destroys handles for offscreen or filtered cards |
+| `demo/scenes/**/*.pxs` | 25 `.pxs` files: 23 scene sources (74 scenes) and 2 asset libraries; the gallery selects 69 unique cards, including four `indexed_profile.pxs` cards and excluding the duplicate standalone `3d_blackhole.pxs` card |
 | `demo/dsl.html`, `demo/showcase.html` | Legacy compatibility entry points into the unified gallery; they no longer correspond to independent panels |
 | `docs/`, `DESIGN.en.md` | Engine design and DSL specification |
-| `engine/scripts/smoke.mjs`, `engine/scripts/preflight.mjs`, `engine/scripts/bench.mjs`, `engine/scripts/pxs-manifest-acceptance.mjs`, `engine/scripts/art-acceptance.mjs`, `engine/scripts/creature-acceptance.mjs`, `engine/scripts/creature-action-acceptance.mjs`, `engine/scripts/creature-effect-acceptance.mjs`, `engine/scripts/vfx-acceptance.mjs`, `build.sh` | Node smoke/pixel golden hashes, recursive `.pxs` preflight, rendering benchmarks, 73-card / 235-frozen-golden acceptance, the compositional Art regression gate, Creature Foundry acceptance (the latter can export gallery cards with `--png=directory`), and MoonBit WASM release build |
+| `engine/scripts/smoke.mjs`, `engine/scripts/preflight.mjs`, `engine/scripts/bench.mjs`, `engine/scripts/pxs-manifest-acceptance.mjs`, `engine/scripts/art-acceptance.mjs`, `engine/scripts/creature-acceptance.mjs`, `engine/scripts/creature-action-acceptance.mjs`, `engine/scripts/creature-effect-acceptance.mjs`, `engine/scripts/vfx-acceptance.mjs`, `build.sh` | Node smoke/pixel golden hashes, recursive `.pxs` preflight, rendering benchmarks, 69-card / 235-frozen-golden acceptance, the compositional Art regression gate, Creature Foundry acceptance (the latter can export gallery cards with `--png=directory`), and MoonBit WASM release build |
 | `engine/scripts/vfx-regression.mjs`, `engine/scripts/vfx-raw-invariant.mjs`, `engine/scripts/vfx-contract.mjs`, `engine/scripts/vfx-coverage-policy.json`, `engine/scripts/vfx-golden.json`, `engine/scripts/vfx-raw-golden.json` | Frozen goldens for 244 VFX effects across 2054 frames at 1×/2×; validates index/RGBA/light/display/raw fieldDisplay/coverage/palette/materials/generation, coverage statistics, debug data, metadata, and the versioned coverage policy. Both regression entry points share the candidate/diff/manifest/promote/check CLI; authorization and sampling are separate, with per-frame diffs reviewed by `(effect, scale, canonicalTick, seed, channels)` |
 | `engine/scripts/vfx-holy-bench.mjs`, `engine/scripts/vfx-gallery-bench.mjs` | Holy pillar native-frame/card/gallery benchmarks, plus same-process interleaved AB/BA runs, 5 rounds, nearest-rank median/p95, memory high-water marks, and gallery/card/lab/selected-seed pixel-sequence gates |
 | `engine/scripts/vfx-file-guard.mjs` | Saves/verifies source-file SHA snapshots; excludes `_build/.git/node_modules`, WASM/SHA sidecars, `.mbti`, and all golden/manifest files from the three orchestrators |
@@ -107,19 +107,19 @@ The following commands assume the repository root by default. The repository alr
    ```
 
 2. Open the single demo gallery at <http://127.0.0.1:8898/demo/index.html>. Do not double-click the HTML to use it via `file://`; WASM and scene files must be loaded over HTTP. The gallery is a minimal demo shell, not part of the public API.
-3. Browse or filter 73 unique cards. The flat `demo/pxs-manifest.js` manifest generates cards by content; the old six tabs / panels and marketing-style panel introductions are gone:
+3. Browse or filter 69 unique cards. The flat `demo/pxs-manifest.js` manifest generates cards by content; the old six tabs / panels and marketing-style panel introductions are gone:
 
    | Content category | Cards |
    |---|---:|
    | Characters, Creatures & Machines | 7 |
-   | Worlds, Architecture & Space | 24 |
+   | Worlds, Architecture & Space | 20 |
    | Objects & Material Studies | 7 |
    | Animation & Physics | 4 |
    | Effects & Actions | 5 |
    | Pixel Art & Stylization | 15 |
    | Tools & Techniques | 11 |
 
-   The gallery includes four `indexed_profile.pxs` cards and excludes the duplicate standalone `3d_blackhole.pxs` card. `windsong.pxs` adds five wide cards for the original high-definition pixel desert pilgrimage: `windsong-title`, `windsong-dunes`, `windsong-ruins`, `windsong-gale`, and `windsong-summit`; all render live and loop automatically, with no MP4 or external assets.
+   The gallery includes four `indexed_profile.pxs` cards and excludes the duplicate standalone `3d_blackhole.pxs` card. `windsong.pxs` adds one wide `windsong` card that plays the complete 27-second original high-definition pixel desert pilgrimage live: one canvas sequences five internal `.pxs` scenes for 3.0 / 5.0 / 5.2 / 5.2 / 8.6 seconds and loops automatically, with no interaction, split cards, MP4, or external assets.
 4. Use category and search filters; current state is written to `?category=<id>&q=<text>` with `replaceState`. Every card title is a `#<card-id>` deep link that reveals, scrolls to, and loads its target, and filtering clears a stale card hash. Controls come from each scene's `.pxs` `describe` metadata and support play / pause, restart, seek, and parameter changes. The controller only manages UI state and calls `setParams`, `render`, and `putImageData`.
 5. VFX gallery and inspector selection remain linked:
    - Clicking a gallery card selects the effect and resets its time to 0; the inspector shows the name, category, duration, fps, loop / one-shot status, and event timings.
@@ -179,8 +179,8 @@ node engine/scripts/vfx-respawn-contract.mjs --static
 # node engine/scripts/vfx-respawn-contract.mjs
 ```
 
-`demo:check` follows `demo:contract` and validates the single-gallery 73-card
-manifest, taxonomy, and source structure. `accept:pxs` covers 73 unique gallery
+`demo:check` follows `demo:contract` and validates the single-gallery 69-card
+manifest, taxonomy, and source structure. `accept:pxs` covers 69 unique gallery
 cards and 235 frozen golden comparisons. `art:accept` runs immediately afterward
 as the compositional regression gate for typed `art` assets and ordinary 2D
 entities. All three are included in `verify` / `verify:ci`.
@@ -301,7 +301,7 @@ scene demo 160x90 space=2d {
 ```
 
 `demo/scenes/` contains 25 `.pxs` files: 23 scene sources (74 scenes) and 2 asset
-libraries. The gallery selects 73 unique cards, including four
+libraries. The gallery selects 69 unique cards, including four
 `indexed_profile.pxs` cards and excluding the duplicate standalone
 `3d_blackhole.pxs` card. Main scene families:
 
@@ -358,7 +358,7 @@ return borrowed views, so copy before retaining a frame.
 
 ### Art Demo Path
 
-The gallery's 73 cards are categorized by content from a flat manifest. A
+The gallery's 69 cards are categorized by content from a flat manifest. A
 manifest family describes provenance and frozen-golden mapping, not a navigation
 panel. All cards are `.pxs`-driven through the generic `demo/pxs-app.js`
 controller; JavaScript does not parse the DSL or draw scene pixels.
@@ -466,7 +466,7 @@ Historical engine / VFX integration snapshot (2026-12-23, orchestrator gate reco
 | Single WASM artifact | **2,229,202 bytes**; SHA-256 `ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957` |
 | Raw ABI | **429 functions / 1 memory export / 351 `.mbti` signatures / 420 documented-JS names**; zero imports |
 | `.pxs` preflight | Historical record: **18 files, 21 scenes, 2 asset libraries** all passed; the current corpus is **25 files, 74 scenes, 2 asset libraries** |
-| `.pxs` gallery manifest acceptance | **73 unique cards / 235 frozen golden comparisons** |
+| `.pxs` gallery manifest acceptance | **69 unique cards / 235 frozen golden comparisons** |
 | Main VFX regression | 244 effects / 21 categories / 2054 frames; policy `vfx-raw-frame-v2@2`; baseline `e4620f937dc1bd90d439b6d1fa70a0a473347758bacddb3a7352d37bb4c3ad7b`; manifest `2c44d3f41924ecb89a3b25ac813e6ec3b039e23bd78eff3a6cba225e2ee50968` |
 | Raw VFX invariant | Same 244 / 21 / 2054; baseline `6c640962ff7c96c3cdb378410cd6ad0776c6a593c76664fd7bf2cee61301624c`; manifest `42865b8c01eceb3d5b1a3f06cb389829fa5a6b0cb013add27e932c00136bb99a` |
 | VFX acceptance | 244 effects / 21 categories / 732 events; loop seams, empty end frames, palettes, and deterministic seeks passed; **5789.1ms** |
@@ -507,7 +507,7 @@ The values above come from the supplied pre-migration orchestrator gate, gallery
 - `node engine/scripts/smoke.mjs`: 30 native surfaces + mathematical canvas APIs + Warp/Curve/SDF/PBR/Fourier/Grammar/Grid/Geometry/Flame/HQ SDK + handle SDK + 12 single-scene `.pxs` files + a two-scene reuse `.pxs` file (fixed FNV golden hashes for warm/cool at 0/1000/2000ms) + cross-file/nested asset libraries + multi-error diagnostics and handle lifecycle; it also validates fixed pixel golden hashes, 16/32-color indexed palette membership, 16/32/64 Art hero-frame goldens, 10 creatures × native / 3× HD goldens, exact palette indices, 4 looping gallery cards, 10 action / target goldens and 4 body-state goldens, 6 pure-function effect goldens, and the VFX Foundry 244-entry registry, 21 categories, and 12 critter goldens.
 - Existing `bench.mjs` benchmark records (not part of this final gate summary): one 500-frame measurement was approximately **9.0–37.4 ms/frame (26.8–110.8 FPS)**, varying with machine load; `--suite=performance --rounds=5` additionally covers median/p95 for long-contour Fourier, offscreen transmission, scale=4 stacks, and outlined/plain static/dynamic rigs. For `--suite=art --frames=300 --rounds=5`, 256×224 static cold generation had median **8.96ms / p95 18.50ms**, animated cold generation median **8.42ms / p95 12.78ms**, and warm cache approximately **0.0002ms**. `--suite=creature` measured looping native-frame median **0.66ms / p95 0.68ms**, 3× HD frames **3.47ms**, stage + pipeline cards **9.41ms**, and action sheet + palette cards **15.80ms**; fixed-tick action frames (including target) median **1.36ms**, and action + effect cards **1.94ms** (values vary with machine load). Related optimizations include three-row HQ YUV caching, stack voxel shading caches, transmission offscreen early exits and direction reuse, rig pose/order reuse, regional outlines, single-pass thick lines, and handle-pool prechecks.
 - Indexed Art fixed-tick artifacts: `screenshots/keyframe_t0000_p16.png`, `keyframe_t0000_p32.png`, `keyframe_t0000_p64.png`, `animation_t0000_p16/p32/p64.png`, `animation_t0012_p16/p32/p64.png`, and `art_lab_t0000.png`; Creature Foundry provides `screenshots/creatures_roster.png` (stage cards for ten creatures) and `screenshots/creature_<n>_<name>.png` (five cards per creature: stage / pipeline / action sheet / palette / action effects, composited from WASM framebuffers); additional files include `screenshots/creature_action_<n>_<name>.png`, `creature_actions_roster.png`, `creature_status_<1..4>_traveler.png`, and `creature_statuses_roster.png`; pure-function effects additionally provide `creature_effect_<n>_<name>_events.png` event contact sheets and `creature_effects_roster.png`; VFX Foundry additionally provides 21 `vfx_<category>_contact.png` category contact sheets and `vfx_roster.png`. Correctness goldens use decoded index/RGBA/light hashes and do not depend on the PNG encoder.
-- Current gallery acceptance record: the flat manifest contains **73 unique cards**, and `accept:pxs` performs **235 frozen golden comparisons**. The old six-panel / 64-canvas browser record is pre-migration history and is no longer evidence for current UI acceptance. Legacy navigation screenshots have been removed from the README pending recapture after the gallery redesign; Art / Creature / VFX pixel screenshots remain.
+- Current gallery acceptance record: the flat manifest contains **69 unique cards**, and `accept:pxs` performs **235 frozen golden comparisons**. The old six-panel / 64-canvas browser record is pre-migration history and is no longer evidence for current UI acceptance. Legacy navigation screenshots have been removed from the README pending recapture after the gallery redesign; Art / Creature / VFX pixel screenshots remain.
 
 ## License
 

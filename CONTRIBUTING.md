@@ -14,7 +14,7 @@ keep changes aligned with the pixel-engine baseline.
 ## Repository layout
 
 - `engine/`: MoonBit engine, public/internal WASM packages, tests, and validation scripts.
-- `demo/`: dependency-free browser demo with one 73-card gallery generated from
+- `demo/`: dependency-free browser demo with one 69-card gallery generated from
   the flat `demo/pxs-manifest.js` manifest and driven by the generic
   `demo/pxs-app.js` controller. Lazy loading keeps at most 24 scenes active and
   destroys offscreen or filtered cards.
@@ -42,7 +42,7 @@ keep changes aligned with the pixel-engine baseline.
   candidate/diff/manifest/promote lifecycle.
 - Run `npm run api:check`, `npm run docs:check`, `npm run demo:contract`,
   `npm run demo:check`, `npm run accept:pxs`, `npm run art:accept`, and
-  `npm run verify` before opening a pull request. `accept:pxs` covers 73 unique
+  `npm run verify` before opening a pull request. `accept:pxs` covers 69 unique
   cards and 235 frozen golden comparisons. `demo:contract`, `demo:check`,
   `accept:pxs`, and `art:accept` are also part of `verify` / `verify:ci`;
   `demo:check` follows `demo:contract`, and `art:accept` runs after `accept:pxs`

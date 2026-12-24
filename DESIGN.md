@@ -196,8 +196,8 @@ node engine/scripts/check-raw-abi.mjs # 实际 WASM 导出 / .mbti / JS 名称�
 node engine/scripts/check-public-api.mjs # 公共 loader/version/pf.dsl 边界
 npm run docs:check       # Markdown fences 与本地链接
 npm run demo:contract                    # 通用 .pxs 演示控制器契约
-npm run demo:check                        # 单画廊 73 卡片清单、分类与源码结构契约
-npm run accept:pxs                       # 73 张唯一画廊卡片 / 235 次冻结黄金比较
+npm run demo:check                        # 单画廊 69 卡片清单、分类与源码结构契约
+npm run accept:pxs                       # 69 张唯一画廊卡片 / 235 次冻结黄金比较
 npm run art:accept                       # 组合式 Art 回归门禁：typed art + 2D entity + indexed 输出
 node engine/scripts/smoke.mjs         # 原生表面 + 句柄 SDK + .pxs 场景 + 诊断 + 像素黄金哈希
 node engine/scripts/art-acceptance.mjs --tick=0  # 静态/动画 indexed profile、palette/ramp/dither、seek 确定性
@@ -228,7 +228,7 @@ node engine/scripts/vfx-gallery-bench.mjs --baseline=/tmp/pf-pre-ws3.wasm --cand
 node engine/scripts/vfx-holy-bench.mjs --frames=30 --warmup=5 --golden=engine/scripts/vfx-golden.json --baseline=/tmp/pf-holy-before.json --compare=1.10 --max-memory-growth=0 --out=/tmp/pf-holy-after.json
 node engine/scripts/bench.mjs --suite=creature --frames=300 --rounds=5 --json
 node engine/scripts/preflight.mjs --all --times=3  # 递归库依赖 + 全 .pxs 逐场景 0/1000/2000ms preflight
-# 浏览器：npm run demo → /demo/index.html（单个 73 卡片画廊；懒加载最多 24 个活动场景）
+# 浏览器：npm run demo → /demo/index.html（单个 69 卡片画廊；懒加载最多 24 个活动场景）
 ```
 
 历史引擎 / VFX 集成快照（2026-12-23，DSL-only 演示迁移前的编排器门禁记录；保留为性能/回归基准，不代表当前画廊验收）：
@@ -240,7 +240,7 @@ node engine/scripts/preflight.mjs --all --times=3  # 递归库依赖 + 全 .pxs 
 | WASM | **2,229,202 bytes**；SHA-256 `ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957` |
 | raw ABI | **429 functions / 1 memory export / 351 `.mbti` signatures / 420 documented-JS names**；零 import |
 | `.pxs` preflight | 历史记录：**18 文件 / 21 场景 / 2 资产库**全部通过；当前语料为 **25 文件 / 74 场景 / 2 资产库** |
-| `.pxs` 画廊清单验收 | **73 张唯一卡片 / 235 次冻结黄金比较** |
+| `.pxs` 画廊清单验收 | **69 张唯一卡片 / 235 次冻结黄金比较** |
 | 主 VFX 回归 | 244 effects / 21 categories / 2054 frames；policy `vfx-raw-frame-v2@2`；baseline `e4620f937dc1bd90d439b6d1fa70a0a473347758bacddb3a7352d37bb4c3ad7b`；manifest `2c44d3f41924ecb89a3b25ac813e6ec3b039e23bd78eff3a6cba225e2ee50968` |
 | raw VFX 不变量 | baseline `6c640962ff7c96c3cdb378410cd6ad0776c6a593c76664fd7bf2cee61301624c`；manifest `42865b8c01eceb3d5b1a3f06cb389829fa5a6b0cb013add27e932c00136bb99a` |
 | VFX acceptance | 244 effects / 21 categories / 732 events；**5789.1ms** |
@@ -292,11 +292,11 @@ Holy A/B 辅助结果（effect 145，每负载 30 帧 + 5 warmup，`failures=[]`
 
 Holy 辅助报告比较的最终统计为 **total=42、improve=41、regress=0**，汇总 `before2=82.682345ms → after2=63.755557ms`，ratio **0.771090**（约降低 22.89%）。Holy A/B 的 1× / 2× 详细结果见上表；Holy 仍只是辅助报告，批准门禁仍是 gallery bench。
 
-当前画廊验收记录：扁平清单包含 **73 张唯一卡片**，`accept:pxs` 执行 **235 次冻结黄金比较**。旧六标签 / 64-canvas 浏览器记录仅保留为迁移前历史，不再作为当前 UI 验收证据；旧导航截图已从 README 移除，待重新采集。
+当前画廊验收记录：扁平清单包含 **69 张唯一卡片**，`accept:pxs` 执行 **235 次冻结黄金比较**。旧六标签 / 64-canvas 浏览器记录仅保留为迁移前历史，不再作为当前 UI 验收证据；旧导航截图已从 README 移除，待重新采集。
 
 ## 6. 演示页面
 
-- **`demo/index.html`**：最小化的单一演示画廊，不是公共 API。扁平清单 `demo/pxs-manifest.js` 生成 **73 张唯一卡片**，按 7 类内容组织；旧六标签 / 六面板与营销式面板介绍已移除。
+- **`demo/index.html`**：最小化的单一演示画廊，不是公共 API。扁平清单 `demo/pxs-manifest.js` 生成 **69 张唯一卡片**，按 7 类内容组织；旧六标签 / 六面板与营销式面板介绍已移除。
 - **控制器与生命周期**：`demo/pxs-app.js` 读取 `describe`、调用 `setParams/render` 并 blit `imageData`；一个 WASM 实例与一个 rAF 服务整个画廊。懒加载最多同时保留 **24 个活动场景**，离屏或被过滤的卡片会销毁场景 / 库句柄，需要时再加载。
 - **过滤与深链接**：分类与搜索状态通过 `replaceState` 写入 `?category=<id>&q=<text>`；卡片标题使用 `#<card-id>`，打开后显示、滚动并加载目标，过滤时清除失效 hash。
 - **兼容入口**：`demo/dsl.html` 与 `demo/showcase.html` 跳转统一画廊，不再对应独立面板。
@@ -304,7 +304,7 @@ Holy 辅助报告比较的最终统计为 **total=42、improve=41、regress=0**�
 | 内容分类 | 卡片数 |
 |---|---:|
 | 角色、生物与机械 | 7 |
-| 世界、建筑与空间 | 24 |
+| 世界、建筑与空间 | 20 |
 | 物件与材质研究 | 7 |
 | 动画与物理 | 4 |
 | 特效与动作 | 5 |
@@ -312,10 +312,11 @@ Holy 辅助报告比较的最终统计为 **total=42、improve=41、regress=0**�
 | 工具与技术 | 11 |
 
 卡片来源族与数量：Labs 22、经典 DSL 17、原生 Showcase 8、Indexed Art 9、输出 profile 4、
-Creature Foundry 6、VFX Foundry 2、Windsong 5。画廊包含 `indexed_profile.pxs` 的 4 张卡片，并排除重复的
-独立 `3d_blackhole.pxs` 卡片；manifest 中的 legacy 字段只用于冻结黄金映射。Windsong 的五张宽卡片
-通过 `legacyPanel: 'dsl'` 保持无冻结黄金的普通卡片身份，使用 `windsong.pxs` 的五个 2D scene 与
-`loopMs` 自动播放；`windsong.pxs` 有意采用无索引量化的 legacy RGBA 色板以保留实时帧率。
+Creature Foundry 6、VFX Foundry 2、Windsong 1。画廊包含 `indexed_profile.pxs` 的 4 张卡片，并排除重复的
+独立 `3d_blackhole.pxs` 卡片；manifest 中的 legacy 字段只用于冻结黄金映射。Windsong 只有一张宽卡片
+`windsong`，通过 manifest 的 `sequence` 在同一画布上连续播放 `windsong.pxs` 的五个 2D scene
+（3.0 / 5.0 / 5.2 / 5.2 / 8.6 秒，总计 27 秒）并循环；`legacyPanel: 'dsl'` 保持其无冻结黄金身份，
+`windsong.pxs` 有意采用无索引量化的 legacy RGBA 色板以保留实时帧率。
 
 **Indexed Art** 使用 `art_sand_ruins.pxs` 中的 typed `art` 资产与普通 2D 实体，不再使用
 `generator indexed_art`。七个 stage `field/material/palette/ramp/animation/dither/output`

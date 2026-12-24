@@ -15,7 +15,7 @@ See @README.md for project overview and @package.json for available npm/pnpm com
 - `.pxs` is the only public creation/rendering DSL. The `pixel-foundry` package exposes only `loadPixelFoundry`, `pf.version`, and `pf.dsl`.
 - `pixel-foundry-wasm` is the raw/internal ABI package for benchmarks, contracts, and advanced hosts; it is not the recommended application API.
 - Public Indexed Art uses a closed typed `art` asset composed into an ordinary 2D `entity art=<name>`; raw `pf_art_*` remains an internal regression/benchmark oracle, and public `pf.dsl` is unchanged.
-- The demo is one `.pxs`-driven gallery with 73 unique cards from a flat manifest. Lazy loading keeps at most 24 scenes active and destroys offscreen or filtered cards while preserving VFX gallery/inspector links.
+- The demo is one `.pxs`-driven gallery with 69 unique cards from a flat manifest. Lazy loading keeps at most 24 scenes active and destroys offscreen or filtered cards while preserving VFX gallery/inspector links.
 - Keep every MoonBit `.mbt` file at or below 500 lines. Prefer small typed modules over large facades or arbitrary script/function-pointer extension points.
 
 ## Common Workflows

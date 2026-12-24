@@ -24,7 +24,7 @@ for (const file of removedFiles) {
 const html = await readDemo('index.html');
 const manifest = await loadPxsManifest(demoDir);
 const { scenes } = await validatePxsManifest(manifest, demoDir);
-assert.equal(scenes.length, 73, 'demo gallery must expose exactly 73 cards');
+assert.equal(scenes.length, 69, 'demo gallery must expose exactly 69 cards');
 assert.equal(/<canvas\b/i.test(html), false, 'demo/index.html must stay a minimal shell without hardcoded canvases');
 assert.equal(legacyHtmlId.test(html), false, 'demo/index.html still contains legacy tab-*/panel-* IDs');
 
@@ -90,4 +90,4 @@ assert.ok(
   'gallery must attach generated cards to the DOM',
 );
 
-console.log('DEMO SOURCE CONTRACT OK: 73 manifest-generated cards; pf.dsl/PFPxsApp only; legacy tabs, panels, facades, and controllers are absent');
+console.log('DEMO SOURCE CONTRACT OK: 69 manifest-generated cards; pf.dsl/PFPxsApp only; legacy tabs, panels, facades, and controllers are absent');

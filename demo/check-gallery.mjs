@@ -1,4 +1,4 @@
-// Source-level acceptance for the demo-only 73-card gallery.
+// Source-level acceptance for the demo-only 69-card gallery.
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -18,7 +18,7 @@ const categoryMembers = {
     'scene', 'field', 'grammar', 'scene-2d', 'scene-25d', 'scene-reuse0', 'scene-reuse1',
     'scene-gallery', 'scene-library0', 'scene-library1', 'scene-nested', 'scene-solar',
     'scene-atmosphere', 'scene-city', 'scene-rotunda', 'gallery', 'atmosphere', 'solar', 'city',
-    'windsong-title', 'windsong-dunes', 'windsong-ruins', 'windsong-gale', 'windsong-summit',
+    'windsong',
   ],
   objects: ['blend', 'pbr', 'transmittance', 'scene-3d', 'scene-matrix', 'studio', 'creaturePalette'],
   animation: ['timeline', 'scene-bouncer', 'physics', 'creatureMotion'],
@@ -33,7 +33,7 @@ const categoryMembers = {
     'geometry', 'creaturePipeline',
   ],
 };
-const categoryCounts = { characters: 7, worlds: 24, objects: 7, animation: 4, effects: 5, 'pixel-art': 15, tools: 11 };
+const categoryCounts = { characters: 7, worlds: 20, objects: 7, animation: 4, effects: 5, 'pixel-art': 15, tools: 11 };
 const categoryLabels = {
   characters: '角色、生物与机械',
   worlds: '世界、建筑与空间',
@@ -45,9 +45,9 @@ const categoryLabels = {
 };
 
 assert.ok(Array.isArray(scenes), 'manifest.scenes must be a flat array');
-assert.equal(scenes.length, 73, 'expected exactly 73 cards');
-assert.equal(new Set(scenes.map((scene) => scene.id)).size, 73, 'card IDs must be unique');
-assert.equal(new Set(scenes.map((scene) => scene.canvas)).size, 73, 'canvas IDs must be unique');
+assert.equal(scenes.length, 69, 'expected exactly 69 cards');
+assert.equal(new Set(scenes.map((scene) => scene.id)).size, 69, 'card IDs must be unique');
+assert.equal(new Set(scenes.map((scene) => scene.canvas)).size, 69, 'canvas IDs must be unique');
 for (const scene of scenes) assert.equal(scene.id, scene.canvas, `${scene.id}: card ID must equal canvas ID`);
 for (const panel of ['labs', 'dsl', 'showcase', 'art', 'creatures', 'vfx']) {
   assert.equal(Object.hasOwn(manifest, panel), false, `legacy panel section ${panel} must be removed`);
@@ -101,6 +101,21 @@ for (const id of ['vfxGallery', 'vfxStage']) {
   assert.equal(scene.clock, 'exact');
   assert.equal(scene.quantize, false);
 }
+const windsong = scenes.find((entry) => entry.id === 'windsong');
+assert.ok(windsong, 'missing continuous Windsong card');
+assert.equal(windsong.file, './scenes/windsong.pxs');
+assert.equal(windsong.layout, 'wide');
+assert.equal(windsong.transport, 'none');
+assert.equal(windsong.loopMs, 27000);
+assert.equal(windsong.fps, 30);
+assert.equal(windsong.quantize, true);
+assert.deepEqual(windsong.sequence, [
+  { sceneIndex: 0, durationMs: 3000 },
+  { sceneIndex: 1, durationMs: 5000 },
+  { sceneIndex: 2, durationMs: 5200 },
+  { sceneIndex: 3, durationMs: 5200 },
+  { sceneIndex: 4, durationMs: 8600 },
+]);
 
 const golden = JSON.parse(await readFile(resolve(demoDir, '../engine/scripts/pxs-pre-unification-golden.json'), 'utf8'));
 const goldenEntries = new Set();
@@ -137,9 +152,11 @@ assert.match(gallery, /requestAnimationFrame/);
 assert.match(gallery, /window\.__pfDemoGallery\s*=\s*api/);
 assert.match(pxsApp, /function renderCardControls/);
 assert.match(pxsApp, /scene\.timeMs \+= delta/);
-assert.match(pxsApp, /pf\.dsl\.render\(scene\.handle, scene\.timeMs\)/);
+assert.match(pxsApp, /const renderTimeMs = scene\.timeMs - scene\.chapter\.startMs/);
+assert.match(pxsApp, /pf\.dsl\.render\(scene\.handle, renderTimeMs\)/);
 assert.match(pxsApp, /if \(scene\.definition\.quantize\)/);
+assert.match(pxsApp, /scene\.chapters/);
 assert.match(unifiedApp, /Gallery\.create\(/);
 assert.equal(/panelKeys|panel-/.test(unifiedApp), false, 'unified bootstrap retains gallery policy');
 
-console.log('DEMO GALLERY CHECK OK: 73 unique cards, exact categories, 4 profiles, 1 blackhole, 235 goldens, minimal shell, lazy gallery controller split');
+console.log('DEMO GALLERY CHECK OK: 69 unique cards, exact categories, 4 profiles, 1 blackhole, 235 goldens, continuous Windsong sequence, minimal shell, lazy gallery controller split');

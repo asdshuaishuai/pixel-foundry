@@ -13,7 +13,7 @@
 ## 仓库结构
 
 - `engine/`：MoonBit 引擎、公共/内部 WASM 包、测试和验证脚本。
-- `demo/`：无依赖的浏览器演示；扁平清单 `demo/pxs-manifest.js` 生成单个 73 卡片画廊，由通用 `demo/pxs-app.js` 控制器驱动。懒加载最多同时保留 24 个活动场景，并销毁离屏或被过滤的卡片。
+- `demo/`：无依赖的浏览器演示；扁平清单 `demo/pxs-manifest.js` 生成单个 69 卡片画廊，由通用 `demo/pxs-app.js` 控制器驱动。懒加载最多同时保留 24 个活动场景，并销毁离屏或被过滤的卡片。
 - `docs/`：唯一 DSL 规范、公共使用指南、内部 ABI 与研究文档。
 - `screenshots/`：生成的视觉验收证据。
 
@@ -29,7 +29,7 @@
 - 仅通过经过审阅的候选（candidate）/差异（diff）/清单（manifest）/晋升（promote）生命周期，更新相关的回归黄金基准。
 - 提交拉取请求前运行 `npm run api:check`、`npm run docs:check`、
   `npm run demo:contract`、`npm run demo:check`、`npm run accept:pxs`、
-  `npm run art:accept` 与 `npm run verify`。`accept:pxs` 覆盖 73 张唯一卡片与
+  `npm run art:accept` 与 `npm run verify`。`accept:pxs` 覆盖 69 张唯一卡片与
   235 次冻结黄金比较。`demo:contract`、`demo:check`、`accept:pxs` 与
   `art:accept` 也包含在 `verify` / `verify:ci` 中；`demo:check` 紧随
   `demo:contract`，`art:accept` 在 `accept:pxs` 之后运行，是组合式 Art 回归门禁。

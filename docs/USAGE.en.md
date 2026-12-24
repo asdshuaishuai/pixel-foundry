@@ -68,7 +68,7 @@ Open <http://127.0.0.1:8898/demo/index.html>. The local server serves the
 repository root so both `demo/` and `engine/pkg/` are available; `PORT` and `HOST`
 override the defaults.
 
-The demo is one minimal, demo-only gallery, not part of the public API. Its 73
+The demo is one minimal, demo-only gallery, not part of the public API. Its 69
 unique cards are generated from the flat
 [`demo/pxs-manifest.js`](../demo/pxs-manifest.js) manifest and are all driven by
 `.pxs` through the generic [`demo/pxs-app.js`](../demo/pxs-app.js) controller:
@@ -76,13 +76,13 @@ unique cards are generated from the flat
 | Content category | Cards |
 |---|---:|
 | Characters, Creatures & Machines | 7 |
-| Worlds, Architecture & Space | 24 |
+| Worlds, Architecture & Space | 20 |
 | Objects & Material Studies | 7 |
 | Animation & Physics | 4 |
 | Effects & Actions | 5 |
 | Pixel Art & Stylization | 15 |
 | Tools & Techniques | 11 |
-| **Total** | **73** |
+| **Total** | **69** |
 
 The gallery includes four `indexed_profile.pxs` cards and excludes the duplicate
 standalone `3d_blackhole.pxs` card. The old six tabs / panels and marketing-style
@@ -416,8 +416,8 @@ node engine/scripts/vfx-regression.mjs --check engine/scripts/vfx-golden.json --
 node engine/scripts/vfx-raw-invariant.mjs --check engine/scripts/vfx-raw-golden.json --manifest engine/scripts/vfx-raw-manifest.json
 ```
 
-`demo:check` follows `demo:contract` and validates the single-gallery 73-card
-manifest, taxonomy, and source structure. `accept:pxs` covers 73 unique gallery
+`demo:check` follows `demo:contract` and validates the single-gallery 69-card
+manifest, taxonomy, and source structure. `accept:pxs` covers 69 unique gallery
 cards and 235 frozen golden comparisons. `art:accept` runs immediately afterward
 as the compositional Art regression gate, validating typed `art` assets, ordinary
 2D entities, 16/32/64-color indexed output, palette/ramp/dither A/B, and

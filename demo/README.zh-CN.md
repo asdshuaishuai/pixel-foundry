@@ -18,15 +18,15 @@ npm run demo
 本地服务器以仓库根目录为服务根目录，因此 `demo/` 和 `engine/pkg/` 均可访问。可通过设置
 `PORT` 或 `HOST` 覆盖默认值。必须使用 HTTP，不能使用 `file://`。
 
-## 单个 73 卡片画廊
+## 单个 69 卡片画廊
 
-演示是一个最小化的、仅用于演示的单一画廊。73 张唯一卡片来自扁平清单
+演示是一个最小化的、仅用于演示的单一画廊。69 张唯一卡片来自扁平清单
 [`pxs-manifest.js`](pxs-manifest.js)，按内容分类：
 
 | 分类 | 卡片数 |
 |---|---:|
 | 角色、生物与机械 | 7 |
-| 世界、建筑与空间 | 24 |
+| 世界、建筑与空间 | 20 |
 | 物件与材质研究 | 7 |
 | 动画与物理 | 4 |
 | 特效与动作 | 5 |
@@ -49,17 +49,18 @@ VFX `clarity` 只改变 VFX 画廊布局与 VFX 显示模式，不改变其它�
 `common` / 嵌套 library 场景重复加载同一个库名。可见性刷新与首帧绘制不再只依赖
 `requestAnimationFrame`；hash 深链、过滤、滚动和场景加载也会同步或通过定时器兜底刷新。
 
-## WINDSONG：实时沙海朝圣五幕
+## WINDSONG：实时连续沙海朝圣
 
-`scenes/windsong.pxs` 是自包含的 480×270 `.pxs` 源文件，将原创的《风之旅人》式沙海氛围做成五张实时画廊卡片：
-`windsong-title`（日出沙海）、`windsong-dunes`（沙丘滑行）、`windsong-ruins`（遗迹回响）、
-`windsong-gale`（风起之门）与 `windsong-summit`（光门之巅）。金色沙海、披风旅人、长围巾、布鳐、
-石拱符文、光门、风沙与光尘全部由引擎的 sprite、clip、layer、backdrop、particle 与 effect 原语绘制，
-不使用图片、字体、视频或音频素材，也不需要预先录制的 MP4。
+`scenes/windsong.pxs` 是自包含的 480×270 `.pxs` 源文件，将原创的《风之旅人》式沙海氛围做成一张实时宽卡片
+`Windsong · 金色风中的朝圣`。清单中的 `sequence` 让通用控制器在同一画布上连续播放五个内部 2D scene：
+`title`（3.0s）、`dune_run`（5.0s）、`ruins`（5.2s）、`gale`（5.2s）、`summit`（8.6s），总计 27 秒并自动循环。
+控制器会为每个 scene 独立加载句柄、换算它的本地时钟并在边界无缝切换；整段不需要交互、不需要拆成多张卡片，
+也不需要预先录制的 MP4。金色沙海、披风旅人、长围巾、布鳐、石拱符文、光门、风沙与光尘全部由引擎的
+sprite、clip、layer、backdrop、particle 与 effect 原语绘制，不使用图片、字体、视频或音频素材。
 
-五张卡片按内容归入「世界、建筑与空间」，使用 `layout: wide`、`transport: play` 与各自的 `loopMs`
-自动循环；所有像素来自公共 `pf.dsl` 的 `windsong.pxs`。源文件约 63.2 KiB，低于 65,536 字节上限；
-它使用 legacy RGBA 渲染色板而非昂贵的索引量化，在 Firefox 中五幕同时渲染约 33ms/帧。
+卡片按内容归入「世界、建筑与空间」，使用 `layout: wide`、`transport: none`（自动播放，无交互控件）和
+`loopMs: 27000`；所有像素来自公共 `pf.dsl` 的 `windsong.pxs`。源文件约 63.2 KiB，低于 65,536 字节上限；
+它使用 legacy RGBA 渲染色板而非昂贵的索引量化，在 Chromium 与 Firefox 中单卡完整序列均可稳定 60fps 实时播放。
 
 ## 空间几何验证
 
@@ -74,12 +75,13 @@ Rig Lab 的车轮现在站立在车轮的 y/z 平面内：slice z 表示轮高�
 
 ## 浏览器验证
 
-画廊已在内置 Chromium 与便携版 Firefox 162.0.1 中实际测试。两者均加载全部 73 张卡片，
+画廊已在内置 Chromium 与便携版 Firefox 162.0.1 中实际测试。两者均加载全部 69 张卡片，
 没有场景、控制台、页面或请求错误。Firefox 中 Indexed Art、Creature Stage、VFX 画廊与修正后
-Rig Lab 车轮的 canvas SHA-256 均与预期黄金完全一致。搜索 `Windsong` 时五张宽卡片同时加载并播放，
-Firefox 无头模式下五幕同时可见约 28 fps（中位帧间隔 33ms）。
+Rig Lab 车轮的 canvas SHA-256 均与预期黄金完全一致。搜索 `Windsong` 只显示一张宽卡片，五个内部
+scene 按 27 秒连续自动播放并循环；Chromium 与 Firefox 无头模式下均采样到六个场景阶段，帧率约 60fps，
+无交互控件且无报错。
 
-![Firefox 162.0.1 中的 Windsong 五幕卡片](../screenshots/windsong-gallery.png)
+![Firefox 162.0.1 中的 Windsong 连续单卡](../screenshots/windsong-gallery.png)
 
 ![Firefox 162.0.1 画廊验证](../screenshots/gallery-firefox.png)
 

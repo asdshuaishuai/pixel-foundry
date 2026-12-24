@@ -1,14 +1,14 @@
-// Shared source contract for the consolidated 73-card .pxs gallery.
+// Shared source contract for the consolidated 69-card .pxs gallery.
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 
-export const CARD_COUNT = 73;
+export const CARD_COUNT = 69;
 export const FROZEN_TIMES = [0, 500, 1000, 1500, 2000];
 export const CATEGORY_COUNTS = Object.freeze({
   characters: 7,
-  worlds: 24,
+  worlds: 20,
   objects: 7,
   animation: 4,
   effects: 5,
@@ -40,6 +40,13 @@ const profileCards = [
 ];
 const commonLibrary = { id: 'common', file: './scenes/assets/common.pxs' };
 const leafLibrary = { id: 'leaf', file: './scenes/assets/leaf.pxs', dependencies: ['common'] };
+export const WINDSONG_SEQUENCE = Object.freeze([
+  { sceneIndex: 0, durationMs: 3000 },
+  { sceneIndex: 1, durationMs: 5000 },
+  { sceneIndex: 2, durationMs: 5200 },
+  { sceneIndex: 3, durationMs: 5200 },
+  { sceneIndex: 4, durationMs: 8600 },
+]);
 
 function card(id, file, legacyPanel, sceneIndex, goldenKey = null, behavior = 'default', libraries) {
   const goldenGroup = goldenKey === null
@@ -111,11 +118,7 @@ export const EXPECTED_CARDS = Object.freeze([
   card('creatureEffect', 'creature_foundry.pxs', 'creatures', 5, 'creatureEffect'),
   card('vfxGallery', 'vfx_foundry.pxs', 'vfx', 0, 'gallery', 'vfx-gallery'),
   card('vfxStage', 'vfx_foundry.pxs', 'vfx', 1, 'lab', 'vfx-inspector'),
-  card('windsong-title', 'windsong.pxs', 'dsl', 0),
-  card('windsong-dunes', 'windsong.pxs', 'dsl', 1),
-  card('windsong-ruins', 'windsong.pxs', 'dsl', 2),
-  card('windsong-gale', 'windsong.pxs', 'dsl', 3),
-  card('windsong-summit', 'windsong.pxs', 'dsl', 4),
+  card('windsong', 'windsong.pxs', 'dsl', 0),
   ...profileCards.map(([id, sceneIndex]) => card(id, 'indexed_profile.pxs', 'dsl', sceneIndex)),
 ]);
 
@@ -187,11 +190,30 @@ export async function validatePxsManifest(manifest, demoDir) {
       assert.equal(definition.clock, 'exact', `${definition.id}: VFX cards must use the exact clock`);
       assert.equal(definition.quantize, false, `${definition.id}: VFX cards must disable quantization`);
     }
+    if (definition.sequence !== undefined) {
+      assert.ok(Array.isArray(definition.sequence) && definition.sequence.length > 0, `${definition.id}: sequence must be a non-empty array`);
+      let totalMs = 0;
+      for (let sequenceIndex = 0; sequenceIndex < definition.sequence.length; sequenceIndex++) {
+        const chapter = definition.sequence[sequenceIndex];
+        assert.ok(chapter && typeof chapter === 'object', `${definition.id}: sequence[${sequenceIndex}] must be an object`);
+        assert.ok(Number.isInteger(chapter.sceneIndex) && chapter.sceneIndex >= 0, `${definition.id}: sequence[${sequenceIndex}] sceneIndex must be a non-negative integer`);
+        assert.ok(Number.isFinite(chapter.durationMs) && chapter.durationMs > 0, `${definition.id}: sequence[${sequenceIndex}] durationMs must be positive`);
+        totalMs += chapter.durationMs;
+      }
+      assert.equal(definition.loopMs, totalMs, `${definition.id}: loopMs must equal sequence duration`);
+    }
+    if (definition.id === 'windsong') {
+      assert.deepEqual(definition.sequence, WINDSONG_SEQUENCE, 'windsong: continuous film sequence differs');
+      assert.equal(definition.transport, 'none', 'windsong: continuous film must autoplay without controls');
+      assert.equal(definition.layout, 'wide', 'windsong: continuous film must use the wide card');
+      assert.equal(definition.quantize, true, 'windsong: 30fps quantization must stay enabled');
+      assert.equal(definition.family, 'windsong', 'windsong: family changed');
+    }
 
     await access(resolve(demoDir, definition.file));
     for (const library of definition.libraries || []) await access(resolve(demoDir, library.file));
   }
-  assert.deepEqual(categoryCounts, CATEGORY_COUNTS, 'gallery category counts differ from the approved 73-card mix');
+  assert.deepEqual(categoryCounts, CATEGORY_COUNTS, 'gallery category counts differ from the approved 69-card mix');
 
   for (const [id, sceneIndex] of profileCards) {
     const definition = scenes.find((scene) => scene.id === id);

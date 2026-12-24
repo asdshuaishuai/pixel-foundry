@@ -82,11 +82,11 @@ npm run verify     # 完整构建、测试、ABI、smoke、preflight、Art 与 V
 | `docs/USAGE.md` | 公共 `pixel-foundry` / `pf.dsl` 使用手册：安装、describe/setParams、渲染、输出、生命周期与验证；`docs/USAGE.en.md` 为英文版 |
 | `docs/INTERNAL-ABI.md` | 仅供维护者的 raw WASM 指针、内存、参数 ABI 与回归契约 |
 | `docs/RESEARCH-DIRECTIONS.md` | arXiv 图形学/数学论文映射、理论综合、项目方向与实施优先级 |
-| `demo/index.html` + `demo/unified-app.js` + `demo/pxs-app.js` + `demo/pxs-manifest.js` + `demo/demo.css` | 单一演示画廊：扁平清单生成 73 张唯一卡片，按 7 类内容组织；全部由 `.pxs` 驱动，共享一个 WASM 实例与一个渲染循环。懒加载最多保留 24 个活动场景，离屏或被过滤的卡片会销毁句柄 |
-| `demo/scenes/**/*.pxs` | 25 个 `.pxs` 文件：23 个场景源文件（74 个场景）与 2 个资产库；画廊选取 73 张唯一卡片，包含 4 张 `indexed_profile.pxs` 卡片，并排除重复的独立 `3d_blackhole.pxs` 卡片 |
+| `demo/index.html` + `demo/unified-app.js` + `demo/pxs-app.js` + `demo/pxs-manifest.js` + `demo/demo.css` | 单一演示画廊：扁平清单生成 69 张唯一卡片，按 7 类内容组织；全部由 `.pxs` 驱动，共享一个 WASM 实例与一个渲染循环。懒加载最多保留 24 个活动场景，离屏或被过滤的卡片会销毁句柄 |
+| `demo/scenes/**/*.pxs` | 25 个 `.pxs` 文件：23 个场景源文件（74 个场景）与 2 个资产库；画廊选取 69 张唯一卡片，包含 4 张 `indexed_profile.pxs` 卡片，并排除重复的独立 `3d_blackhole.pxs` 卡片 |
 | `demo/dsl.html`、`demo/showcase.html` | 旧兼容入口，跳转统一画廊；不再对应独立面板 |
 | `docs/`、`DESIGN.md` | 引擎设计与 DSL 规格 |
-| `engine/scripts/smoke.mjs`、`engine/scripts/preflight.mjs`、`engine/scripts/bench.mjs`、`engine/scripts/pxs-manifest-acceptance.mjs`、`engine/scripts/art-acceptance.mjs`、`engine/scripts/creature-acceptance.mjs`、`engine/scripts/creature-action-acceptance.mjs`、`engine/scripts/creature-effect-acceptance.mjs`、`engine/scripts/vfx-acceptance.mjs`、`build.sh` | Node 冒烟/像素黄金哈希、`.pxs` 递归 preflight、渲染性能基准、73 卡片 / 235 次冻结黄金比较、组合式 Art 回归门禁，以及 Creature Foundry 验收（后者可 `--png=目录` 导出展厅卡片）、MoonBit wasm release 构建 |
+| `engine/scripts/smoke.mjs`、`engine/scripts/preflight.mjs`、`engine/scripts/bench.mjs`、`engine/scripts/pxs-manifest-acceptance.mjs`、`engine/scripts/art-acceptance.mjs`、`engine/scripts/creature-acceptance.mjs`、`engine/scripts/creature-action-acceptance.mjs`、`engine/scripts/creature-effect-acceptance.mjs`、`engine/scripts/vfx-acceptance.mjs`、`build.sh` | Node 冒烟/像素黄金哈希、`.pxs` 递归 preflight、渲染性能基准、69 卡片 / 235 次冻结黄金比较、组合式 Art 回归门禁，以及 Creature Foundry 验收（后者可 `--png=目录` 导出展厅卡片）、MoonBit wasm release 构建 |
 | `engine/scripts/vfx-regression.mjs`、`engine/scripts/vfx-raw-invariant.mjs`、`engine/scripts/vfx-contract.mjs`、`engine/scripts/vfx-coverage-policy.json`、`engine/scripts/vfx-golden.json`、`engine/scripts/vfx-raw-golden.json` | 244 个 VFX 效果在 1×/2× 的 2054 帧冻结黄金；校验 index/RGBA/light/display/raw fieldDisplay/coverage/palette/materials/generation、coverage 统计、debug、元数据与版本化 coverage policy。两个回归入口共用 candidate/diff/manifest/promote/check CLI；授权与采样分离，按 `(effect, scale, canonicalTick, seed, channels)` 审阅逐帧 diff |
 | `engine/scripts/vfx-holy-bench.mjs`、`engine/scripts/vfx-gallery-bench.mjs` | Holy pillar 原生帧/卡片/画廊基准，以及同进程 AB/BA 交错、5 轮、nearest-rank median/p95、内存高水位和 gallery/card/lab/selected-seed 像素序列门禁 |
 | `engine/scripts/vfx-file-guard.mjs` | 保存/核对源码文件 SHA 快照；排除 `_build/.git/node_modules`、WASM/SHA sidecar、`.mbti` 与三个编排器所有黄金/manifest 文件 |
@@ -107,19 +107,19 @@ npm run verify     # 完整构建、测试、ABI、smoke、preflight、Art 与 V
    ```
 
 2. 打开单一演示画廊：<http://127.0.0.1:8898/demo/index.html>。不要直接双击 HTML 使用 `file://`；WASM 与场景文件需要 HTTP 加载。该画廊是最小化的演示壳，不是公共 API 的一部分。
-3. 浏览或过滤 73 张唯一卡片。扁平清单 `demo/pxs-manifest.js` 按内容生成卡片，旧六标签 / 六面板与营销式面板介绍已移除：
+3. 浏览或过滤 69 张唯一卡片。扁平清单 `demo/pxs-manifest.js` 按内容生成卡片，旧六标签 / 六面板与营销式面板介绍已移除：
 
    | 内容分类 | 卡片数 |
    |---|---:|
    | 角色、生物与机械 | 7 |
-   | 世界、建筑与空间 | 24 |
+   | 世界、建筑与空间 | 20 |
    | 物件与材质研究 | 7 |
    | 动画与物理 | 4 |
    | 特效与动作 | 5 |
    | 像素艺术与风格化 | 15 |
    | 工具与技术 | 11 |
 
-   画廊包含 `indexed_profile.pxs` 的 4 张卡片，并排除重复的独立 `3d_blackhole.pxs` 卡片。`windsong.pxs` 以五张宽卡片呈现原创《风之旅人》式高清像素沙海朝圣：`windsong-title`、`windsong-dunes`、`windsong-ruins`、`windsong-gale`、`windsong-summit`，全部实时渲染并自动循环，不需要 MP4 或外部素材。
+   画廊包含 `indexed_profile.pxs` 的 4 张卡片，并排除重复的独立 `3d_blackhole.pxs` 卡片。`windsong.pxs` 以一张名为 `windsong` 的宽卡片实时播放完整的 27 秒原创《风之旅人》式高清像素沙海朝圣：同一画布按 3.0 / 5.0 / 5.2 / 5.2 / 8.6 秒顺序切换五个内部 `.pxs` scene 并自动循环，不需要交互、拆卡、MP4 或外部素材。
 4. 使用分类与搜索框过滤卡片；当前状态通过 `replaceState` 写入 `?category=<id>&q=<text>`。卡片标题都是 `#<card-id>` 深链接，打开后会显示、滚动并加载目标；过滤操作会清除失效的卡片 hash。每张卡片的控件来自 `.pxs` 的 `describe` 元数据，可播放 / 暂停、重启、定位并调整参数。控制器只负责 UI 状态、`setParams`、`render` 与 `putImageData`。
 5. VFX 画廊与检查器仍通过选片联动：
    - 点击画廊卡片选中效果，并把该效果时间重置到 0；检查器显示名称、类别、时长、fps、loop / one-shot 与事件时间。
@@ -179,8 +179,8 @@ node engine/scripts/vfx-respawn-contract.mjs --static
 # node engine/scripts/vfx-respawn-contract.mjs
 ```
 
-`demo:check` 紧随 `demo:contract`，校验单画廊 73 卡片清单、分类与源码结构。
-`accept:pxs` 覆盖 73 张唯一画廊卡片与 235 次冻结黄金比较；`art:accept` 紧随其后运行，
+`demo:check` 紧随 `demo:contract`，校验单画廊 69 卡片清单、分类与源码结构。
+`accept:pxs` 覆盖 69 张唯一画廊卡片与 235 次冻结黄金比较；`art:accept` 紧随其后运行，
 是 typed `art` 资产与普通 2D 实体的组合式回归门禁。三个门禁都包含在
 `verify` / `verify:ci` 中。
 
@@ -299,7 +299,7 @@ scene demo 160x90 space=2d {
 ```
 
 `demo/scenes/` 共 25 个 `.pxs` 文件：23 个场景源文件（74 个场景）与 2 个资产库。画廊选取
-73 张唯一卡片，包含 `indexed_profile.pxs` 的 4 张卡片，并排除重复的独立
+69 张唯一卡片，包含 `indexed_profile.pxs` 的 4 张卡片，并排除重复的独立
 `3d_blackhole.pxs` 卡片。主要场景族：
 
 - `2d_garden.pxs` — 2D 视差草地：layer 视差、stars/glow/ellipse/polygon、pattern 瓦片、字符画 clip、track 帧事件（`event_text`）、`clouds` 云层背景操作与 `particle` 萤火；
@@ -352,7 +352,7 @@ try {
 
 ### Art 演示路径
 
-画廊的 73 张卡片由扁平清单按内容分类；清单中的 family 只用于说明来源与冻结黄金映射，不是
+画廊的 69 张卡片由扁平清单按内容分类；清单中的 family 只用于说明来源与冻结黄金映射，不是
 导航面板。所有卡片都由 `.pxs` 通过通用 `demo/pxs-app.js` 控制器驱动，JS 不解析 DSL 或
 绘制场景像素。
 
@@ -455,7 +455,7 @@ Indexed Art 的内部回归 / benchmark oracle，不是浏览器画廊的实现�
 | 唯一 WASM 产物 | **2,229,202 bytes**；SHA-256 `ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957` |
 | raw ABI | **429 functions / 1 memory export / 351 `.mbti` signatures / 420 documented-JS names**；零 import |
 | `.pxs` preflight | 历史记录：**18 文件、21 场景、2 资产库**全部通过；当前语料为 **25 文件、74 场景、2 资产库** |
-| `.pxs` 画廊清单验收 | **73 张唯一卡片 / 235 次冻结黄金比较** |
+| `.pxs` 画廊清单验收 | **69 张唯一卡片 / 235 次冻结黄金比较** |
 | 主 VFX 回归 | 244 effects / 21 categories / 2054 frames；policy `vfx-raw-frame-v2@2`；baseline `e4620f937dc1bd90d439b6d1fa70a0a473347758bacddb3a7352d37bb4c3ad7b`；manifest `2c44d3f41924ecb89a3b25ac813e6ec3b039e23bd78eff3a6cba225e2ee50968` |
 | raw VFX 不变量 | 同 244 / 21 / 2054；baseline `6c640962ff7c96c3cdb378410cd6ad0776c6a593c76664fd7bf2cee61301624c`；manifest `42865b8c01eceb3d5b1a3f06cb389829fa5a6b0cb013add27e932c00136bb99a` |
 | VFX acceptance | 244 effects / 21 categories / 732 events；循环接缝、空结束帧、调色板与确定性 seek 通过；**5789.1ms** |
@@ -496,7 +496,7 @@ Indexed Art 的内部回归 / benchmark oracle，不是浏览器画廊的实现�
 - `node engine/scripts/smoke.mjs`：原生 30 表面 + 数学 canvas API + Warp/Curve/SDF/PBR/Fourier/Grammar/Grid/Geometry/Flame/HQ SDK + 句柄 SDK + 12 个单场景 `.pxs` + 双场景复用 `.pxs`（warm/cool 各 0/1000/2000ms 固定 FNV 黄金哈希）+ 跨文件/嵌套资产库 + 多错误诊断与 handle 生命周期，并校验固定像素黄金哈希、16/32 色 indexed palette membership、16/32/64 Art 英雄帧黄金，以及 10 只生物 × 原生 / 3× HD 黄金、调色板精确索引、4 张循环展厅卡片与 10 个动作 / 目标黄金与 4 个身体状态黄金、6 个纯函数特效黄金，以及 VFX Foundry 的 244 条目注册表、21 类别与 12 个 critter 黄金。
 - 既有 `bench.mjs` 基准记录（非本次最终门禁摘要）：一次 500 帧测量约 **9.0–37.4 ms/frame（26.8–110.8 FPS）**，随机器负载波动；`--suite=performance --rounds=5` 另覆盖长轮廓 Fourier、离屏透射、scale=4 stack、HQ 2x/3x/4x 与静态/动态 rig outlined/plain 的中位数/p95。`--suite=art --frames=300 --rounds=5` 的 256×224 静态冷生成 median **8.96ms / p95 18.50ms**，animated 冷生成 median **8.42ms / p95 12.78ms**，热缓存约 **0.0002ms**。`--suite=creature` 测得循环原生帧 median **0.66ms / p95 0.68ms**、3× HD 帧 **3.47ms**、舞台 + 管线卡片 **9.41ms**、动作表 + 调色板卡片 **15.80ms**；固定 tick 动作帧（含目标） median **1.36ms**、动作 + 特效卡片 **1.94ms**（数值随机器负载波动）。相关优化包括 HQ 三行 YUV 缓存、stack voxel 着色缓存、透射离屏早退与方向复用、Rig pose/顺序复用、区域描边、粗线单次合成与句柄池预检。
 - Indexed Art 固定 tick 产物：`screenshots/keyframe_t0000_p16.png`、`keyframe_t0000_p32.png`、`keyframe_t0000_p64.png`、`animation_t0000_p16/p32/p64.png`、`animation_t0012_p16/p32/p64.png` 与 `art_lab_t0000.png`；Creature Foundry 为 `screenshots/creatures_roster.png`（十只生物的舞台卡片）与 `screenshots/creature_<n>_<name>.png`（每只生物的舞台 / 管线 / 动作表 / 调色板 / 动作特效五张卡片，由 WASM 帧缓冲合成）；另有 `screenshots/creature_action_<n>_<name>.png`、`creature_actions_roster.png`、`creature_status_<1..4>_traveler.png` 与 `creature_statuses_roster.png`；纯函数特效另有 `creature_effect_<n>_<name>_events.png` 事件接触表与 `creature_effects_roster.png`；VFX Foundry 另有 `vfx_<category>_contact.png` 21 张类别接触表与 `vfx_roster.png`。正确性黄金使用解码后的 index/RGBA/light 哈希，不依赖 PNG 编码器。
-- 当前画廊验收记录：扁平清单包含 **73 张唯一卡片**，`accept:pxs` 执行 **235 次冻结黄金比较**；旧六面板 / 64-canvas 浏览器记录属于迁移前历史，不再作为当前 UI 验收证据。旧导航截图已从 README 移除，待画廊改版后重新采集；Art / Creature / VFX 像素截图继续保留。
+- 当前画廊验收记录：扁平清单包含 **69 张唯一卡片**，`accept:pxs` 执行 **235 次冻结黄金比较**；旧六面板 / 64-canvas 浏览器记录属于迁移前历史，不再作为当前 UI 验收证据。旧导航截图已从 README 移除，待画廊改版后重新采集；Art / Creature / VFX 像素截图继续保留。
 
 ## 许可证
 

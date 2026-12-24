@@ -63,20 +63,20 @@ npm run demo
 打开 <http://127.0.0.1:8898/demo/index.html>。本地服务器以仓库根目录为服务根目录，
 因此 `demo/` 与 `engine/pkg/` 均可访问；可通过 `PORT` 和 `HOST` 覆盖默认值。
 
-演示是一个最小化的、仅用于演示的单一画廊，不是公共 API 的一部分。73 张唯一卡片由扁平清单
+演示是一个最小化的、仅用于演示的单一画廊，不是公共 API 的一部分。69 张唯一卡片由扁平清单
 [`demo/pxs-manifest.js`](../demo/pxs-manifest.js) 生成，全部通过通用控制器
 [`demo/pxs-app.js`](../demo/pxs-app.js) 与 `.pxs` 驱动：
 
 | 内容分类 | 卡片数 |
 |---|---:|
 | 角色、生物与机械 | 7 |
-| 世界、建筑与空间 | 24 |
+| 世界、建筑与空间 | 20 |
 | 物件与材质研究 | 7 |
 | 动画与物理 | 4 |
 | 特效与动作 | 5 |
 | 像素艺术与风格化 | 15 |
 | 工具与技术 | 11 |
-| **合计** | **73** |
+| **合计** | **69** |
 
 画廊包含 `indexed_profile.pxs` 的 4 张卡片，并排除重复的独立
 `3d_blackhole.pxs` 卡片。旧六标签 / 六面板与营销式面板介绍已移除。
@@ -385,8 +385,8 @@ node engine/scripts/vfx-regression.mjs --check engine/scripts/vfx-golden.json --
 node engine/scripts/vfx-raw-invariant.mjs --check engine/scripts/vfx-raw-golden.json --manifest engine/scripts/vfx-raw-manifest.json
 ```
 
-`demo:check` 紧随 `demo:contract`，校验单画廊 73 卡片清单、分类与源码结构。
-`accept:pxs` 覆盖 73 张唯一画廊卡片与 235 次冻结黄金比较；`art:accept` 是紧随其后
+`demo:check` 紧随 `demo:contract`，校验单画廊 69 卡片清单、分类与源码结构。
+`accept:pxs` 覆盖 69 张唯一画廊卡片与 235 次冻结黄金比较；`art:accept` 是紧随其后
 运行的组合式 Art 回归门禁，验证 typed `art` 资产、普通 2D 实体、16/32/64 色 indexed
 输出、palette/ramp/dither A/B 与确定性 seek。三个门禁都包含在 `verify` /
 `verify:ci` 中。

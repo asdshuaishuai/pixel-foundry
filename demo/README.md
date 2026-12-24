@@ -20,15 +20,15 @@ The local server serves the repository root so both `demo/` and `engine/pkg/`
 are available. Set `PORT` or `HOST` to override the defaults. Use HTTP, not
 `file://`.
 
-## Single 73-card gallery
+## Single 69-card gallery
 
-The demo is one minimal, demo-only gallery. Its 73 unique cards come from the
+The demo is one minimal, demo-only gallery. Its 69 unique cards come from the
 flat [`pxs-manifest.js`](pxs-manifest.js) manifest and are grouped by content:
 
 | Category | Cards |
 |---|---:|
 | Characters, Creatures & Machines | 7 |
-| Worlds, Architecture & Space | 24 |
+| Worlds, Architecture & Space | 20 |
 | Objects & Material Studies | 7 |
 | Animation & Physics | 4 |
 | Effects & Actions | 5 |
@@ -57,21 +57,23 @@ name twice. Visibility refresh and first-frame painting do not depend solely on
 `requestAnimationFrame`; hash reveals, filters, scrolls, and scene loads also
 refresh synchronously or through a timer fallback.
 
-## WINDSONG: five live dune-pilgrimage cuts
+## WINDSONG: one continuous dune-pilgrimage film
 
 `scenes/windsong.pxs` is a self-contained 480x270 `.pxs` source that turns the original
-Journey-inspired desert atmosphere into five live gallery cards: `windsong-title` (dawn over the
-dunes), `windsong-dunes` (dune run), `windsong-ruins` (ruin echoes), `windsong-gale` (gate in the
-gale), and `windsong-summit` (the light gate). The golden desert, robed traveler, long scarf, cloth
-rays, stone arches and glyphs, light gate, wind, and dust are drawn entirely from the engine's
-sprite, clip, layer, backdrop, particle, and effect primitives. No image, font, video, or audio
-asset is used, and no prerecorded MP4 is needed.
+Journey-inspired desert atmosphere into one live wide card, `Windsong · 金色风中的朝圣`. The manifest
+`sequence` makes the generic controller play five internal 2D scenes on one canvas: `title` (3.0s),
+`dune_run` (5.0s), `ruins` (5.2s), `gale` (5.2s), and `summit` (8.6s), 27 seconds total, then loop.
+Each scene gets its own handle and local clock, so boundaries switch seamlessly. The complete film
+needs no interaction, no split cards, and no prerecorded MP4. The golden desert, robed traveler, long
+scarf, cloth rays, stone arches and glyphs, light gate, wind, and dust are drawn entirely from the
+engine's sprite, clip, layer, backdrop, particle, and effect primitives. No image, font, video, or
+audio asset is used.
 
-The five cards sit under "Worlds, Architecture & Space" and use `layout: wide`, `transport: play`,
-and their own `loopMs` values for automatic looping; every pixel comes from the public `pf.dsl`
-rendering of `windsong.pxs`. The source is about 63.2 KiB, below the 65,536-byte limit, and uses
-the legacy RGBA palette rather than expensive index quantization; Firefox renders all five scenes
-together at about 33ms per frame.
+The single card sits under "Worlds, Architecture & Space" and uses `layout: wide`, `transport: none`
+(autoplaying without interaction controls), and `loopMs: 27000`; every pixel comes from the public
+`pf.dsl` rendering of `windsong.pxs`. The source is about 63.2 KiB, below the 65,536-byte limit, and
+uses the legacy RGBA palette rather than expensive index quantization; headless Chromium and Firefox
+both play the complete sequence live at about 60fps.
 
 ## Spatial geometry verification
 
@@ -89,13 +91,14 @@ yaw for silhouette, limb overlap, and depth-buffer ordering.
 ## Browser verification
 
 The gallery was exercised in the in-app Chromium browser and portable Firefox
-162.0.1. Both loaded all 73 cards with no scene, console, page, or request
+162.0.1. Both loaded all 69 cards with no scene, console, page, or request
 errors. Firefox canvas SHA-256 checks for Indexed Art, Creature Stage, the VFX
 gallery, and the corrected Rig Lab wheels matched the expected goldens exactly.
-Searching for `Windsong` loads and plays all five wide cards; headless Firefox
-rendered all five simultaneously at about 28 fps (33ms median frame gap).
+Searching for `Windsong` shows one wide card whose five internal scenes play
+continuously for 27 seconds and loop; headless Chromium and Firefox both sampled all six
+stage phases, held about 60fps, hid interaction controls, and reported no errors.
 
-![Windsong's five live cards in Firefox 162.0.1](../screenshots/windsong-gallery.png)
+![Windsong's single continuous card in Firefox 162.0.1](../screenshots/windsong-gallery.png)
 
 ![Firefox 162.0.1 gallery verification](../screenshots/gallery-firefox.png)
 
