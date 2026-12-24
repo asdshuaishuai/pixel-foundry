@@ -119,7 +119,7 @@ npm run verify     # 完整构建、测试、ABI、smoke、preflight、Art 与 V
    | 像素艺术与风格化 | 15 |
    | 工具与技术 | 11 |
 
-   画廊包含 `indexed_profile.pxs` 的 4 张卡片，并排除重复的独立 `3d_blackhole.pxs` 卡片。`windsong.pxs` 以一张名为 `windsong` 的宽卡片实时播放连续原创沙海闯关：在《风之旅人》式金色沙海像素美术中自动奔跑、跳坑、顶符石、踩沙虫、弹风花、收集光粒并穿过光门，1600px 世界在 16 秒内无切场循环；不需要交互、拆卡、MP4 或外部素材。
+   画廊包含 `indexed_profile.pxs` 的 4 张卡片，并排除重复的独立 `3d_blackhole.pxs` 卡片。`windsong.pxs` 以一张名为 `windsong` 的宽卡片实时播放连续原创沙海闯关：在《风之旅人》式金色沙海像素美术中自动奔跑、跳坑、顶符石、踩踏从 Creature Foundry 提取的甲虫 / 鸣蛙 / 沙狐、弹风花、收集光粒并穿过光门，叠加 HIT SPARK / LIGHTNING STRIKE / FIRE PILLAR 示例特效，1600px 世界在 16 秒内无切场循环；不需要交互、拆卡、MP4 或外部素材。
 4. 使用分类与搜索框过滤卡片；当前状态通过 `replaceState` 写入 `?category=<id>&q=<text>`。卡片标题都是 `#<card-id>` 深链接，打开后会显示、滚动并加载目标；过滤操作会清除失效的卡片 hash。每张卡片的控件来自 `.pxs` 的 `describe` 元数据，可播放 / 暂停、重启、定位并调整参数。控制器只负责 UI 状态、`setParams`、`render` 与 `putImageData`。
 5. VFX 画廊与检查器仍通过选片联动：
    - 点击画廊卡片选中效果，并把该效果时间重置到 0；检查器显示名称、类别、时长、fps、loop / one-shot 与事件时间。

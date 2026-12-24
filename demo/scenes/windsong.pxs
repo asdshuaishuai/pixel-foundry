@@ -26,36 +26,6 @@ E #ffb46a  H #e88a8a  S #1c2036  U #2c314a  V #42465f  W #5c5c76  X #7c758e  Y #
 Q #c4b3a8  R #e1cfb6
 }
 
-sprite h_idle_0 palette=sp {
-"...........kkkkkkkkk......" ".........kkhlllllfqqk....." "........khAllllllllqqk...."
-".........khijjjjjjjllqk..." ".........khijjjjjjjjpAgk.." "..........khijjjjjjkkkkk.."
-"..........khijjjjjkkkkZzk." "..........khijjjjjkkkkkk.." "...........khijjjjjkkkk..."
-"...........khijjjjiikmk..." "............khiiiiillk...." "...........kkuhillkkk....."
-"..........kuZzzzZzZTk....." ".........kuuzzTzzTzzTk...." ".........kzZvzzzzzzZk....."
-".........kivquvvvvvZk....." "........kiqllllllllqfk...." "........kijllllljlZgfk...."
-".......kijjjjlljjjvqqfk..." "......khjijjjjqqjgqqllfk.." ".....khjiihijiAjjjiAlllfk."
-"....khjiiihijjjjjjlilllqk." "....khiiihhijjjjjjllillqk." "...khihhhhhijjjjjjllillqk."
-"..khjhhAjkhijjjjiqqfillqk." ".khjhAAkkkhijjjjillqillqk." ".khkAkkhiihijjjjillqillqk."
-"khkkAkkhiihijjjilllqilgqk." ".kggk.khhhhijjjilllqkisk.." ".kgk.khhhhhijjjilllqkkgAk."
-"..k..khhhhiiijjijljqk.kk.." "....khhBBkkhihiijjgAk....." "...kAkBBk.khiijkkAjlkk...."
-"...kAAkk..kkAAAkkhkgAgk..." "....kk...kkmmpAkkkppAgk..." ".........kkmmmmAkkppppgk.."
-"..........kkpmmpkkkmppAk.." "...........kkkppk.kkkmAk.." ".............kkk....kkk..."
-}
-sprite h_idle_1 palette=sp {
-".........................." "............kkkkkkkk......" "..........kkhllllfqqk....."
-".........khllllllllqqk...." "........khAljjjjjjjllqk..." ".........khijjjjjjjjpAgk.."
-".........khijjjjjjjpppqk.." "..........khijjjjjkkkkZzk." "..........khijjjjjkkkkkk.."
-"...........khijjjjjkkkkk.." "...........khijjjjjkkmk..." "............khiiiiiillk..."
-".............khiillkkk...." "...........kkuZZZTkk......" "..........kuZzzzZzZTk....."
-".........kuuzzTzzTzzTk...." ".........kzZvzzzzzzZk....." "........kiqvluvvvvvZfk...."
-"........kijllllljlZgfk...." ".......kijjjjlljjjvqqfk..." "......khjijjjjqqjgqqllfk.."
-"......khiihijiAjjjiAlllfk." ".....khiiihijjjjjjlilllqk." "....khjiiihijjjjjjllillqk."
-"....khiiihhijjjjjjllkilqk." "...khihhhjhijjjjiqqfkilqk." "..khjhhAjkhijjjjillqkilqk."
-".khjhAAhiihijjjjillqkigqk." "..kkAkhiiihijjjilllqkilsk." ".kggAkhhhhhijjjilllqkkikAk"
-".kgkkkhhhhhijjjilllqk.k.k." "..k..khhhhiiijjijljqk....." ".....khhBikhihiijjgAkk...."
-"....khhBikkkAAAkkAkgAgk..." "...khikBkkkmmpAkkkppAgk..." "...kAABk.kkmmmmAkkppppgk.."
-"...kAkk...kkpmmpkkkmppAk.." "....k......kkkppk.kkkmAk.." ".............kkk....kkk..."
-}
 sprite h_walk_0 palette=sp {
 "............kkkkkkkkk....." "...........khlllllfqqk...." "..........kAlllllllllqk..."
 "..........khijjjjjjjjlAk.." "..........khijjjjjjjpppgk." "...........khijjjjjjkkkkk."
@@ -71,6 +41,7 @@ sprite h_walk_0 palette=sp {
 "...k..kkAAAijk...khjkgAgk." ".....kkmmpAjk.....kkppAgk." ".....kkmmmmAk.....kkppppgk"
 "......kkpmmpk......kkmppAk" ".......kkkppk.......kkkmAk" ".........kkk..........kkk."
 }
+
 sprite h_walk_2 palette=sp {
 "............kkkkkkkkk....." "...........khlllllfqqk...." "..........khlllllllllqk..."
 "..........kAijjjjjjjjlAk.." "..........khijjjjjjjpppgk." "...........khijjjjjjkkkkk."
@@ -86,34 +57,7 @@ sprite h_walk_2 palette=sp {
 "..kAkBk....khikAAkpppgk..." "..kAAk......kkmmpkppppgk.." "...kk.......kkmmmmkmppAk.."
 ".............kkpmmpkkAk..." "..............kkkppkkk...." "................kkk......."
 }
-sprite h_slide_0 palette=sp {
-"........................kkkkkk........" ".....................kkkhllqqfkk......" "...................kkhllllllllqqkk...."
-"..................khAllljjjjjlllqqk..." "...................khijjjjjjjjjjlAk..." "....................khijjjjjjjjpppgk.."
-".....................khijjjjjjkkkkkk.." ".....................kkhijjjjjkkkkZzk." "....................kuZzhijjjjkkkkkk.."
-"....................kuzzhijjjjjkkkk..." "....................kzZvhiiiiiiilmk..." "............kkkkk.kkiqvluvhiillkkk...."
-"..........kkhjjjjkhjijlllllllqqk......" "kk....kkkkhjjjjjjhiijjlllljjjZgfk....." "hjkkkkhjjjjjiiiijiiijjjjjjjjjvqqk....."
-"ghjjjjjjjjiiiihhjhhhijijqqllgillfk...." "kkAhAjhhhhhhhhhhjhhijjjjjAllkiAlqk...." "..kkkkAhAhAhhjhhjhljjjjjjllkkilllfk..."
-"......kkkhjihhhjkhijjjjjjllk.killqk..." "......khjihhhjkkhijjjjiqqfk..killlfk.." ".....khhhhhhiiiihijjjjillqkkk.killqk.."
-"....khhhhhiiiiihhijjjjillqlllk.killfk." ".....khshiihhhhihijjjjillqjjjlk.kilqk." "......khihhhhhiihijjjilllqijjlk.killfk"
-"....kkhihhBBhiiihijjjilllqkhjjlk.kigqk" "...kAkkBkBkhiiijhijjjilllqkhjjlk..kisk" "...kAABk.kkhiijkhiiiiijjjqkkhjjlk..kkA"
-"....kkk..khiijk.kkkkkkijgAk.khjjlk...k" "........khiiijk.......kAkk..khjjlkk..." ".......kkhiijk.........k.....khjkAgk.."
-"......kkpAAjk................khkppAgk." "......kkmmmAk.................kkppppgk" "......kkmmmmAk.................kkpppAk"
-".......kkpmmpk..................kkmmAk" "........kkkpk....................kkkk." "..........kk.........................."
-}
-sprite h_slide_2 palette=sp {
-"...................kkkkkkkkkkk........" "..................khAllllllqqfkk......" "...................khlllllllllqqkk...."
-"....................khijjjjjjlllqqk..." "....................khijjjjjjjjjlAk..." ".....................khijjjjjjjpppgk.."
-"......................khijjjjjkkkkkk.." ".....................kkhijjjjjkkkkZzk." "....................kuZzhijjjjkkkkkk.."
-"....................kuzzhijjjjjkkkk..." "............k.......kzZvhiiiiiiilmk..." "......kkkkkkhkkkk.kkiqvluvhiillkkk...."
-"....kkhjjjjjjjjjjkhjijlllllllqqk......" "..kkhjjjjjjjijjjjhiijjlllljjjZgfk....." ".khjjjhhhhhhhhiijiiijjjjjjjjjvqqk....."
-"khjjhhAhAhAhhhhhjhhhijijqqllgilqk....." "hjkkAkkkkkkkkhhhjhhijjjjjAllilAlfk...." "kkAkk.....khjihhjhljjjjjjllkkillqk...."
-"gkk.....kkhiihhjkhijjjjjjllkkilllfk..." "k....kkkhiiiiiiihijjjjiqqfk..killqk..." "....khiiiiiiiiiihijjjjillqkkkkilllfk.."
-"...khkkhhhhhhhhhhijjjjillqllllkillqk.." "...kAABBhBBBhhjihijjjjillqjjjlkkillfk." "...kAhhhjkkkhiiihijjjilllqijjjlkkilqk."
-"....kkhsgk.khiihhijjjilllqkhjjlkkillfk" "......kkk.khiijkhijjjilllqkkhjjlkkigqk" ".........khiijkkhiiiiijjjqkkhjjlk.kisk"
-".........khiijk.kkkkkkijgAk.khjjlk.kkA" "........khiijk........kAkk...khjlkk..k" ".......kkhijk..........k.....khjkAgk.."
-"......kkpAAjk.................kkppAgk." "......kkmmmAk.................kkppppgk" "......kkmmmmAk.................kkpppAk"
-".......kkpmmpk..................kkmmAk" "........kkkpk....................kkkk." "..........kk.........................."
-}
+
 sprite h_glide_0 palette=sp {
 ".....................kkkkkkkkk........." "..................kkkhlllllfqqkk......." ".................khlllllllllllqqk......"
 ".................khAljjjjjjjjjlqAk....." "..................khijjjjjjjjpppqgk...." "...................khijjjjjjjkkkkk....."
@@ -128,6 +72,7 @@ sprite h_glide_0 palette=sp {
 "......kkkpkpppAk......................." "........kkkkmmAk......................." "...........kkkk........................"
 "......................................."
 }
+
 sprite h_glide_3 palette=sp {
 "..................kkkkkkkkkkkk........." ".................khAlllllllfqqkk......." "..................khllllllllllqqk......"
 "..................khijjjjjjjjjlqAk....." "...................khijjjjjjjpppqgk...." "....................khijjjjjjkkkkk....."
@@ -142,6 +87,7 @@ sprite h_glide_3 palette=sp {
 "....kkkkppppgk........................." "......kkkmppAk........................." "........kkkmAk........................."
 "..........kkk.........................."
 }
+
 sprite h_raise_1 palette=sp {
 "...............kkk..............." "............kkkhqqkkkk..........." "..........kkhllllllfqqkk........."
 ".........khlllljjjllllqqk....kk.." "..........kAijjjjjjjjjlqAk..kifk." "...........khijjjjjjjpppqgkkilsk."
@@ -158,26 +104,7 @@ sprite h_raise_1 palette=sp {
 "kkk......kkmmpAkkkppAgk.........." ".........kkmmmmAkkppppgk........." "..........kkpmmpkkkmppAk........."
 "...........kkkppk.kkkmAk........." ".............kkk....kkk.........."
 }
-sprite r_fly_0 palette=sp {
-"..kkkk..............................." ".keeeekkkkkk........................." "keeszseeeeeekkk......................"
-".kuuyysssssseeekk...................." "..kkuyyyyyysssssskk.................." "....kuuyyyyyyyyessskk................"
-".....kkuuyggyyyyyeeeskk.kkk.........." ".......kkuyyggggyyyeeeskswwkkkk......" "........kkuuuyygggggwwwwesswwwwkk...."
-"....kkkkeeekkuuyyywgggggexeeeeewwkk.." "...keeeeuuueeesewweeeeeeZTZeegeeewwk." "..kssukkkkkkuuAsyyyyAgezTwTzeeeyyTZzk"
-".ksgsk....kkkeeyyyyyyyyyZTZyyAyywkkk." "ksAAsk...keeeuyyyyyAAAAAyxyyyywkk...." ".kkksk....kkuuuAAAAAuuukyggkkkk......"
-"....k.......kkAAuyuuukk.kkk.........." "..............kkuyukk................" "...............kkgkk................."
-"..............kggueek................" "...............kgguuek..............." "................kkkkzgk.............."
-"...................kZk..............." "....................k................"
-}
-sprite r_fly_2 palette=sp {
-"....................................." "....................................." "....................................."
-"....................................." "....................................." ".............kkkkk..................."
-"....k......kkeeeeekkkkk.kkk.........." "...kek...kksssssssssssskwwwkkkk......" "..kssk..keeseyyyyyeewwwwssswwwwkk...."
-".ksgsekkkegZzgggggggggeeexeeeeewwkk.." ".kAAsueeeekkuusewweeeeggZTZeegeeewwk." "..kkskkkuueeeeAsyyyyAgezTwTzeeeyyTZzk"
-"....k...kkkuuuuyyyyyyyyAZTZyyAyywkkk." "...........kzZkAAAAAAAAyyxyyyywkk...." "............kkkuuuuuuuukgggkkkk......"
-"..............kggukkkkk.kkk.........." "...............kkk..................." "....................................."
-"....................................." "....................................." "....................................."
-"....................................." "....................................."
-}
+
 sprite sigil palette=sp {
 "..........kkkkkkk.........." "........kkuTwTwTwkk........" ".......kuTzvTZgzZTwk......."
 "......kuzvvvTvzzzzZwk......" ".....kuzvTTkkkkkvzzZwk....." "....kuzTTkk.....kkvzZwk...."
@@ -189,35 +116,44 @@ sprite sigil palette=sp {
 "...........kuzZk..........." "............kuk............" ".............k............."
 }
 
-clip c_idle {
-frames h_idle_0 h_idle_1
-durations 0.55 0.65
-loop loop
+palette pbeetle {
+  A #003a5b  B #008082  C #01000b  D #010325  E #050617
+  F #0e1d3d  G #101223  H #19c5aa  I #253855  J #444153
+  K #4a677e  L #66d7b2  M #780000  N #91b4c4  O #a0f4c9
+  P #bf4e00  Q #fffdf2
 }
-clip c_walk {
-frames h_walk_0 h_walk_2
-durations 0.22 0.22
-loop loop
+palette phopper {
+  A #002126  B #00352d  C #004938  D #006937  E #05181a
+  F #33714d  G #599b46  H #642600  I #84b464  J #a57e42
+  K #bbde95  L #e0dc9d  M #e59557  N #eae5ad  O #f9f2c2
+  P #ffd19d  Q #fffde2
 }
-clip c_slide {
-frames h_slide_0 h_slide_2
-durations 0.25 0.21
-loop loop
+palette pfox {
+  A #05000f  B #140a1f  C #4d0f2d  D #5d342d  E #680010
+  F #723542  G #9b6064  H #ab8971  I #ac020b  J #e56d21
+  K #f78f4d  L #fbe8c6  M #feedd0  N #ffbe81  O #fff6dc
+  P #fffdf2
 }
-clip c_glide {
-frames h_glide_0 h_glide_3
-durations 0.38 0.33
-loop loop
+palette pveil {
+  A #100722  B #1b0046  C #320061  D #391666  E #54465e
+  F #5b2f25  G #5c0019  H #5d3f86  I #642d8f  J #8e65a3
+  K #9b66bf  L #a58165  M #ad99ae  N #c383cb  O #d8a5d7
+  P #efdcb6  Q #f5e4c3  R #f9b3ea  S #fff1d4  T #fffbe5
 }
-clip c_raise {
-frames h_raise_1
-durations 1.0
-loop loop
+palette pbird {
+  A #03010f  B #0545b2  C #09007f  D #0d0974  E #0e0a1d
+  F #100058  G #1c3990  H #39aaf2  I #3b83e4  J #563a32
+  K #6160b5  L #67e0ff  M #7d0000  N #a58f7b  O #bba3f1
+  P #c35600  Q #f6eed5  R #f8bb32  S #ffe289  T #fffdf2
 }
-clip c_ray {
-frames r_fly_0 r_fly_2
-durations 0.42 0.42
-loop pingpong
+palette pspark {
+  A #ff6c24  B #ff8e4c  C #fff4c4  D #fff7cc  E #fffbd6
+}
+palette pbolt {
+  A #fff4c4  B #fffbd6
+}
+palette pflame {
+  A #282040  B #c20018  C #ff6c24  D #ff8e4c  E #ffbb7b
 }
 
 sprite rune_on palette=sp {
@@ -276,63 +212,6 @@ sprite rune_off palette=sp {
   "kWXXVVVVVVVVVVVVVVVVVVVVWk"
   ".kWWWWWWWWWWWWWWWWWWWWWWk."
   "..kkkkkkkkkkkkkkkkkkkkkk.."
-}
-
-sprite crawler_a palette=sp {
-  "......................"
-  "......................"
-  "......................"
-  "......................"
-  "........kkkkkkkk......"
-  "....kkkkAAAAAAAkkk...."
-  "..kkiikkooCCCAAAkAk..."
-  ".kiiiiiikoCCCCCAAACk.."
-  "kkkkjjiikkCCCCCAAACAk."
-  "kiuujjjiikCCCBCBAACAk."
-  "kizZjjjiikBBBBBBBBBAk."
-  "kkkkjjjikkBBBBBBBBBAk."
-  ".kijjiiikBBBBBBBBBBk.."
-  "..kkiikkBBBBBBBBAAB..."
-  "....kkkkABBBBAAAkk...."
-  ".....kk.kkkkkkkk......"
-  ".....kkkk..kkkkkk....."
-  ".....kkkk..kkkkkk....."
-  "......................"
-  "......................"
-}
-
-sprite crawler_b palette=sp {
-  "......................"
-  "......................"
-  "......................"
-  "......................"
-  "........kkkkkkkk......"
-  "....kkkkAAAAAAAkkk...."
-  "..kkiikkooCCCAAAkAk..."
-  ".kiiiiiikoCCCCCAAACk.."
-  "kkkkjjiikkCCCCCAAACAk."
-  "kiuujjjiikCCCBCBAACAk."
-  "kizZjjjiikBBBBBBBBBAk."
-  "kkkkjjjikkBBBBBBBBBAk."
-  ".kijjiiikBBBBBBBBBBk.."
-  "..kkiikkBBBBBBBBAAB..."
-  "....kkkkABBBBAAAkk...."
-  ".o.....kkkkkkkkkk....."
-  ".......kkkkkk..kkk..B."
-  ".......kkkkkk..kkk...."
-  "......................"
-  "......................"
-}
-
-sprite crawler_flat palette=sp {
-  "......................"
-  "...s.kkkkkkkkkkkk....."
-  "..okCCCCCCCCCCCCAkko.."
-  "..kACCCCCCCCCCCCAABk.."
-  "..kAABBBBBBBBBBBBAAk.."
-  "...kkBBBBBBBBBBBBkk..."
-  ".....kkkkkkkkkkkk....."
-  "......................"
 }
 
 sprite orb_a palette=sp {
@@ -415,38 +294,680 @@ sprite sprout_b palette=sp {
   "...kkAAAAAAAAAAAAAAkk..."
 }
 
+sprite beetle_a palette=pbeetle {
+  "................................D.K"
+  "...............................D..."
+  "..............................FDK.."
+  "...........BBBBBBBBBBBBBBEBBBBE.F.."
+  "..........BLLLLLLLLLLLLLLJLLLLEDQPN"
+  ".........BBLLLLLLLLLLLLLLLLHHLCIPMD"
+  ".......EELLGLLLLLLLLLLHHJGHHHBCFFFD"
+  ".......EJHHGLLBGGHHHHHHBBBEBBBCDDDD"
+  ".......EEHHGBBBBBBBBBBBBBBFDAACC..."
+  ".......CEBBGBBBBBBBBBBBAAACIDA....."
+  "......FDCAAABBBBAAAAAAAAAACDID....."
+  ".....FKD..AFDAAAAAAA........II....."
+  "....FNF....FDA..............I.D...."
+  "....FF.....KD...............F.D...."
+  "...FK......IF...............D..DD.."
+  "...FFD.....IF...............D......"
+  "..F..D.....IDD..............D......"
+  "..D..D.....F.I....................."
+  "F....D.....D..D...................."
+  ".....D.....D..F...................."
+  "..........D........................"
+}
+
+sprite beetle_b palette=pbeetle {
+  "................................I.F"
+  "................................I.."
+  "...............................DI.."
+  "...........BOOOOOOOOOOOOOOBB..FDI.."
+  "..........BLLLLLLLLLLLLLLJLLBBENK.."
+  ".........BBLLLLLLLLLLLLLLLLLLLCIQPD"
+  ".......EELLGLLLLLLLLLLLLLLLHHLCIPPD"
+  ".......EJHHGLLHHHGGGHHGGBBBHHBCFFFD"
+  ".......EEHHGBBHHHHBBBBBBBBEBBBCDDDD"
+  ".......CEBBGBBBBBBBBBBBBBBKIAACD..."
+  "......FDCABBBBBBBBBBAAAAAACDID....."
+  ".....IKD..AFDAAAAAAAAAAA...F.F....."
+  "...FFFF....KDAAA...........F..I...."
+  "..FF.ID....FF..............I...D..."
+  "..F..F....FDF....................D."
+  ".F...I....I.FD............F........"
+  "I....F....D..I............D........"
+  "......D..F....I...........D........"
+  "......F..D.....I..................."
+  "......I.F.........................."
+  "......D.........D.................."
+}
+
+sprite hopper_a palette=phopper {
+  ".............DDDDD........."
+  "......DDDDDDDIIIIIDDDBQEBBB"
+  ".....DIIIIIIIIIIIIIGGGEEHHH"
+  "....DIIGGGGGGGGGGGGDDJHHHHH"
+  "....BGIGGGGGGGGGGGGDDLBBBB."
+  "....DGGJJJJJJJJCCDDDDBBB..."
+  "...DDGGJJJJJJJJCGDDBBBP...."
+  "...DDBHHHHHHHJJBBBBBB......"
+  "..DDDB....HHHBBBBG........."
+  "..BDB...........B.BKJ......"
+  "..DBBB..O........B........."
+  "..B..BBL..................."
+  "..B...B...................."
+  ".....J....................."
+}
+
+sprite hopper_b palette=phopper {
+  "......A.AKKKKDDDDDKDDDDBBB."
+  ".....DDDIIIIIIIDIIIBIIQEBBB"
+  "....DDIIIIIIIIIIIIGGLLEEHHH"
+  "....DIIGGGGGGGGGGGGDDJJHHBB"
+  "....DIGGGGGGGGGFFGDDDDBBB.."
+  "...DDGGJJJJJJJJHGDDBBB....."
+  "..DKDGDHJJJJJJJHDBBBBM....."
+  ".DBBDDBHHHHHHHHHBK........."
+  ".DB.DB....H.....BB........."
+  ".B..BBB..L.......BB........"
+  "DB...BBBJ.........B........"
+  "BL.....BB.................."
+  "...N......................."
+  "..........................."
+}
+
+sprite fox_a palette=pfox {
+  "............................C......"
+  "............................F......"
+  "...........................G......."
+  "...........................A......."
+  "..........................IE......."
+  "...EENO...................IEIIEEDA."
+  "..EEEJEIN................IEJJPBEDA."
+  "DDEEEJJJEE..........IIIIIMMIIBBD..."
+  "DDEEEJJINEN...IIIIIIKJJIIKMMDDD...."
+  ".DDEEEIKJEIIIIIKKKJJJJJKJILLD......"
+  ".....EIJJIIJKKKKKIIIKKJJJIED......."
+  ".......EJJJJJJJJJIIIKKHHHDD........"
+  ".......EJJJJJJIIHHJJIIHHDD........."
+  "........EJJJKHHHHDJEEDDD..........."
+  "........IJIIDDDDDDDEJN............."
+  "........IIEDDD.....EEE............."
+  ".......IIEE.........EE............."
+  ".......BEE..........EEA............"
+  ".......BAAA........BA.A............"
+  ".......A..AAA......A..AAA.........."
+  "......BA...A......BA...A..........."
+  ".......A...........A..............."
+}
+
+sprite fox_b palette=pfox {
+  "..................................."
+  "..................................."
+  "............................GC....."
+  "............................C......"
+  "............................C......"
+  "...........................JA......"
+  "...EIN.....................EN......"
+  "..EEJJIIN.................IEIIEED.."
+  ".DEEJJJJEE...............IEJJPBEDDA"
+  "DDEEJJJIENN....IIIIIIEIIIMHHJBBD..."
+  "DDEEIIIKJEEEIIIKKKJKJJJJKKMMDDD...."
+  "....EEEEJJJJJKKKKKJIIKJJJIMDDD....."
+  ".......EJJJJJJJJJIIIKKKJIIED......."
+  ".......EJJJJIIIIIDJJJJHHHDD........"
+  ".......IIJJJJHHHHDJJJEDDDD........."
+  "......IIIIIIDDDDDDDEJED............"
+  ".....BEEEEDDD.....IIEJN............"
+  "....BAA..IIN......IE.EE............"
+  "...BAA...IEA..A..BIE..EAA.A........"
+  "....A.....EAAAA.BA......AA........."
+  "....A........A.A.........A........."
+  "...............B..................."
+}
+
+sprite veil_a palette=pveil {
+  "...DB...................."
+  "....DPH.................."
+  ".....DPHHS..............."
+  "......DHPHP.............."
+  ".......DDLPP............."
+  "........LDBFKR..........."
+  "..........CKKKK.........."
+  "...........IKKKKR......Q."
+  "............IHHHHKR......"
+  ".............DHHHKKH....."
+  ".............BDKKKKKDBTA."
+  ".............DCIKKIRHHAAB"
+  "..........LFBHHCIICIDHDBB"
+  ".............BBNICIIBFBBP"
+  "...............NNIIR....."
+  "...............MIII......"
+  "...............MMIR.P...."
+  "...............IKI......."
+  "...............IKC......."
+  "...............II........"
+  "...............II........"
+  "........................."
+}
+
+sprite veil_b palette=pveil {
+  "........................."
+  "........................."
+  "........................."
+  "........................."
+  "........................."
+  "........................."
+  "........................."
+  ".......................Q."
+  "LDQJJJJJP................"
+  "BDDLJPDLQSKKHNNJNDR....L."
+  "....BDDDBIKHKKKKHKKR..P.."
+  ".........BIIDKKHKHKFDBTAO"
+  "...........SCDIIDCCKHHAAB"
+  "..........FFBBBIIDCIHFDGB"
+  "...............RBICRBFGG."
+  "...............NKIIP....."
+  "...............EKIR......"
+  "...............NII......."
+  "...............NIR......."
+  "...............KC........"
+  "...............K........."
+  "...............C........."
+}
+
+sprite bird_a palette=pbird {
+  "................FCBCC."
+  "...............BBBTECM"
+  "..........BBBBBBHIEAC."
+  ".....BOLOOOBOIHIIBBCC."
+  "....DDKHKBBKCIIIBNC..."
+  "...DFFFBCFCCCIIBBCC..."
+  ".DDBHIIFFFFFNNNNJJ...."
+  "FFDJQQQNNNNNNNNJJ....."
+  "F...JNNNNNNJJJJJ......"
+  "....JJJJJJJJJJ........"
+  ".......S.............."
+  "......................"
+  "......................"
+  "......................"
+  "......................"
+}
+
+sprite bird_b palette=pbird {
+  "......................"
+  "................GBBCC."
+  "..............CBIBTECC"
+  "........BBBBBBHHIBEAC."
+  ".....BBBBIBBCIHIIBCC.."
+  "....BHIIBBDHCIIIBCC..."
+  "...BLLBDBCCCFNNNNJ...."
+  "FCDBLDDFFFFFNNNNJJ...."
+  ".DFJQCFCFCNNJJJJJ....."
+  "....FFJJJJJJJJ........"
+  "....CJJSJJJJJ........."
+  "...F.................."
+  "......R..............."
+  "......S..............."
+  "......P..............."
+}
+
+sprite spark_a palette=pspark {
+  "...A................."
+  "...A................."
+  "...A................."
+  "...A................."
+  "...B................."
+  "...B................."
+  "...B................."
+  "...B................."
+  "..BEB................"
+  ".BEEEB..............."
+  "BEEEEEBEDDDDDDCCC...."
+  ".BEEEB..........CCCCC"
+  "..BEB................"
+  "...B................."
+}
+
+sprite spark_b palette=pspark {
+  ".....................E"
+  "C.C..................."
+  "............C........."
+  "......................"
+  "......................"
+  "C.C..................."
+  "......................"
+  "......................"
+  "......................"
+  "......................"
+  "......................"
+  "......................"
+  "......................"
+  "......................"
+  "......................"
+  "......................"
+  "......................"
+  "......................"
+  "......................"
+  "......................"
+  "...................E.."
+  "......................"
+  "..................E..."
+  "......C..............."
+}
+
+sprite bolt_a palette=pbolt {
+  "...A............."
+  "...A............."
+  "...A............."
+  "...A............."
+  "...A............."
+  "....A............"
+  ".....A..........."
+  "......A.........."
+  ".......A........."
+  ".......A........."
+  ".......A........."
+  "........A........"
+  "........A........"
+  ".........A......."
+  "..........AA....."
+  "............A...."
+  ".............A..."
+  ".............A..."
+  ".............A..."
+  "..............A.."
+  "..............A.."
+  "..............A.."
+  "..............A.."
+  "..............A.."
+  "..............A.."
+  "..............A.."
+  "...............A."
+  "...............A."
+  "...............A."
+  "................A"
+  "................A"
+  "................A"
+  "...............A."
+  "...............A."
+  "...............A."
+  "...............A."
+  "...............A."
+  "...............A."
+  "...............A."
+  "...............A."
+  "...............A."
+  "..............A.."
+  "............AA..."
+  "...........A....."
+  "..........A......"
+  "..........A......"
+  "..........A......"
+  "..........A......"
+  ".........A......."
+  "........A........"
+  ".......A........."
+  ".......A........."
+  ".......A........."
+  ".....AA.........."
+  "....A............"
+  "...A............."
+  "...A............."
+  "..A.............."
+  ".A..............."
+  ".A..............."
+  ".A..............."
+  ".A..............."
+  ".A..............."
+  ".A..............."
+  ".A..............."
+  ".A..............."
+  ".A..............."
+  "A................"
+}
+
+sprite bolt_b palette=pbolt {
+  ".............B..............................."
+  ".............B..............................."
+  ".............B..............................."
+  ".............B..............................."
+  ".............B..............................."
+  "..............B.............................."
+  "...............B............................."
+  "................B............................"
+  ".................B..........................."
+  ".................B..........................."
+  ".................B..........................."
+  "..................B.........................."
+  "..................B.........................."
+  "...................B........................."
+  "....................BB......................."
+  "....................B.B......................"
+  "....................B..B....................."
+  ".....................BBB....................."
+  ".......................B....................."
+  "............B..........BB.B.................."
+  "..........BB.BBBB.......BB.B................."
+  "........BB......B.......B..B................."
+  "..........B....B........B..B................."
+  "......B...B....B........B..B................."
+  "......BBBB......B.......B.B.................."
+  ".....B...........BBB....BBB.................."
+  "......B............B...B.B..................."
+  "...................B..B..B..................."
+  "....................BB...B......B............"
+  "..........................BBBBBBB............"
+  "..........................B...BB............."
+  "..........................B..B...BBB..BB....."
+  ".........................B...B..B..BBBB......"
+  ".........................B....BBB..BBB......."
+  ".........................B..........B........"
+  ".........................B..........B.B......"
+  ".........................B..........BBB......"
+  ".........................B.............BBB..B"
+  ".........................B................BBB"
+  ".........................B.................B."
+  ".........................B.................B."
+  "........................B..................BB"
+  "......................BB..................B.."
+  ".....................B.....................B."
+  "....................B........................"
+  "....................B........................"
+  "....................BB......................."
+  "....................B........................"
+  "...................BB........................"
+  "..................B.B........................"
+  ".................B.BBB......................."
+  ".........BBB..BB.B.B........................."
+  ".........B..BB.B.BBB........................."
+  ".........B..B..BB...B........................"
+  ".........B....B.BBB.B........................"
+  ".........B...B..B..B........................."
+  "..........BBBB..............................."
+  "....B...B...B................................"
+  "....BBBB.BBBBB..............................."
+  "...B.B.....B..B.............................."
+  "B.B........B..B.............................."
+  ".BBB.......B..B.............................."
+  "...........B..B.............................."
+  "...........B..B.............................."
+  "...........B..B.............................."
+  "...........B..BB............................."
+  "...........B.BBB............................."
+  "..........B.....B............................"
+  "..........B.....B............................"
+  "..........B...BB............................."
+  "..........BBBB..............................."
+  "..........BB................................."
+  "..........B.................................."
+  "..........B.................................."
+  "..........BB................................."
+  "..........B.B................................"
+  "..........B.B.....................B.........."
+  ".........B..BB.................BBB..........."
+  "..........B...BBB...............B............"
+  "...........B....B.BBB...........B............"
+  "............B....B..BB.........B............."
+  "............B.........B..BBBB..B............."
+  "............B..........BB....BB.............."
+  "............B................................"
+  "............B................................"
+  "............B................................"
+  "............B................................"
+  "............B................................"
+  "...........B................................."
+  "..........B.................................."
+  "..........B.................................."
+  "..........B.................................."
+  "..........B.................................."
+  "...........B................................."
+  "...........B................................."
+  "............B................................"
+  ".............B..............................."
+}
+
+sprite flame_a palette=pflame {
+  "............................A..........."
+  "........................A...AAA........."
+  "..........................AAA.AA........"
+  ".......................A.A.A.AA........."
+  ".......................AA..............."
+  "...........................A.AA........."
+  ".......................A.AAA...A........"
+  "........................................"
+  "..........................A.A..........."
+  ".....AA................................."
+  "......AA................................"
+  "........................................"
+  ".....A.AA..............................."
+  ".....A.A................................"
+  "........................................"
+  "........................................"
+  "........................................"
+  "........................................"
+  "..........B............................."
+  "..........B...................B........."
+  "..........B...................B........."
+  "..........B....B..............B........."
+  "...............B..............B........."
+  "..........B...................B........."
+  "..........B...................B........."
+  ".........CB...................B........."
+  "..........B....B..............B........."
+  "..........B....B........C..............."
+  "..........B...CB........................"
+  "..........B.........B.........B........."
+  "..........B....B..............B........."
+  "..........B.........B.........B........."
+  "..........B.......C.B....B....B........."
+  "..........B....B....B.........B........."
+  "..........B....B.........B....B........."
+  "...............B....B....B.............."
+  "..............................C........."
+  "..........C.........B..................."
+  "..........C....C..............C........."
+  ".....B....C...C.C...B....B....C........."
+  ".....B....C...C.C...B.........C....B...."
+  ".....B....C...CC....C....B.............."
+  "..........C...CCC........B....C........."
+  "..........C....CCC.......B....C....B...."
+  ".....B....C.....CC..C.........C........."
+  ".....B....C....C.C..C....B....C....B...."
+  ".....B...CCC....CC..E....C...CC....B...."
+  ".....B....CC...C.C..C....C....CC........"
+  ".....B...CCC...C.C...C..C.C..CC........."
+  ".........CEC....CC.......CC..CCC........"
+  ".....B....E....CCC...C..CCC..CEC...B...."
+  ".....C....EC....EC..CC..C......EC..C...."
+  ".....C...C.....CEC...CC..C....CEC..C...."
+  "....CCC..CEC...C.E..CCC..CC...CE..CC...."
+  "....CCC..CEC...CEC..CE...CC...CEC..CC..."
+  ".....CC..CEC...CE....EC..CCC..CE..CCC..."
+  "....CC...CEC...EC...CEC...CC...EC.CCC..."
+  "....CCC..DED..DEDE..CEC..CEC..DED..C...."
+  "....CCC...ED..DED...CEC..CE...DED.C.C..."
+  ".....C...DED..DEDD..C.C..CEC..DED...C..."
+  ".....CC..DE..D.EDD..DED..CEC..DED.C....."
+  "....CEC..DED.DDE....DED..CEC..DED..EC..."
+  "....CEC..DED.DDEDD..DE...CEC..DE..C.C..."
+  "....CEC..DED.D.EDD..DED..DED..DED.CEC..."
+  "....CEC..DED.DDEDD..DED.DDEDD.DED.CEC..."
+  "....CEC..DED.DDEDD....D.DDEDD.DED..CE..."
+  "....DED.DED....EDD.DED..DDE.D.D.D..DE..."
+  "...DD.DDDED..DDEDD.D.D..DDEDD..E..DDEDD."
+  "...DDEDDDED..DDEDD.DED..DDEDD.DED.DD.D.."
+  "...DED..DED..DDED..DED...DEDD.DED.DDED.."
+  "..DDE.D.DED..DDEDD.DED..DDEDD.DED..DEDD."
+  "..DDEDD.DED..DDEDD.DED..D.EDD.DED.DDEDD."
+  "..DDEDD.DE..DDEDD..DED..DDEDD.DE...DDEDD"
+  "..DDEDDDED..DDEDD..DED..DDEDD.DE...DDE.D"
+  "..DDEDDD.DD.DD.D...DED.DDED..DDEDD..DEDD"
+  ".DDEDDDDEDD.DDEDD..DED.DDEDD.DDEDD.DDEDD"
+  ".D..DDDDEDD.DDEDD.DDEDDDDEDD.DDEDD.DD.DD"
+  ".D.E.DDDEDD.DDEDD..DEDDDDEDD.DDEDD.DDEDD"
+  ".DDE.DD.EDDDDEDD.DDEDD.DDEDDDDEDD..DDEDD"
+  ".DDED.DDEDDDDEDDDDDEDD.DDEDDDDEDD..D.EDD"
+  ".DDEDDDDEDDDDEDDDDDEDDDD.EDDD..DD.DDE.D."
+  "DDDEDDDDEDDDDED.DDDEDDDD.EDDDDEDDDDDEDDD"
+  "DDDEDDDDEDDDDEDDDDDEDDDDDEDDDDEDDDDDEDDD"
+  "DD.EDDDD.DD.DEDDDDEDD.DDDEDDDDEDDDDDE.DD"
+  "DDDEDDDDEDDDDEDDDDEDDDDDEDDDDDEDDDD.EDDD"
+  "DDD.DDDDEDDDDEDDDDEDDDDDEDDDDDEDDDDDEDDD"
+  "DDDEDDDDEDDDDEDDDDEDDDDDEDDDDDEDDDDEDDD."
+  ".DDDEDDDEDDDDEDDDDEDDDDDEDDDDDEDDDDEDDD."
+  ".DDDEDDDEDDDDEDDDDEDDDDEDDDDDEDDDDDEDDD."
+}
+
+sprite flame_b palette=pflame {
+  "..........................A..A............"
+  ".......................A.....AA..........."
+  "........................AAA....A.........."
+  ".......................AA.A..AA..........."
+  ".........................AA..A..A........."
+  ".........................A..AA............"
+  "........................A.A.A.AA.........."
+  "......................A....AAA............"
+  "..AA.AA................A.AA..A............"
+  ".AA.....................AA.....A.........."
+  "...AAA.AA................A................"
+  ".A..A..A.................................."
+  "....A..AA................................."
+  "..A..AA..................................."
+  "A.......A................................."
+  "...A......................................"
+  "...A..A..................................."
+  ".....A.AA.A..............................."
+  "........AAAA.............................."
+  ".........AAA.............................."
+  ".....A....A..............................."
+  ".....A.AA................................."
+  "..........A..............................."
+  ".........................................."
+  ".........................................."
+  ".........................................."
+  ".........................................."
+  ".........................................."
+  ".............B............................"
+  ".............B...................B........"
+  ".............B...................B........"
+  ".............B....B..............B........"
+  "..................B..............B........"
+  ".............B...................B........"
+  ".............B...................B........"
+  ".............B...................B........"
+  ".............B....B..............B........"
+  ".............B....B......................."
+  ".............B....B......................."
+  ".............B.........B.........B........"
+  ".............B....B..........C...B........"
+  ".............B.........B.........B........"
+  ".............B.........B....B....B........"
+  ".............B....B....B.........B........"
+  ".............B....B.........B....B........"
+  "..................B....B....B............."
+  ".........................C.......C........"
+  ".............C.........B.................."
+  ".............C....C..............C........"
+  "........B....C...C.C...B....B....C........"
+  "........B....C...C.C...B.C.......C....B..."
+  "........B....C...CC....C....B............."
+  ".............C...CCC........B....C........"
+  ".............C...CCC........B....C....B..."
+  "........B....C..CC.....C.........C........"
+  "........B....C..CCC....C....B.E..C....B..."
+  "........B...CCC.CC.....C....C...CC....B..."
+  "........B....CC..CC...C.....C....CC......."
+  "........B...CCC..CC...C....C.C.CCC........"
+  "............CEC..C.C..C.....CC..ECE......."
+  "........B....E....CC..C....CCC.CEC....B..."
+  "........C....ECE.C.C.C.C...C...CE.....C..."
+  "........C...C....CEC.CC.....C...EC....C..."
+  ".......CCC..CEC..CE..CCC....C..CEC...CC..."
+  ".......CCC..CEC..CEC.C.C..C.C..CEC....CC.."
+  "........CC..CEC..CEC.C....CCC..C.C...CCC.."
+  ".......CC...CEC...EC.C.C..CC...CE....CCC.."
+  ".......CCC..DED..DED.C.C..CEC..DED....C..."
+  ".......CCC...ED..DED.CEC..CEC..DED...C.C.."
+  "........C...DED..DEDDC.C..CEC..DED.....C.."
+  "........CC..DE..D.EDDDED..CEC..DED...C...."
+  ".......CEC..DED.DDE...DED..EC..DED....EC.."
+  ".......CEC...DEDDDEDD.DED.CEC..DED..CE...."
+  ".......CEC...DEDD.EDD..ED.DED...ED..CEC..."
+  ".......CEC...DEDDDEDD.DEDDDEDD.DED..CEC..."
+  ".......CEC...DEDDDEDD.D..DDEDD.DED..CEC..."
+  "........DED..DED..EDD.DEDDDEDD..ED..DED..."
+  ".......D.EDD.DE.DDEDD.D.DDDEDD.DE..DDEDD.."
+  ".......DDEDD.DED.DDEDDDEDDDEDD.DED..DED..."
+  ".......DD.DD.DED.DDE.DDEDDD.DD.DED.DDEDD.."
+  ".......D.EDD..DEDDDEDDDED.DDEDDDED.D..DD.."
+  ".......DDED...DEDDDEDDDED..D.DDD.D.DDEDD.."
+  ".......DDEDD...EDDDEDDDED.DDEDDDED.D.EDD.."
+  "........DDEDD.DEDDDEDDDED.DDEDD..EDDDEDD.."
+  "........DDEDDDDEDDD.DD.DEDDDED.DDEDDDE.D.."
+  "........DDEDDDDEDDDDEDDDEDDDEDDDDEDDDEDD.."
+  "........DDEDDDD.DDDDEDDDEDDDEDDDDEDDDEDD.."
+  "........DDEDDDDEDDDDEDDDEDDDEDDDDEDDDEDD.."
+  "........DDEDDDDEDDDDEDDDEDDDEDDDDEDDDEDD.."
+  ".........DEDDDDEDDDDEDDDEDDDEDDDDEDDDED..."
+  "........DDEDDDDEDDDDEDDDDEDDDEDDD.DDDEDD.."
+  ".......DDDED.DDEDD.D.DDDDEDDDEDDDEDDDEDDD."
+  ".......DDDEDDD.EDDDDE.DDD.DDDEDDDEDDDDEDDD"
+  "......DDDEDDDD.EDDDDEDDDDEDDDEDDDEDDDDED.D"
+  "......DDDED.DDDEDDDDEDDDDEDDDEDDDDEDDD.DDD"
+  ".......DDEDDDDDEDDDDEDDDDEDDDDEDDDEDDDEDDD"
+  "......DDDEDDDDDEDDDDEDDD.EDDDDEDDDEDDDEDDD"
+  "......DDDEDDDDDEDDDDEDDDDEDDDDEDDDEDDDEDDD"
+  ".....DDDEDDDDDEDDDDDEDDDDEDDDDEDDDEDDDEDDD"
+}
+
 clip g_walk {
 frames h_walk_0 h_walk_2
-durations 0.25 0.25
+durations 0.125 0.125
 loop loop
 }
 clip g_jump {
 frames h_glide_0 h_glide_3
-durations 0.25 0.25
+durations 0.125 0.125
 loop loop
 }
-clip g_ray {
-frames r_fly_0 r_fly_2
-durations 0.25 0.25
+clip g_beetle {
+frames beetle_a beetle_b
+durations 0.125 0.125
 loop loop
 }
-clip g_crawler {
-frames crawler_a crawler_b
-durations 0.25 0.25
+clip g_hopper {
+frames hopper_a hopper_b
+durations 0.125 0.125
+loop loop
+}
+clip g_fox {
+frames fox_a fox_b
+durations 0.125 0.125
+loop loop
+}
+clip g_veil {
+frames veil_a veil_b
+durations 0.125 0.125
+loop loop
+}
+clip g_bird {
+frames bird_a bird_b
+durations 0.125 0.125
 loop loop
 }
 clip g_orb {
 frames orb_a orb_b
-durations 0.25 0.25
+durations 0.125 0.125
 loop loop
 }
 clip g_sprout {
 frames sprout_a sprout_b
-durations 0.25 0.25
+durations 0.125 0.125
 loop loop
 }
 
-// WINDSONG — Journey-like golden-desert mood meets auto-play Mario-style platforming.
+// WINDSONG — Journey-like golden-desert mood meets auto-play Mario-style platforming (livelier cuts).
 // One continuous 16s world loop (1600px at 100px/s): run, jump gaps, stomp sand scarabs,
 // bump rune blocks, spring off a wind bloom, collect light, pass the gate, repeat seamlessly.
 scene windsong 480x270 space=2d palette=ws {
@@ -486,6 +1007,7 @@ backdrop rect x="1566-100*t" y=156 w=3 h=68 color=stone4 alpha=235
 backdrop rect x="1516-100*t" y=148 w=66 h=12 color=stone3
 backdrop rect x="1516-100*t" y=148 w=66 h=3 color=stone5 alpha=235
 backdrop rect x="1534-100*t" y=153 w=30 h=2 color=cyan alpha="150+70*sin(3.1416*t)"
+backdrop glow cx="1018-100*t" cy=214 rx=18 ry=9 color=cyan alpha="55+30*sin(1.571*t)"
 backdrop rect x="0-100*t" y=226 w=248 h=3 color=sun alpha=220
 backdrop rect x="0-100*t" y=229 w=248 h=7 color=sand7
 backdrop rect x="0-100*t" y=236 w=248 h=7 color=sand5
@@ -531,11 +1053,11 @@ backdrop rect x="720-100*t" y=226 w=4 h=44 color=sand1 alpha=175
 backdrop rect x="1950-100*t" y=226 w=4 h=44 color=sand1 alpha=175
 backdrop rect x="2320-100*t" y=226 w=4 h=44 color=sand1 alpha=175
 backdrop rect x="826-100*t" y=226 w=4 h=44 color=sand1 alpha=175
-backdrop line x=112 y="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))+18+1.0499999999999998*sin(1.178*t+0))" x2="102" y2="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))+19+3*sin(1.178*t+0.9))" color=teal3 alpha=235 thick=3
-backdrop line x=102 y="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))+19+1.4*sin(1.178*t+0.8))" x2="93" y2="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))+20+4*sin(1.178*t+1.7000000000000002))" color=teal3 alpha=235 thick=3
-backdrop line x=93 y="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))+20+1.9249999999999998*sin(1.178*t+1.6))" x2="85" y2="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))+21+5.5*sin(1.178*t+2.5))" color=teal3 alpha=235 thick=3
-backdrop line x=85 y="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))+21+2.4499999999999997*sin(1.178*t+2.4))" x2="78" y2="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))+22+7*sin(1.178*t+3.3))" color=teal2 alpha=235 thick=2
-backdrop ellipse cx=78 cy="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))+22+7*sin(1.178*t+2.4))" rx=2.4 ry=2.4 color=seafoam alpha=235
+backdrop line x=112 y="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))-(1.5*abs(sin(4*pi*t))*(1-clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)))-(3.2*sin(pi*clamp((t-10.55)/0.18,0,1)))+18+1.1199999999999999*sin(2.356*t+0))" x2="102" y2="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))-(1.5*abs(sin(4*pi*t))*(1-clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)))-(3.2*sin(pi*clamp((t-10.55)/0.18,0,1)))+19+3.2*sin(2.356*t+0.9))" color=teal3 alpha=235 thick=3
+backdrop line x=102 y="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))-(1.5*abs(sin(4*pi*t))*(1-clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)))-(3.2*sin(pi*clamp((t-10.55)/0.18,0,1)))+19+1.68*sin(2.356*t+0.7))" x2="93" y2="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))-(1.5*abs(sin(4*pi*t))*(1-clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)))-(3.2*sin(pi*clamp((t-10.55)/0.18,0,1)))+20+4.8*sin(2.356*t+1.6))" color=teal3 alpha=235 thick=3
+backdrop line x=93 y="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))-(1.5*abs(sin(4*pi*t))*(1-clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)))-(3.2*sin(pi*clamp((t-10.55)/0.18,0,1)))+20+2.3099999999999996*sin(2.356*t+1.4))" x2="85" y2="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))-(1.5*abs(sin(4*pi*t))*(1-clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)))-(3.2*sin(pi*clamp((t-10.55)/0.18,0,1)))+21+6.6*sin(2.356*t+2.3))" color=teal3 alpha=235 thick=3
+backdrop line x=85 y="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))-(1.5*abs(sin(4*pi*t))*(1-clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)))-(3.2*sin(pi*clamp((t-10.55)/0.18,0,1)))+21+3.01*sin(2.356*t+2.1))" x2="78" y2="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))-(1.5*abs(sin(4*pi*t))*(1-clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)))-(3.2*sin(pi*clamp((t-10.55)/0.18,0,1)))+22+8.6*sin(2.356*t+3))" color=teal2 alpha=235 thick=2
+backdrop ellipse cx=78 cy="(187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))-(1.5*abs(sin(4*pi*t))*(1-clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)))-(3.2*sin(pi*clamp((t-10.55)/0.18,0,1)))+22+8.6*sin(2.356*t+3.0))" rx=2.4 ry=2.4 color=seafoam alpha=235
 backdrop line x=17 y=14 x2=29 y2=14 color=mist alpha=190 thick=2
 backdrop line x=19 y=19 x2=31 y2=19 color=stone4 alpha=170
 backdrop text x=17 y=25 text="LIGHT" color=mist alpha=215 scale=1
@@ -555,63 +1077,72 @@ backdrop rect x=114 y=13 w=10 h=7 color=deep alpha=190
 backdrop rect x=115 y=14 w=8 h=5 color=cyanhot alpha="35+195*clamp((t-14.25)*7,0,1)*(1-clamp((t-15.55)/0.45,0,1))"
 backdrop rect x=125 y=13 w=10 h=7 color=deep alpha=190
 backdrop rect x=126 y=14 w=8 h=5 color=cyanhot alpha="35+195*clamp((t-15)*7,0,1)*(1-clamp((t-15.55)/0.45,0,1))"
-entity ray clip=g_ray at=(x="640-45*t", y="70+7*sin(0.7854*t)") outline=false
+entity bird_a clip=g_bird at=(x="680-45*t", y="92+5*sin(1.1781*t)") flip_x=true outline=false
+entity veilwing clip=g_veil at=(x="580-38*t", y="62+9*sin(0.7854*t)") flip_x=true outline=false
 entity gate_sigil sprite=sigil at=(x="1539-100*t", y="132+3*sin(1.1781*t)") outline=false
-entity spring clip=g_sprout at=(x="1006-100*t", y="208-8*sin(pi*clamp((t-8.95)/0.42,0,1))") outline=false
-entity crawler_c1 clip=g_crawler at=(x="594-100*t+1.8*sin(1.571*t+0)+-900*clamp((t-4.82)*16,0,1)", y=206) outline=false
-entity crawler_c1_flat sprite=crawler_flat at=(x="112+900*(1-clamp((t-4.82)*40,0,1)*clamp((5.2-t)*40,0,1))", y=218) outline=false
-entity crawler_c2 clip=g_crawler at=(x="933-100*t+1.8*sin(1.571*t+1.1)+-900*clamp((t-8.21)*16,0,1)", y=206) outline=false
-entity crawler_c2_flat sprite=crawler_flat at=(x="112+900*(1-clamp((t-8.21)*40,0,1)*clamp((8.590000000000002-t)*40,0,1))", y=218) outline=false
-entity crawler_c3 clip=g_crawler at=(x="1513-100*t+1.8*sin(1.571*t+2)+-900*clamp((t-14.01)*16,0,1)", y=206) outline=false
-entity crawler_c3_flat sprite=crawler_flat at=(x="112+900*(1-clamp((t-14.01)*40,0,1)*clamp((14.39-t)*40,0,1))", y=218) outline=false
-entity block_ba_on sprite=rune_on at=(x="288-100*t-900*(1-clamp((1.78-t)*20,0,1))", y="110-6*sin(pi*clamp((t-1.78)/0.22,0,1))") outline=false
-entity block_ba_off sprite=rune_off at=(x="288-100*t+900*clamp((1.78-t)*20,0,1)", y="110-6*sin(pi*clamp((t-1.78)/0.22,0,1))") outline=false
-entity block_ba_next sprite=rune_on at=(x="1888-100*t", y="110-6*sin(pi*clamp((t-1.78)/0.22,0,1))") outline=false
+entity spring clip=g_sprout at=(x="1006-100*t", y="208-2.5*abs(sin(4*pi*t))-8*sin(pi*clamp((t-8.95)/0.42,0,1))") outline=false
+entity beetle_enemy clip=g_beetle at=(x="588-100*t+1.6*sin(1.571*t+0.4)+-900*clamp((t-4.82)*16,0,1)", y="205-0.9*abs(sin(4*pi*t+0.3))") flip_x=true outline=false
+entity hopper_enemy clip=g_hopper at=(x="931-100*t+1.2*sin(3.142*t+0.7)+-900*clamp((t-8.21)*16,0,1)", y="212-4*abs(sin(4*pi*(t-8.05)))") flip_x=true outline=false
+entity fox_enemy clip=g_fox at=(x="1507-100*t+1.4*sin(2.356*t+1.1)+-900*clamp((t-14.01)*16,0,1)", y="204-1.3*abs(sin(4*pi*(t-14.01)+0.6))") flip_x=true outline=false
+entity block_ba_on sprite=rune_on at=(x="288-100*t-900*(1-clamp((1.78-t)*20,0,1))", y="110-7*sin(pi*clamp((t-1.78)/0.24,0,1))") outline=false
+entity block_ba_off sprite=rune_off at=(x="288-100*t+900*clamp((1.78-t)*20,0,1)", y="110-7*sin(pi*clamp((t-1.78)/0.24,0,1))") outline=false
+entity block_ba_next sprite=rune_on at=(x="1888-100*t", y="110-7*sin(pi*clamp((t-1.78)/0.24,0,1))") outline=false
 entity block_ba_pop clip=g_orb at=(x="116+900*(1-clamp((t-1.78)*20,0,1)*clamp((2.33-t)*20,0,1))", y="98-26*sin(pi*clamp((t-1.78)/0.55,0,1))") outline=false
-entity block_bc_on sprite=rune_on at=(x="1083-100*t-900*(1-clamp((9.725-t)*20,0,1))", y="74-6*sin(pi*clamp((t-9.725)/0.22,0,1))") outline=false
-entity block_bc_off sprite=rune_off at=(x="1083-100*t+900*clamp((9.725-t)*20,0,1)", y="74-6*sin(pi*clamp((t-9.725)/0.22,0,1))") outline=false
+entity block_bc_on sprite=rune_on at=(x="1083-100*t-900*(1-clamp((9.725-t)*20,0,1))", y="74-7*sin(pi*clamp((t-9.725)/0.24,0,1))") outline=false
+entity block_bc_off sprite=rune_off at=(x="1083-100*t+900*clamp((9.725-t)*20,0,1)", y="74-7*sin(pi*clamp((t-9.725)/0.24,0,1))") outline=false
 entity block_bc_pop clip=g_orb at=(x="116+900*(1-clamp((t-9.725)*20,0,1)*clamp((10.275-t)*20,0,1))", y="62-26*sin(pi*clamp((t-9.725)/0.55,0,1))") outline=false
-entity block_bd1_on sprite=rune_on at=(x="1304-100*t-900*(1-clamp((11.94-t)*20,0,1))", y="126-6*sin(pi*clamp((t-11.94)/0.22,0,1))") outline=false
-entity block_bd1_off sprite=rune_off at=(x="1304-100*t+900*clamp((11.94-t)*20,0,1)", y="126-6*sin(pi*clamp((t-11.94)/0.22,0,1))") outline=false
+entity bolt_lead sprite=bolt_a at=(x="115+900*(1-clamp((t-9.725)*60,0,1)*clamp((9.84-t)*60,0,1))", y="10") outline=false
+entity bolt_strike sprite=bolt_b at=(x="101+900*(1-clamp((t-9.82)*60,0,1)*clamp((10.19-t)*60,0,1))", y="-19") outline=false
+entity block_bd1_on sprite=rune_on at=(x="1304-100*t-900*(1-clamp((11.94-t)*20,0,1))", y="126-7*sin(pi*clamp((t-11.94)/0.24,0,1))") outline=false
+entity block_bd1_off sprite=rune_off at=(x="1304-100*t+900*clamp((11.94-t)*20,0,1)", y="126-7*sin(pi*clamp((t-11.94)/0.24,0,1))") outline=false
 entity block_bd1_pop clip=g_orb at=(x="116+900*(1-clamp((t-11.94)*20,0,1)*clamp((12.49-t)*20,0,1))", y="114-26*sin(pi*clamp((t-11.94)/0.55,0,1))") outline=false
-entity block_bd2_on sprite=rune_on at=(x="1389-100*t-900*(1-clamp((12.79-t)*20,0,1))", y="126-6*sin(pi*clamp((t-12.79)/0.22,0,1))") outline=false
-entity block_bd2_off sprite=rune_off at=(x="1389-100*t+900*clamp((12.79-t)*20,0,1)", y="126-6*sin(pi*clamp((t-12.79)/0.22,0,1))") outline=false
+entity block_bd2_on sprite=rune_on at=(x="1389-100*t-900*(1-clamp((12.79-t)*20,0,1))", y="126-7*sin(pi*clamp((t-12.79)/0.24,0,1))") outline=false
+entity block_bd2_off sprite=rune_off at=(x="1389-100*t+900*clamp((12.79-t)*20,0,1)", y="126-7*sin(pi*clamp((t-12.79)/0.24,0,1))") outline=false
 entity block_bd2_pop clip=g_orb at=(x="116+900*(1-clamp((t-12.79)*20,0,1)*clamp((13.34-t)*20,0,1))", y="114-26*sin(pi*clamp((t-12.79)/0.55,0,1))") outline=false
-entity orb0 clip=g_orb at=(x="163-100*t-900*clamp((t-0.47)*12,0,1)", y="196+2*sin(0.785*t+5.61)") outline=false
-entity orb0n clip=g_orb at=(x="1763-100*t", y="196+2*sin(0.785*t+5.61)") outline=false
-entity orb1 clip=g_orb at=(x="195-100*t-900*clamp((t-0.79)*12,0,1)", y="195+2*sin(0.785*t+6.67)") outline=false
-entity orb1n clip=g_orb at=(x="1795-100*t", y="195+2*sin(0.785*t+6.67)") outline=false
-entity orb2 clip=g_orb at=(x="229-100*t-900*clamp((t-1.13)*12,0,1)", y="188+2*sin(0.785*t+7.79)") outline=false
-entity orb2n clip=g_orb at=(x="1829-100*t", y="188+2*sin(0.785*t+7.79)") outline=false
-entity orb3 clip=g_orb at=(x="254-100*t-900*clamp((t-1.38)*12,0,1)", y="174+2*sin(0.785*t+8.61)") outline=false
-entity orb3n clip=g_orb at=(x="1854-100*t", y="174+2*sin(0.785*t+8.61)") outline=false
-entity orb4 clip=g_orb at=(x="273-100*t-900*clamp((t-1.57)*12,0,1)", y="148+2*sin(0.785*t+9.24)") outline=false
-entity orb4n clip=g_orb at=(x="1873-100*t", y="148+2*sin(0.785*t+9.24)") outline=false
-entity orb5 clip=g_orb at=(x="315-100*t-900*clamp((t-1.99)*12,0,1)", y="148+2*sin(0.785*t+10.63)") outline=false
-entity orb5n clip=g_orb at=(x="1915-100*t", y="148+2*sin(0.785*t+10.63)") outline=false
-entity orb6 clip=g_orb at=(x="343-100*t-900*clamp((t-2.27)*12,0,1)", y="177+2*sin(0.785*t+11.55)") outline=false
-entity orb6n clip=g_orb at=(x="1943-100*t", y="177+2*sin(0.785*t+11.55)") outline=false
-entity orb7 clip=g_orb at=(x="363-100*t-900*clamp((t-2.47)*12,0,1)", y="196+2*sin(0.785*t+12.21)") outline=false
-entity orb7n clip=g_orb at=(x="1963-100*t", y="196+2*sin(0.785*t+12.21)") outline=false
-entity orb8 clip=g_orb at=(x="568-100*t-900*clamp((t-4.52)*12,0,1)", y="154+2*sin(0.785*t+18.98)") outline=false
-entity orb9 clip=g_orb at=(x="623-100*t-900*clamp((t-5.07)*12,0,1)", y="196+2*sin(0.785*t+20.79)") outline=false
-entity orb10 clip=g_orb at=(x="743-100*t-900*clamp((t-6.27)*12,0,1)", y="168+2*sin(0.785*t+24.75)") outline=false
-entity orb11 clip=g_orb at=(x="773-100*t-900*clamp((t-6.57)*12,0,1)", y="150+2*sin(0.785*t+25.74)") outline=false
-entity orb12 clip=g_orb at=(x="803-100*t-900*clamp((t-6.87)*12,0,1)", y="166+2*sin(0.785*t+26.73)") outline=false
-entity orb13 clip=g_orb at=(x="828-100*t-900*clamp((t-7.12)*12,0,1)", y="196+2*sin(0.785*t+27.55)") outline=false
-entity orb14 clip=g_orb at=(x="1041-100*t-900*clamp((t-9.25)*12,0,1)", y="149+2*sin(0.785*t+34.58)") outline=false
-entity orb15 clip=g_orb at=(x="1064-100*t-900*clamp((t-9.48)*12,0,1)", y="118+2*sin(0.785*t+35.34)") outline=false
-entity orb16 clip=g_orb at=(x="1117-100*t-900*clamp((t-10.01)*12,0,1)", y="121+2*sin(0.785*t+37.09)") outline=false
-entity orb17 clip=g_orb at=(x="1141-100*t-900*clamp((t-10.25)*12,0,1)", y="150+2*sin(0.785*t+37.88)") outline=false
-entity orb18 clip=g_orb at=(x="1163-100*t-900*clamp((t-10.47)*12,0,1)", y="196+2*sin(0.785*t+38.61)") outline=false
-entity orb19 clip=g_orb at=(x="1258-100*t-900*clamp((t-11.42)*12,0,1)", y="196+2*sin(0.785*t+41.75)") outline=false
-entity orb20 clip=g_orb at=(x="1338-100*t-900*clamp((t-12.22)*12,0,1)", y="196+2*sin(0.785*t+44.39)") outline=false
-entity orb21 clip=g_orb at=(x="1488-100*t-900*clamp((t-13.72)*12,0,1)", y="156+2*sin(0.785*t+49.34)") outline=false
-entity orb22 clip=g_orb at=(x="1553-100*t-900*clamp((t-14.37)*12,0,1)", y="196+2*sin(0.785*t+51.48)") outline=false
-entity hero_walk clip=g_walk at=(x="110+900*clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)", y="187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))") outline=false
-entity hero_air clip=g_jump at=(x="110+900*(1-clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1))", y="187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))") outline=false
+entity orb0 clip=g_orb at=(x="163-100*t-900*clamp((t-0.47)*12,0,1)", y="196+2.5*sin(1.571*t+5.61)") outline=false
+entity orb0n clip=g_orb at=(x="1763-100*t", y="196+2.5*sin(1.571*t+5.61)") outline=false
+entity orb1 clip=g_orb at=(x="195-100*t-900*clamp((t-0.79)*12,0,1)", y="195+2.5*sin(1.571*t+6.67)") outline=false
+entity orb1n clip=g_orb at=(x="1795-100*t", y="195+2.5*sin(1.571*t+6.67)") outline=false
+entity orb2 clip=g_orb at=(x="229-100*t-900*clamp((t-1.13)*12,0,1)", y="188+2.5*sin(1.571*t+7.79)") outline=false
+entity orb2n clip=g_orb at=(x="1829-100*t", y="188+2.5*sin(1.571*t+7.79)") outline=false
+entity orb3 clip=g_orb at=(x="254-100*t-900*clamp((t-1.38)*12,0,1)", y="174+2.5*sin(1.571*t+8.61)") outline=false
+entity orb3n clip=g_orb at=(x="1854-100*t", y="174+2.5*sin(1.571*t+8.61)") outline=false
+entity orb4 clip=g_orb at=(x="273-100*t-900*clamp((t-1.57)*12,0,1)", y="148+2.5*sin(1.571*t+9.24)") outline=false
+entity orb4n clip=g_orb at=(x="1873-100*t", y="148+2.5*sin(1.571*t+9.24)") outline=false
+entity orb5 clip=g_orb at=(x="315-100*t-900*clamp((t-1.99)*12,0,1)", y="148+2.5*sin(1.571*t+10.63)") outline=false
+entity orb5n clip=g_orb at=(x="1915-100*t", y="148+2.5*sin(1.571*t+10.63)") outline=false
+entity orb6 clip=g_orb at=(x="343-100*t-900*clamp((t-2.27)*12,0,1)", y="177+2.5*sin(1.571*t+11.55)") outline=false
+entity orb6n clip=g_orb at=(x="1943-100*t", y="177+2.5*sin(1.571*t+11.55)") outline=false
+entity orb7 clip=g_orb at=(x="363-100*t-900*clamp((t-2.47)*12,0,1)", y="196+2.5*sin(1.571*t+12.21)") outline=false
+entity orb7n clip=g_orb at=(x="1963-100*t", y="196+2.5*sin(1.571*t+12.21)") outline=false
+entity orb8 clip=g_orb at=(x="568-100*t-900*clamp((t-4.52)*12,0,1)", y="154+2.5*sin(1.571*t+18.98)") outline=false
+entity orb9 clip=g_orb at=(x="623-100*t-900*clamp((t-5.07)*12,0,1)", y="196+2.5*sin(1.571*t+20.79)") outline=false
+entity orb10 clip=g_orb at=(x="743-100*t-900*clamp((t-6.27)*12,0,1)", y="168+2.5*sin(1.571*t+24.75)") outline=false
+entity orb11 clip=g_orb at=(x="773-100*t-900*clamp((t-6.57)*12,0,1)", y="150+2.5*sin(1.571*t+25.74)") outline=false
+entity orb12 clip=g_orb at=(x="803-100*t-900*clamp((t-6.87)*12,0,1)", y="166+2.5*sin(1.571*t+26.73)") outline=false
+entity orb13 clip=g_orb at=(x="828-100*t-900*clamp((t-7.12)*12,0,1)", y="196+2.5*sin(1.571*t+27.55)") outline=false
+entity orb14 clip=g_orb at=(x="1041-100*t-900*clamp((t-9.25)*12,0,1)", y="149+2.5*sin(1.571*t+34.58)") outline=false
+entity orb15 clip=g_orb at=(x="1064-100*t-900*clamp((t-9.48)*12,0,1)", y="118+2.5*sin(1.571*t+35.34)") outline=false
+entity orb16 clip=g_orb at=(x="1117-100*t-900*clamp((t-10.01)*12,0,1)", y="121+2.5*sin(1.571*t+37.09)") outline=false
+entity orb17 clip=g_orb at=(x="1141-100*t-900*clamp((t-10.25)*12,0,1)", y="150+2.5*sin(1.571*t+37.88)") outline=false
+entity orb18 clip=g_orb at=(x="1163-100*t-900*clamp((t-10.47)*12,0,1)", y="196+2.5*sin(1.571*t+38.61)") outline=false
+entity orb19 clip=g_orb at=(x="1258-100*t-900*clamp((t-11.42)*12,0,1)", y="196+2.5*sin(1.571*t+41.75)") outline=false
+entity orb20 clip=g_orb at=(x="1338-100*t-900*clamp((t-12.22)*12,0,1)", y="196+2.5*sin(1.571*t+44.39)") outline=false
+entity orb21 clip=g_orb at=(x="1488-100*t-900*clamp((t-13.72)*12,0,1)", y="156+2.5*sin(1.571*t+49.34)") outline=false
+entity orb22 clip=g_orb at=(x="1553-100*t-900*clamp((t-14.37)*12,0,1)", y="196+2.5*sin(1.571*t+51.48)") outline=false
+entity flame_gate_a sprite=flame_a at=(x="103+900*(1-clamp((t-14.24)*60,0,1)*clamp((14.46-t)*60,0,1))", y="139") outline=false
+entity flame_gate_b sprite=flame_b at=(x="102+900*(1-clamp((t-14.44)*60,0,1)*clamp((14.75-t)*60,0,1))", y="129") outline=false
+entity hero_walk clip=g_walk at=(x="110+900*clamp(clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)+clamp((t-14.18)*30,0,1)*clamp((14.72-t)*30,0,1),0,1)", y="187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))-(1.5*abs(sin(4*pi*t))*(1-clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)))-(3.2*sin(pi*clamp((t-10.55)/0.18,0,1)))") outline=false
+entity hero_air clip=g_jump at=(x="110+900*(1-clamp(clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)+clamp((t-14.18)*30,0,1)*clamp((14.72-t)*30,0,1),0,1))", y="187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))-(1.5*abs(sin(4*pi*t))*(1-clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)))-(3.2*sin(pi*clamp((t-10.55)/0.18,0,1)))") outline=false
+entity hero_raise sprite=h_raise_1 at=(x="110+900*(1-clamp((t-14.18)*30,0,1)*clamp((14.72-t)*30,0,1))", y="187-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))-(1.5*abs(sin(4*pi*t))*(1-clamp((60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1))),0,1)))-(3.2*sin(pi*clamp((t-10.55)/0.18,0,1)))") outline=false
+entity spark_beetle_0 sprite=spark_a at=(x="102+900*(1-clamp((t-4.82)*60,0,1)*clamp((4.94-t)*60,0,1))", y=188) scale=2 outline=false
+entity spark_beetle_1 sprite=spark_b at=(x="101+900*(1-clamp((t-4.91)*60,0,1)*clamp((5.14-t)*60,0,1))", y=178) scale=2 outline=false
+entity spark_hopper_0 sprite=spark_a at=(x="102+900*(1-clamp((t-8.21)*60,0,1)*clamp((8.33-t)*60,0,1))", y=189) scale=2 outline=false
+entity spark_hopper_1 sprite=spark_b at=(x="101+900*(1-clamp((t-8.30)*60,0,1)*clamp((8.53-t)*60,0,1))", y=179) scale=2 outline=false
+entity spark_fox_0 sprite=spark_a at=(x="102+900*(1-clamp((t-14.01)*60,0,1)*clamp((14.13-t)*60,0,1))", y=188) scale=2 outline=false
+entity spark_fox_1 sprite=spark_b at=(x="101+900*(1-clamp((t-14.10)*60,0,1)*clamp((14.33-t)*60,0,1))", y=178) scale=2 outline=false
 particle windMotes {
-count=36
+count=44
 seed=21
 life=2.0
 origin=(485,130)
@@ -626,7 +1157,7 @@ alpha=88
 layer=back
 }
 particle footTrail {
-count=20
+count=26
 seed=41
 life=0.5
 origin=("123","224-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))")
@@ -639,7 +1170,7 @@ color2=cream
 alpha=125
 }
 particle scarfSparks {
-count=14
+count=18
 seed=43
 life=2.0
 origin=("110","186-(60*sin(pi*clamp((t-1.22)/1.12,0,1))+50*sin(pi*clamp((t-4.0)/0.95,0,1))+60*sin(pi*clamp((t-5.92)/1.2,0,1))+44*sin(pi*clamp((t-7.48)/0.85,0,1))+88*sin(pi*clamp((t-8.95)/1.55,0,1))+38*sin(pi*clamp((t-11.55)/0.78,0,1))+38*sin(pi*clamp((t-12.4)/0.78,0,1))+44*sin(pi*clamp((t-13.23)/0.9,0,1)))")

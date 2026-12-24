@@ -51,10 +51,11 @@ VFX `clarity` 只改变 VFX 画廊布局与 VFX 显示模式，不改变其它�
 
 ## WINDSONG：单场景连续沙海闯关
 
-`scenes/windsong.pxs` 是自包含的 480×270 单一 2D scene（约 42 KiB，低于 65,536 字节上限）。它以《风之旅人》式金色沙海、披风旅人、长围巾、布鳐与石拱光门的高清像素美术，承载马里奥式自动闯关：旅人奔跑并跳过两处断崖，踩掉三只沙虫，顶亮四块符石，踩风花弹簧腾空收集光粒，最后穿过 waypoint 光门，随后在世界首尾接续，16 秒一轮无止境循环。
+`scenes/windsong.pxs` 是自包含的 480×270 单一 2D scene（63,877 字节，低于 65,536 字节上限）：《风之旅人》式金色沙海、披风旅人、长围巾、布鳐与石拱光门承载马里奥式自动闯关。旅人跳过两处断崖，踩掉三只由 Creature Foundry 示例直接提取的怪物，顶亮四块符石，踩风花弹簧腾空，收集 23 个光粒并穿过 waypoint 光门；1600px 世界以 100px/s 滚动，16 秒首尾接续、无限循环，没有切场、剪辑或黑场。
 
-- 世界宽 1600px，以 100px/s 线性滚动；地形、敌人、符石、光粒、光门与背景视差层用首尾周期副本和整除 16 秒的粒子 / clip 周期衔接，没有 scene 切换、剪辑或黑场。
-- 圆形 `LIGHT` HUD 的 8 个光格随进度点亮，并在循环末淡回初始状态。
+- 示例怪物：Creature Foundry 的 BEETLE、MIREHOPPER、FOX 分别担任三只敌人，VEILWING 与 BIRD 在天空伴飞；精灵帧取自引擎原始 Creature 输出并裁切内嵌在 `.pxs` 中，仍保持单场景自包含。
+- 示例特效：Creature Foundry 效果实验室的 HIT SPARK（每次踩踏）、LIGHTNING STRIKE（高符石命中）与 FIRE PILLAR（穿过光门时）以裁切帧叠加在实时关卡上；风尘、脚底拖尾、围巾火花、弹簧与光门爆发继续由 `.pxs` 粒子原语生成。
+- 灵动性：8fps 双帧剪辑、奔跑上下弹跳、落地回弹、围巾快速摆动、鸣蛙连续跳、沙狐与甲虫位移抖动、光粒起伏、风花预弹与穿门时的举臂姿态共同作用；LIGHT HUD 的 8 个光格随进度点亮并在循环末淡回。
 - 入口：`loopMs: 16000`、`layout: wide`、`transport: none` 自动播放且无交互控件；所有像素来自公共 `pf.dsl` 对 `windsong.pxs` 的实时渲染，不需要图片、字体、视频、音频或预先录制的 MP4。
 
 ## 空间几何验证
@@ -73,7 +74,7 @@ Rig Lab 的车轮现在站立在车轮的 y/z 平面内：slice z 表示轮高�
 画廊已在内置 Chromium 与便携版 Firefox 162.0.1 中实际测试。两者均加载全部 69 张卡片，
 没有场景、控制台、页面或请求错误。Firefox 中 Indexed Art、Creature Stage、VFX 画廊与修正后
 Rig Lab 车轮的 canvas SHA-256 均与预期黄金完全一致。搜索 `Windsong` 只显示一张宽卡片：同一场景内
-旅人自动奔跑、跳坑、顶符石、踩沙虫、弹风花、收集光粒并穿过光门，1600px 世界在 16 秒后首尾接续；
+旅人自动奔跑、跳坑、顶符石、踩踏甲虫 / 鸣蛙 / 沙狐，弹风花、收集光粒并穿过光门，同时触发 HIT SPARK / LIGHTNING STRIKE / FIRE PILLAR 示例特效；1600px 世界在 16 秒后首尾接续；
 Chromium 与 Firefox 无头模式下七个闯关阶段采样均不同，帧率约 60fps，无交互控件且无报错。
 
 ![Firefox 162.0.1 中的 Windsong 连续单卡](../screenshots/windsong-gallery.png)

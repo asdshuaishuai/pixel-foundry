@@ -316,8 +316,11 @@ Creature Foundry 6、VFX Foundry 2、Windsong 1。画廊包含 `indexed_profile.
 独立 `3d_blackhole.pxs` 卡片；manifest 中的 legacy 字段只用于冻结黄金映射。Windsong 只有一张宽卡片
 `windsong`，由**单个 2D scene** 同时承担《风之旅人》式沙海像素美术与马里奥式自动闯关：1600px 世界以
 100px/s 线性滚动，所有地形/对象用首尾周期的双副本、状态窗口与整除 16 秒的粒子/剪辑周期实现
-16 秒无切场循环；循环内含 2 处断崖、3 只可踩的沙虫、4 个可顶符石、1 个风花弹簧、23 个光粒、waypoint 光门
-与 LIGHT 计。`legacyPanel: 'dsl'` 保持其无冻结黄金身份，legacy RGBA 色板替代昂贵的索引量化以保留实时帧率。
+16 秒无切场循环；循环内含 2 处断崖、3 只从 Creature Foundry 原始输出裁切内嵌的敌人（BEETLE /
+MIREHOPPER / FOX）、4 个可顶符石、1 个风花弹簧、23 个光粒、waypoint 光门与 LIGHT 计，并叠加同一
+Creature 效果实验室的 HIT SPARK / LIGHTNING STRIKE / FIRE PILLAR 帧；VEILWING 与 BIRD 伴飞，8fps
+双帧剪辑、跑动起伏、落地回弹与围巾快摆增强灵动感。`legacyPanel: 'dsl'` 保持其无冻结黄金身份，
+legacy RGBA 色板替代昂贵的索引量化以保留实时帧率。
 
 **Indexed Art** 使用 `art_sand_ruins.pxs` 中的 typed `art` 资产与普通 2D 实体，不再使用
 `generator indexed_art`。七个 stage `field/material/palette/ramp/animation/dither/output`

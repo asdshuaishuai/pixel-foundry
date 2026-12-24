@@ -59,10 +59,11 @@ refresh synchronously or through a timer fallback.
 
 ## WINDSONG: one continuous desert platformer loop
 
-`scenes/windsong.pxs` is a self-contained 480x270 single 2D scene (about 42 KiB, below the 65,536-byte limit). Journey-inspired golden dunes, a robed traveler, a long scarf, cloth rays, and a stone-arch waypoint carry Mario-style auto-platforming: the traveler runs across two pits, stomps three sand scarabs, bumps four rune blocks, springs off a wind bloom into a high light arc, then passes the waypoint gate before the world wraps into the next lap. One 16-second lap repeats forever.
+`scenes/windsong.pxs` is a self-contained 480x270 single 2D scene (63,877 bytes, below the 65,536-byte limit): Journey-inspired golden dunes, a robed traveler, a long scarf, cloth rays, and a stone-arch gate carry Mario-style auto-platforming. The traveler clears two pits, stomps three monsters taken from Creature Foundry, bumps four rune blocks, springs off a wind bloom, collects 23 light orbs, and passes the waypoint gate; the 1600px world scrolls at 100px/s and wraps after 16 seconds with no cuts, edits, or black frames.
 
-- The 1600px world scrolls at 100px/s; terrain, enemies, rune blocks, light orbs, the gate, and parallax layers use period-matched wrap copies, state windows, and particle/clip periods that divide 16 seconds, so there are no scene cuts, edits, or black frames.
-- The circular `LIGHT` HUD fills eight pips with progress and fades back to its initial state at lap end.
+- Sample monsters: Creature Foundry's BEETLE, MIREHOPPER, and FOX serve as the three enemies while VEILWING and BIRD fly in the sky. Frames are cut from the engine's original Creature output and embedded in the `.pxs` source, keeping the scene self-contained.
+- Sample effects: the Creature Foundry effect lab's HIT SPARK (every stomp), LIGHTNING STRIKE (high rune block), and FIRE PILLAR (gate pass) are layered as cropped frame sequences; wind dust, foot trails, scarf sparks, and spring/gate bursts remain `.pxs` particle primitives.
+- Liveliness: 8fps two-frame clips, running bob, landing rebound, fast scarf whip, continuous mirehopper hops, fox/beetle motion jitter, faster orb bobbing, spring pre-pulse, and the gate-pass arm-raise pose work together; the LIGHT HUD's eight pips fill with progress and fade back at lap end.
 - Entry: `loopMs: 16000`, `layout: wide`, `transport: none` (autoplay, no interaction controls); every pixel is rendered live from `windsong.pxs` through public `pf.dsl`, with no image, font, video, audio, or prerecorded MP4.
 
 ## Spatial geometry verification
@@ -85,8 +86,9 @@ The gallery was exercised in the in-app Chromium browser and portable Firefox
 errors. Firefox canvas SHA-256 checks for Indexed Art, Creature Stage, the VFX
 gallery, and the corrected Rig Lab wheels matched the expected goldens exactly.
 Searching for `Windsong` shows one wide card: in one scene the traveler runs, clears
-pits, bumps rune blocks, stomps scarabs, springs off a wind bloom, collects light, and
-passes the gate as the 1600px world wraps seamlessly after 16 seconds; headless Chromium
+pits, bumps rune blocks, stomps beetle/mirehopper/fox samples, springs off a wind bloom,
+collects light, and passes the gate while HIT SPARK / LIGHTNING STRIKE / FIRE PILLAR sample
+effects fire; the 1600px world wraps seamlessly after 16 seconds; headless Chromium
 and Firefox sampled seven distinct gameplay phases, held about 60fps, hid interaction
 controls, and reported no errors.
 

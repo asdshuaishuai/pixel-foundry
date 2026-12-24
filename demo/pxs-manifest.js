@@ -101,6 +101,6 @@ window.PFPxsManifest = {
 
     // WINDSONG: one continuous, cut-free 16s auto-platforming loop; Journey-style desert art
     // meets Mario-style running, gap jumps, stomps, rune blocks, a wind-bloom spring and light collecting.
-    { id: 'windsong', canvas: 'windsong', file: './scenes/windsong.pxs', sceneIndex: 0, width: 480, height: 270, category: 'worlds', family: 'windsong', title: 'Windsong · 金色风中的无尽闯关', summary: '风之旅人式金色沙海中的马里奥式自动闯关：奔跑、跳坑、顶符石、踩沙虫、弹风花、收集光粒，16 秒连续循环不切场。', layout: 'wide', transport: 'none', loopMs: 16000, fps: 30, quantize: true, legacyPanel: 'dsl', goldenGroup: null, goldenKey: null, behavior: 'default', clock: 'quantized-30fps' },
+    { id: 'windsong', canvas: 'windsong', file: './scenes/windsong.pxs', sceneIndex: 0, width: 480, height: 270, category: 'worlds', family: 'windsong', title: 'Windsong · 金色风中的无尽闯关', summary: '风之旅人式沙海美术 × 马里奥式自动闯关：跳断崖、踩甲虫 / 鸣蛙 / 沙狐、顶符石、弹风花、收集光粒并穿过光门，16 秒无切场循环。', layout: 'wide', transport: 'none', loopMs: 16000, fps: 30, quantize: true, legacyPanel: 'dsl', goldenGroup: null, goldenKey: null, behavior: 'default', clock: 'quantized-30fps' },
   ],
 };

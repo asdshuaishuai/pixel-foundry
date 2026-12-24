@@ -323,11 +323,14 @@ output profiles 4, Creature Foundry 6, VFX Foundry 2, and Windsong 1. The galler
 legacy manifest fields are used only for frozen-golden mapping. The single wide `windsong` card is
 **one 2D scene** that combines Journey-inspired desert pixel art with Mario-style auto-platforming:
 a 1600px world scrolls at 100px/s, and period-matched wrap copies, state windows, and 16s-divisible
-particle/clip periods make the loop cut-free. Each lap contains two pits, three stompable sand
-scarabs, four bumpable rune blocks, a wind-bloom spring, 23 light orbs, a waypoint gate, and a LIGHT
-counter. `legacyPanel: 'dsl'` is its non-golden identity, and `windsong.pxs` intentionally keeps
-the legacy RGBA palette without index quantization so the live gallery retains interactive frame
-rates.
+particle/clip periods make the loop cut-free. Each lap contains two pits, three enemies cropped
+from real Creature Foundry output (BEETLE / MIREHOPPER / FOX), four bumpable rune blocks, a
+wind-bloom spring, 23 light orbs, a waypoint gate, and a LIGHT counter, layered with HIT SPARK /
+LIGHTNING STRIKE / FIRE PILLAR frames from the same Creature effect lab; VEILWING and BIRD fly
+alongside, while 8fps two-frame clips, running bob, landing rebound, and fast scarf whip add
+liveliness. `legacyPanel: 'dsl'` is its non-golden identity, and `windsong.pxs` intentionally
+keeps the legacy RGBA palette without index quantization so the live gallery retains interactive
+frame rates.
 
 **Indexed Art** uses typed `art` assets and ordinary 2D entities in
 `art_sand_ruins.pxs`, no longer `generator indexed_art`. All seven stages
