@@ -253,7 +253,7 @@ async function withTrackedController(sceneDefinitions, callback) {
   let output;
   try {
     const result = await controller.init();
-    sceneHandles = controller.scenes.flatMap((scene) => scene.chapters.map((chapter) => chapter.handle));
+    sceneHandles = controller.scenes.map((scene) => scene.handle);
     libraryHandles = [...state.libraries];
     const failures = controller.failures.map((entry) => `${entry.definition.id}: ${entry.message}`).join('\n');
     assert.equal(result.failed, 0, `${result.failed} scene(s) failed to load\n${failures}`);
@@ -412,42 +412,6 @@ for (const definition of definitions) {
       assert.equal(repeated.hash, seekBack.hash, `${label}: native physics rewind is not deterministic`);
     } else {
       assert.equal(seekBack.hash, hashes.get(0), `${label}: backward seek is not deterministic`);
-    }
-
-    if (definition.sequence) {
-      assert.equal(scene.chapters.length, definition.sequence.length, `${label}: chapter handle count differs`);
-      let expectedStart = 0;
-      for (let chapterIndex = 0; chapterIndex < definition.sequence.length; chapterIndex++) {
-        const expectedChapter = definition.sequence[chapterIndex];
-        const chapter = scene.chapters[chapterIndex];
-        assert.equal(chapter.sceneIndex, expectedChapter.sceneIndex, `${label}: chapter ${chapterIndex} sceneIndex differs`);
-        assert.equal(chapter.startMs, expectedStart, `${label}: chapter ${chapterIndex} start differs`);
-        assert.equal(chapter.durationMs, expectedChapter.durationMs, `${label}: chapter ${chapterIndex} duration differs`);
-        expectedStart += expectedChapter.durationMs;
-        const localProbe = Math.min(1000, Math.max(0, chapter.durationMs - 1));
-        const at = chapter.startMs + localProbe;
-        controller.seek(scene, at);
-        controller.paint(at);
-        assert.equal(scene.handle, chapter.handle, `${label}: chapter ${chapterIndex} is not active at ${at}ms`);
-        assert.equal(scene.description.name, chapter.description.name, `${label}: chapter ${chapterIndex} description differs`);
-        assert.equal(scene.canvas.width, chapter.description.size.width, `${label}: chapter ${chapterIndex} canvas width differs`);
-        const frameHash = sha256(pf.dsl.pixels(scene.handle));
-        assert.equal(pf.dsl.render(chapter.handle, localProbe), true, `${label}: chapter ${chapterIndex} local render failed`);
-        runtimeRenders += 1;
-        assert.equal(sha256(pf.dsl.pixels(chapter.handle)), frameHash, `${label}: chapter ${chapterIndex} does not render at local time ${localProbe}ms`);
-      }
-      assert.equal(scene.loopMs, expectedStart, `${label}: sequence loop duration differs`);
-      controller.setPlaying(scene, false);
-      controller.seek(scene, scene.loopMs - 10);
-      controller.paint(scene.loopMs - 10);
-      assert.equal(scene.handle, scene.chapters[scene.chapters.length - 1].handle, `${label}: last chapter is not active before wrap`);
-      controller.setPlaying(scene, true);
-      controller.paint(scene.loopMs + 20);
-      assert.equal(scene.timeMs, 20, `${label}: sequence did not wrap to loop start`);
-      assert.equal(scene.handle, scene.chapters[0].handle, `${label}: first chapter is not active after wrap`);
-      assert.equal(scene.description.name, scene.chapters[0].description.name, `${label}: opening scene is not active after wrap`);
-      controller.setPlaying(scene, false);
-      runtimeRenders += definition.sequence.length + 2;
     }
   });
 

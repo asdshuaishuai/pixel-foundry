@@ -57,23 +57,13 @@ name twice. Visibility refresh and first-frame painting do not depend solely on
 `requestAnimationFrame`; hash reveals, filters, scrolls, and scene loads also
 refresh synchronously or through a timer fallback.
 
-## WINDSONG: one continuous dune-pilgrimage film
+## WINDSONG: one continuous desert platformer loop
 
-`scenes/windsong.pxs` is a self-contained 480x270 `.pxs` source that turns the original
-Journey-inspired desert atmosphere into one live wide card, `Windsong · 金色风中的朝圣`. The manifest
-`sequence` makes the generic controller play five internal 2D scenes on one canvas: `title` (3.0s),
-`dune_run` (5.0s), `ruins` (5.2s), `gale` (5.2s), and `summit` (8.6s), 27 seconds total, then loop.
-Each scene gets its own handle and local clock, so boundaries switch seamlessly. The complete film
-needs no interaction, no split cards, and no prerecorded MP4. The golden desert, robed traveler, long
-scarf, cloth rays, stone arches and glyphs, light gate, wind, and dust are drawn entirely from the
-engine's sprite, clip, layer, backdrop, particle, and effect primitives. No image, font, video, or
-audio asset is used.
+`scenes/windsong.pxs` is a self-contained 480x270 single 2D scene (about 42 KiB, below the 65,536-byte limit). Journey-inspired golden dunes, a robed traveler, a long scarf, cloth rays, and a stone-arch waypoint carry Mario-style auto-platforming: the traveler runs across two pits, stomps three sand scarabs, bumps four rune blocks, springs off a wind bloom into a high light arc, then passes the waypoint gate before the world wraps into the next lap. One 16-second lap repeats forever.
 
-The single card sits under "Worlds, Architecture & Space" and uses `layout: wide`, `transport: none`
-(autoplaying without interaction controls), and `loopMs: 27000`; every pixel comes from the public
-`pf.dsl` rendering of `windsong.pxs`. The source is about 63.2 KiB, below the 65,536-byte limit, and
-uses the legacy RGBA palette rather than expensive index quantization; headless Chromium and Firefox
-both play the complete sequence live at about 60fps.
+- The 1600px world scrolls at 100px/s; terrain, enemies, rune blocks, light orbs, the gate, and parallax layers use period-matched wrap copies, state windows, and particle/clip periods that divide 16 seconds, so there are no scene cuts, edits, or black frames.
+- The circular `LIGHT` HUD fills eight pips with progress and fades back to its initial state at lap end.
+- Entry: `loopMs: 16000`, `layout: wide`, `transport: none` (autoplay, no interaction controls); every pixel is rendered live from `windsong.pxs` through public `pf.dsl`, with no image, font, video, audio, or prerecorded MP4.
 
 ## Spatial geometry verification
 
@@ -94,9 +84,11 @@ The gallery was exercised in the in-app Chromium browser and portable Firefox
 162.0.1. Both loaded all 69 cards with no scene, console, page, or request
 errors. Firefox canvas SHA-256 checks for Indexed Art, Creature Stage, the VFX
 gallery, and the corrected Rig Lab wheels matched the expected goldens exactly.
-Searching for `Windsong` shows one wide card whose five internal scenes play
-continuously for 27 seconds and loop; headless Chromium and Firefox both sampled all six
-stage phases, held about 60fps, hid interaction controls, and reported no errors.
+Searching for `Windsong` shows one wide card: in one scene the traveler runs, clears
+pits, bumps rune blocks, stomps scarabs, springs off a wind bloom, collects light, and
+passes the gate as the 1600px world wraps seamlessly after 16 seconds; headless Chromium
+and Firefox sampled seven distinct gameplay phases, held about 60fps, hid interaction
+controls, and reported no errors.
 
 ![Windsong's single continuous card in Firefox 162.0.1](../screenshots/windsong-gallery.png)
 

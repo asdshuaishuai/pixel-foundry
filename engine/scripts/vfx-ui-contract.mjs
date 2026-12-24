@@ -12,8 +12,7 @@ const manifest = await loadPxsManifest(demoDir);
 await validatePxsManifest(manifest, demoDir);
 
 assert.ok(controller.includes('scene.timeMs += delta'), 'controller no longer advances exact timeMs');
-assert.ok(controller.includes('const renderTimeMs = scene.timeMs - scene.chapter.startMs'), 'render no longer maps sequence time to local chapter time');
-assert.ok(controller.includes('pf.dsl.render(scene.handle, renderTimeMs)'), 'render no longer receives isolated chapter time');
+assert.ok(controller.includes('pf.dsl.render(scene.handle, scene.timeMs)'), 'render no longer receives exact scene.timeMs');
 assert.ok(controller.includes('if (scene.definition.quantize)'), 'controller has no explicit per-scene quantization gate');
 assert.equal(/if\s*\([^)]*tick[^)]*===[^)]*lastTick[^)]*\)\s*return/.test(controller), false, 'controller uses a tick-only early return');
 
@@ -32,7 +31,6 @@ for (const scene of vfxGoldenCards) {
 }
 for (const scene of selectedCards) {
   assert.notEqual(scene.quantize, true, `${scene.id}: exact-clock card must not opt into tick quantization`);
-  assert.equal(scene.sequence, undefined, `${scene.id}: exact-clock card must not use a chapter sequence`);
 }
 
 console.log(`VFX UI CONTRACT OK: ${vfxGoldenCards.length} VFX cards selected by metadata; exact timeMs reaches redraw; quantization is opt-in`);

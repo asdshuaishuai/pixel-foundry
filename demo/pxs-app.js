@@ -187,31 +187,6 @@
     let lastNow = null;
     let frameHook = null;
 
-    function chapterFor(chapters, timeMs) {
-      for (let chapterIndex = 0; chapterIndex < chapters.length; chapterIndex++) {
-        const chapter = chapters[chapterIndex];
-        if (timeMs >= chapter.startMs && timeMs < chapter.startMs + chapter.durationMs) return chapter;
-      }
-      return chapters[chapters.length - 1];
-    }
-
-    function activateChapter(scene, chapter) {
-      if (!chapter || scene.chapter === chapter) return;
-      scene.chapter = chapter;
-      scene.handle = chapter.handle;
-      scene.description = chapter.description;
-      scene.values = chapter.values;
-      scene.paramsDirty = false;
-      scene.dirty = true;
-      const size = chapter.description.size;
-      if (scene.canvas.width !== size.width || scene.canvas.height !== size.height) {
-        scene.canvas.width = size.width;
-        scene.canvas.height = size.height;
-        scene.ctx.imageSmoothingEnabled = false;
-        if (window.PFBoot) window.PFBoot.fitCanvas(scene.canvas);
-      }
-    }
-
     async function loadScene(definition, index) {
       const canvas = typeof definition.canvas === 'string'
         ? document.getElementById(definition.canvas)
@@ -219,90 +194,44 @@
       if (!canvas) throw new Error(definition.id + ': canvas not found');
       const ctx = canvas.getContext('2d', { alpha: false });
       if (!ctx) throw new Error(definition.id + ': 2d context unavailable');
-      const source = await fetchText(definition.file);
       const libraries = await libraryCache.load(definition.libraries);
       if (destroyed) return null;
-      const sequence = Array.isArray(definition.sequence) && definition.sequence.length ? definition.sequence : null;
-
-      function describeHandle(handle, strictParams) {
-        const description = pf.dsl.describe(handle);
-        const values = {};
+      const handle = pf.dsl.load(await fetchText(definition.file), {
+        libraries: libraries.length ? libraries : undefined,
+        sceneIndex: definition.sceneIndex,
+      });
+      if (!handle) throw new Error(definition.file + ': ' + pf.dsl.error());
+      if (destroyed) {
+        pf.dsl.destroy(handle);
+        return null;
+      }
+      let description;
+      let values;
+      try {
+        description = pf.dsl.describe(handle);
+        canvas.width = description.size.width;
+        canvas.height = description.size.height;
+        ctx.imageSmoothingEnabled = false;
+        values = {};
         for (const descriptor of description.params) values[descriptor.name] = descriptor.defaultValue;
         for (const [name, value] of Object.entries(definition.params || {})) {
           const descriptor = description.params.find(function (item) { return item.name === name; });
-          if (!descriptor) {
-            if (strictParams) throw new Error(definition.id + ': unknown parameter ' + name);
-            continue;
-          }
+          if (!descriptor) throw new Error(definition.id + ': unknown parameter ' + name);
           values[name] = normalizeParam(value, descriptor);
         }
         pf.dsl.setParams(handle, values);
-        return { handle, description, values };
-      }
-
-      const chapters = [];
-      try {
-        if (sequence) {
-          let startMs = 0;
-          for (let chapterIndex = 0; chapterIndex < sequence.length; chapterIndex++) {
-            const entry = sequence[chapterIndex];
-            const handle = pf.dsl.load(source, {
-              libraries: libraries.length ? libraries : undefined,
-              sceneIndex: entry.sceneIndex ?? 0,
-            });
-            if (!handle) throw new Error(definition.file + ': ' + pf.dsl.error());
-            if (destroyed) {
-              pf.dsl.destroy(handle);
-              for (const chapter of chapters) pf.dsl.destroy(chapter.handle);
-              return null;
-            }
-            chapters.push({
-              ...describeHandle(handle, false),
-              index: chapterIndex,
-              sceneIndex: entry.sceneIndex ?? 0,
-              startMs,
-              durationMs: entry.durationMs,
-            });
-            startMs += entry.durationMs;
-          }
-        } else {
-          const handle = pf.dsl.load(source, {
-            libraries: libraries.length ? libraries : undefined,
-            sceneIndex: definition.sceneIndex,
-          });
-          if (!handle) throw new Error(definition.file + ': ' + pf.dsl.error());
-          if (destroyed) {
-            pf.dsl.destroy(handle);
-            return null;
-          }
-          chapters.push({
-            ...describeHandle(handle, true),
-            index: 0,
-            sceneIndex: definition.sceneIndex ?? 0,
-            startMs: 0,
-            durationMs: Number.POSITIVE_INFINITY,
-          });
-        }
       } catch (error) {
-        for (const chapter of chapters) pf.dsl.destroy(chapter.handle);
+        pf.dsl.destroy(handle);
         throw error;
       }
-
       const fps = Math.max(1, definition.fps || 60);
-      const timeMs = definition.timeMs || 0;
-      const active = chapterFor(chapters, timeMs);
-      canvas.width = active.description.size.width;
-      canvas.height = active.description.size.height;
-      ctx.imageSmoothingEnabled = false;
-      const sequenceTotalMs = chapters[chapters.length - 1].startMs + chapters[chapters.length - 1].durationMs;
       const scene = {
-        definition, chapters, chapter: active, handle: active.handle,
-        canvas, ctx, description: active.description, values: active.values,
-        timeMs,
+        definition, handle, canvas, ctx, description, values,
+        timeMs: definition.timeMs || 0,
         playing: definition.playing !== false,
-        loopMs: definition.loopMs || (sequence ? sequenceTotalMs : 0),
+        loopMs: definition.loopMs || 0,
         fps,
-        lastTick: Math.floor(timeMs * fps / 1000),
+        lastTick: Math.floor((definition.timeMs || 0) * fps / 1000),
         paramsDirty: false,
         dirty: true,
       };
@@ -336,7 +265,6 @@
         if (scene.playing) {
           scene.timeMs += delta;
           if (scene.loopMs > 0) scene.timeMs %= scene.loopMs;
-          if (scene.chapters.length > 1) activateChapter(scene, chapterFor(scene.chapters, scene.timeMs));
           if (scene.definition.quantize) {
             const tick = Math.floor(scene.timeMs * scene.fps / 1000);
             if (tick !== scene.lastTick) {
@@ -352,8 +280,7 @@
             pf.dsl.setParams(scene.handle, scene.values);
             scene.paramsDirty = false;
           }
-          const renderTimeMs = scene.timeMs - scene.chapter.startMs;
-          if (pf.dsl.render(scene.handle, renderTimeMs)) {
+          if (pf.dsl.render(scene.handle, scene.timeMs)) {
             const size = pf.dsl.size(scene.handle);
             if (scene.canvas.width !== size.width || scene.canvas.height !== size.height) {
               scene.canvas.width = size.width;
@@ -415,7 +342,6 @@
     function restart(sceneOrId) {
       const scene = findScene(sceneOrId);
       scene.timeMs = 0;
-      if (scene.chapters.length > 1) activateChapter(scene, chapterFor(scene.chapters, 0));
       scene.lastTick = -1;
       scene.dirty = true;
     }
@@ -425,7 +351,6 @@
       const next = Number(timeMs);
       if (!Number.isFinite(next)) return;
       scene.timeMs = scene.loopMs > 0 ? clamp(next, 0, scene.loopMs) : Math.max(0, next);
-      if (scene.chapters.length > 1) activateChapter(scene, chapterFor(scene.chapters, scene.timeMs));
       scene.lastTick = Math.floor(scene.timeMs * scene.fps / 1000);
       scene.dirty = true;
     }
@@ -434,9 +359,7 @@
       if (destroyed) return;
       destroyed = true;
       frameHook = null;
-      for (const scene of scenes) {
-        for (const chapter of scene.chapters) pf.dsl.destroy(chapter.handle);
-      }
+      for (const scene of scenes) pf.dsl.destroy(scene.handle);
       scenes.length = 0;
       if (!options.libraryCache) libraryCache.destroy();
     }

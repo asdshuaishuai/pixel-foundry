@@ -245,7 +245,7 @@ Historical engine / VFX integration snapshot (2026-12-23, orchestrator gate reco
 | MoonBit WASM white-box suite | **270 / 270 passed, 0 failed** |
 | WASM | **2,229,202 bytes**; SHA-256 `ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957` |
 | raw ABI | **429 functions / 1 memory export / 351 `.mbti` signatures / 420 documented-JS names**; zero imports |
-| `.pxs` preflight | Historical record: **18 files / 21 scenes / 2 asset libraries** all passed; the current corpus is **25 files / 74 scenes / 2 asset libraries** |
+| `.pxs` preflight | Historical record: **18 files / 21 scenes / 2 asset libraries** all passed; the current corpus is **25 files / 70 scenes / 2 asset libraries** |
 | `.pxs` gallery manifest acceptance | **69 unique cards / 235 frozen golden comparisons** |
 | Main VFX regression | 244 effects / 21 categories / 2054 frames; policy `vfx-raw-frame-v2@2`; baseline `e4620f937dc1bd90d439b6d1fa70a0a473347758bacddb3a7352d37bb4c3ad7b`; manifest `2c44d3f41924ecb89a3b25ac813e6ec3b039e23bd78eff3a6cba225e2ee50968` |
 | raw VFX invariant | baseline `6c640962ff7c96c3cdb378410cd6ad0776c6a593c76664fd7bf2cee61301624c`; manifest `42865b8c01eceb3d5b1a3f06cb389829fa5a6b0cb013add27e932c00136bb99a` |
@@ -320,11 +320,14 @@ Current gallery acceptance record: the flat manifest contains **69 unique cards*
 Card source families and counts: Labs 22, classic DSL 17, native Showcase 8, Indexed Art 9,
 output profiles 4, Creature Foundry 6, VFX Foundry 2, and Windsong 1. The gallery includes four
 `indexed_profile.pxs` cards and excludes the duplicate standalone `3d_blackhole.pxs` card;
-legacy manifest fields are used only for frozen-golden mapping. The single wide `windsong` card
-uses the manifest `sequence` to play all five 2D scenes of `windsong.pxs` continuously on one
-canvas (3.0 / 5.0 / 5.2 / 5.2 / 8.6 seconds, 27 seconds total) and loop; `legacyPanel: 'dsl'` is
-its non-golden identity, and `windsong.pxs` intentionally keeps the legacy RGBA palette without
-index quantization so the live gallery retains interactive frame rates.
+legacy manifest fields are used only for frozen-golden mapping. The single wide `windsong` card is
+**one 2D scene** that combines Journey-inspired desert pixel art with Mario-style auto-platforming:
+a 1600px world scrolls at 100px/s, and period-matched wrap copies, state windows, and 16s-divisible
+particle/clip periods make the loop cut-free. Each lap contains two pits, three stompable sand
+scarabs, four bumpable rune blocks, a wind-bloom spring, 23 light orbs, a waypoint gate, and a LIGHT
+counter. `legacyPanel: 'dsl'` is its non-golden identity, and `windsong.pxs` intentionally keeps
+the legacy RGBA palette without index quantization so the live gallery retains interactive frame
+rates.
 
 **Indexed Art** uses typed `art` assets and ordinary 2D entities in
 `art_sand_ruins.pxs`, no longer `generator indexed_art`. All seven stages

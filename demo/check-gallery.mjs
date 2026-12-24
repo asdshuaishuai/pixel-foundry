@@ -106,16 +106,11 @@ assert.ok(windsong, 'missing continuous Windsong card');
 assert.equal(windsong.file, './scenes/windsong.pxs');
 assert.equal(windsong.layout, 'wide');
 assert.equal(windsong.transport, 'none');
-assert.equal(windsong.loopMs, 27000);
+assert.equal(windsong.sceneIndex, 0);
+assert.equal(windsong.loopMs, 16000);
 assert.equal(windsong.fps, 30);
 assert.equal(windsong.quantize, true);
-assert.deepEqual(windsong.sequence, [
-  { sceneIndex: 0, durationMs: 3000 },
-  { sceneIndex: 1, durationMs: 5000 },
-  { sceneIndex: 2, durationMs: 5200 },
-  { sceneIndex: 3, durationMs: 5200 },
-  { sceneIndex: 4, durationMs: 8600 },
-]);
+assert.equal(windsong.sequence, undefined);
 
 const golden = JSON.parse(await readFile(resolve(demoDir, '../engine/scripts/pxs-pre-unification-golden.json'), 'utf8'));
 const goldenEntries = new Set();
@@ -152,11 +147,9 @@ assert.match(gallery, /requestAnimationFrame/);
 assert.match(gallery, /window\.__pfDemoGallery\s*=\s*api/);
 assert.match(pxsApp, /function renderCardControls/);
 assert.match(pxsApp, /scene\.timeMs \+= delta/);
-assert.match(pxsApp, /const renderTimeMs = scene\.timeMs - scene\.chapter\.startMs/);
-assert.match(pxsApp, /pf\.dsl\.render\(scene\.handle, renderTimeMs\)/);
+assert.match(pxsApp, /pf\.dsl\.render\(scene\.handle, scene\.timeMs\)/);
 assert.match(pxsApp, /if \(scene\.definition\.quantize\)/);
-assert.match(pxsApp, /scene\.chapters/);
 assert.match(unifiedApp, /Gallery\.create\(/);
 assert.equal(/panelKeys|panel-/.test(unifiedApp), false, 'unified bootstrap retains gallery policy');
 
-console.log('DEMO GALLERY CHECK OK: 69 unique cards, exact categories, 4 profiles, 1 blackhole, 235 goldens, continuous Windsong sequence, minimal shell, lazy gallery controller split');
+console.log('DEMO GALLERY CHECK OK: 69 unique cards, exact categories, 4 profiles, 1 blackhole, 235 goldens, cut-free Windsong 16s endless loop, minimal shell, lazy gallery controller split');

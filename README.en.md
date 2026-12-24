@@ -83,7 +83,7 @@ npm run verify     # Full build, tests, ABI, smoke, preflight, Art, and VFX gate
 | `docs/INTERNAL-ABI.md` | Maintainer-only raw WASM pointers, memory, parameter ABI, and regression contracts |
 | `docs/RESEARCH-DIRECTIONS.md` | Mappings to arXiv graphics/mathematics papers, theoretical synthesis, project directions, and implementation priorities |
 | `demo/index.html` + `demo/unified-app.js` + `demo/pxs-app.js` + `demo/pxs-manifest.js` + `demo/demo.css` | One demo gallery: a flat manifest generates 69 unique cards in seven content categories, all `.pxs`-driven with one WASM instance and one render loop. Lazy loading keeps at most 24 scenes active and destroys handles for offscreen or filtered cards |
-| `demo/scenes/**/*.pxs` | 25 `.pxs` files: 23 scene sources (74 scenes) and 2 asset libraries; the gallery selects 69 unique cards, including four `indexed_profile.pxs` cards and excluding the duplicate standalone `3d_blackhole.pxs` card |
+| `demo/scenes/**/*.pxs` | 25 `.pxs` files: 23 scene sources (70 scenes) and 2 asset libraries; the gallery selects 69 unique cards, including four `indexed_profile.pxs` cards and excluding the duplicate standalone `3d_blackhole.pxs` card |
 | `demo/dsl.html`, `demo/showcase.html` | Legacy compatibility entry points into the unified gallery; they no longer correspond to independent panels |
 | `docs/`, `DESIGN.en.md` | Engine design and DSL specification |
 | `engine/scripts/smoke.mjs`, `engine/scripts/preflight.mjs`, `engine/scripts/bench.mjs`, `engine/scripts/pxs-manifest-acceptance.mjs`, `engine/scripts/art-acceptance.mjs`, `engine/scripts/creature-acceptance.mjs`, `engine/scripts/creature-action-acceptance.mjs`, `engine/scripts/creature-effect-acceptance.mjs`, `engine/scripts/vfx-acceptance.mjs`, `build.sh` | Node smoke/pixel golden hashes, recursive `.pxs` preflight, rendering benchmarks, 69-card / 235-frozen-golden acceptance, the compositional Art regression gate, Creature Foundry acceptance (the latter can export gallery cards with `--png=directory`), and MoonBit WASM release build |
@@ -119,7 +119,7 @@ The following commands assume the repository root by default. The repository alr
    | Pixel Art & Stylization | 15 |
    | Tools & Techniques | 11 |
 
-   The gallery includes four `indexed_profile.pxs` cards and excludes the duplicate standalone `3d_blackhole.pxs` card. `windsong.pxs` adds one wide `windsong` card that plays the complete 27-second original high-definition pixel desert pilgrimage live: one canvas sequences five internal `.pxs` scenes for 3.0 / 5.0 / 5.2 / 5.2 / 8.6 seconds and loops automatically, with no interaction, split cards, MP4, or external assets.
+   The gallery includes four `indexed_profile.pxs` cards and excludes the duplicate standalone `3d_blackhole.pxs` card. `windsong.pxs` adds one wide `windsong` card that runs a continuous original desert platformer live: Journey-inspired golden pixel art meets Mario-style auto-running, gap jumps, rune-block bumps, sand-scarab stomps, a wind-bloom spring, light collection, and a gate in a cut-free 16-second loop over a 1600px world; no interaction, split cards, MP4, or external assets are needed.
 4. Use category and search filters; current state is written to `?category=<id>&q=<text>` with `replaceState`. Every card title is a `#<card-id>` deep link that reveals, scrolls to, and loads its target, and filtering clears a stale card hash. Controls come from each scene's `.pxs` `describe` metadata and support play / pause, restart, seek, and parameter changes. The controller only manages UI state and calls `setParams`, `render`, and `putImageData`.
 5. VFX gallery and inspector selection remain linked:
    - Clicking a gallery card selects the effect and resets its time to 0; the inspector shows the name, category, duration, fps, loop / one-shot status, and event timings.
@@ -300,7 +300,7 @@ scene demo 160x90 space=2d {
 }
 ```
 
-`demo/scenes/` contains 25 `.pxs` files: 23 scene sources (74 scenes) and 2 asset
+`demo/scenes/` contains 25 `.pxs` files: 23 scene sources (70 scenes) and 2 asset
 libraries. The gallery selects 69 unique cards, including four
 `indexed_profile.pxs` cards and excluding the duplicate standalone
 `3d_blackhole.pxs` card. Main scene families:
@@ -465,7 +465,7 @@ Historical engine / VFX integration snapshot (2026-12-23, orchestrator gate reco
 | MoonBit WASM white-box suite | **270 / 270 passed, 0 failed** |
 | Single WASM artifact | **2,229,202 bytes**; SHA-256 `ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957` |
 | Raw ABI | **429 functions / 1 memory export / 351 `.mbti` signatures / 420 documented-JS names**; zero imports |
-| `.pxs` preflight | Historical record: **18 files, 21 scenes, 2 asset libraries** all passed; the current corpus is **25 files, 74 scenes, 2 asset libraries** |
+| `.pxs` preflight | Historical record: **18 files, 21 scenes, 2 asset libraries** all passed; the current corpus is **25 files, 70 scenes, 2 asset libraries** |
 | `.pxs` gallery manifest acceptance | **69 unique cards / 235 frozen golden comparisons** |
 | Main VFX regression | 244 effects / 21 categories / 2054 frames; policy `vfx-raw-frame-v2@2`; baseline `e4620f937dc1bd90d439b6d1fa70a0a473347758bacddb3a7352d37bb4c3ad7b`; manifest `2c44d3f41924ecb89a3b25ac813e6ec3b039e23bd78eff3a6cba225e2ee50968` |
 | Raw VFX invariant | Same 244 / 21 / 2054; baseline `6c640962ff7c96c3cdb378410cd6ad0776c6a593c76664fd7bf2cee61301624c`; manifest `42865b8c01eceb3d5b1a3f06cb389829fa5a6b0cb013add27e932c00136bb99a` |

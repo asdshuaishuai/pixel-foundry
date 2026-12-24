@@ -40,13 +40,6 @@ const profileCards = [
 ];
 const commonLibrary = { id: 'common', file: './scenes/assets/common.pxs' };
 const leafLibrary = { id: 'leaf', file: './scenes/assets/leaf.pxs', dependencies: ['common'] };
-export const WINDSONG_SEQUENCE = Object.freeze([
-  { sceneIndex: 0, durationMs: 3000 },
-  { sceneIndex: 1, durationMs: 5000 },
-  { sceneIndex: 2, durationMs: 5200 },
-  { sceneIndex: 3, durationMs: 5200 },
-  { sceneIndex: 4, durationMs: 8600 },
-]);
 
 function card(id, file, legacyPanel, sceneIndex, goldenKey = null, behavior = 'default', libraries) {
   const goldenGroup = goldenKey === null
@@ -190,25 +183,15 @@ export async function validatePxsManifest(manifest, demoDir) {
       assert.equal(definition.clock, 'exact', `${definition.id}: VFX cards must use the exact clock`);
       assert.equal(definition.quantize, false, `${definition.id}: VFX cards must disable quantization`);
     }
-    if (definition.sequence !== undefined) {
-      assert.ok(Array.isArray(definition.sequence) && definition.sequence.length > 0, `${definition.id}: sequence must be a non-empty array`);
-      let totalMs = 0;
-      for (let sequenceIndex = 0; sequenceIndex < definition.sequence.length; sequenceIndex++) {
-        const chapter = definition.sequence[sequenceIndex];
-        assert.ok(chapter && typeof chapter === 'object', `${definition.id}: sequence[${sequenceIndex}] must be an object`);
-        assert.ok(Number.isInteger(chapter.sceneIndex) && chapter.sceneIndex >= 0, `${definition.id}: sequence[${sequenceIndex}] sceneIndex must be a non-negative integer`);
-        assert.ok(Number.isFinite(chapter.durationMs) && chapter.durationMs > 0, `${definition.id}: sequence[${sequenceIndex}] durationMs must be positive`);
-        totalMs += chapter.durationMs;
-      }
-      assert.equal(definition.loopMs, totalMs, `${definition.id}: loopMs must equal sequence duration`);
-    }
     if (definition.id === 'windsong') {
-      assert.deepEqual(definition.sequence, WINDSONG_SEQUENCE, 'windsong: continuous film sequence differs');
-      assert.equal(definition.transport, 'none', 'windsong: continuous film must autoplay without controls');
-      assert.equal(definition.layout, 'wide', 'windsong: continuous film must use the wide card');
+      assert.equal(definition.loopMs, 16000, 'windsong: continuous loop must stay 16 seconds');
+      assert.equal(definition.transport, 'none', 'windsong: endless run must autoplay without controls');
+      assert.equal(definition.layout, 'wide', 'windsong: endless run must use the wide card');
       assert.equal(definition.quantize, true, 'windsong: 30fps quantization must stay enabled');
       assert.equal(definition.family, 'windsong', 'windsong: family changed');
+      assert.equal(definition.sceneIndex, 0, 'windsong: endless run must stay a single scene');
     }
+    assert.equal(definition.sequence, undefined, `${definition.id}: chapter sequences are not supported; keep one continuous scene`);
 
     await access(resolve(demoDir, definition.file));
     for (const library of definition.libraries || []) await access(resolve(demoDir, library.file));

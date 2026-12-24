@@ -83,7 +83,7 @@ npm run verify     # 完整构建、测试、ABI、smoke、preflight、Art 与 V
 | `docs/INTERNAL-ABI.md` | 仅供维护者的 raw WASM 指针、内存、参数 ABI 与回归契约 |
 | `docs/RESEARCH-DIRECTIONS.md` | arXiv 图形学/数学论文映射、理论综合、项目方向与实施优先级 |
 | `demo/index.html` + `demo/unified-app.js` + `demo/pxs-app.js` + `demo/pxs-manifest.js` + `demo/demo.css` | 单一演示画廊：扁平清单生成 69 张唯一卡片，按 7 类内容组织；全部由 `.pxs` 驱动，共享一个 WASM 实例与一个渲染循环。懒加载最多保留 24 个活动场景，离屏或被过滤的卡片会销毁句柄 |
-| `demo/scenes/**/*.pxs` | 25 个 `.pxs` 文件：23 个场景源文件（74 个场景）与 2 个资产库；画廊选取 69 张唯一卡片，包含 4 张 `indexed_profile.pxs` 卡片，并排除重复的独立 `3d_blackhole.pxs` 卡片 |
+| `demo/scenes/**/*.pxs` | 25 个 `.pxs` 文件：23 个场景源文件（70 个场景）与 2 个资产库；画廊选取 69 张唯一卡片，包含 4 张 `indexed_profile.pxs` 卡片，并排除重复的独立 `3d_blackhole.pxs` 卡片 |
 | `demo/dsl.html`、`demo/showcase.html` | 旧兼容入口，跳转统一画廊；不再对应独立面板 |
 | `docs/`、`DESIGN.md` | 引擎设计与 DSL 规格 |
 | `engine/scripts/smoke.mjs`、`engine/scripts/preflight.mjs`、`engine/scripts/bench.mjs`、`engine/scripts/pxs-manifest-acceptance.mjs`、`engine/scripts/art-acceptance.mjs`、`engine/scripts/creature-acceptance.mjs`、`engine/scripts/creature-action-acceptance.mjs`、`engine/scripts/creature-effect-acceptance.mjs`、`engine/scripts/vfx-acceptance.mjs`、`build.sh` | Node 冒烟/像素黄金哈希、`.pxs` 递归 preflight、渲染性能基准、69 卡片 / 235 次冻结黄金比较、组合式 Art 回归门禁，以及 Creature Foundry 验收（后者可 `--png=目录` 导出展厅卡片）、MoonBit wasm release 构建 |
@@ -119,7 +119,7 @@ npm run verify     # 完整构建、测试、ABI、smoke、preflight、Art 与 V
    | 像素艺术与风格化 | 15 |
    | 工具与技术 | 11 |
 
-   画廊包含 `indexed_profile.pxs` 的 4 张卡片，并排除重复的独立 `3d_blackhole.pxs` 卡片。`windsong.pxs` 以一张名为 `windsong` 的宽卡片实时播放完整的 27 秒原创《风之旅人》式高清像素沙海朝圣：同一画布按 3.0 / 5.0 / 5.2 / 5.2 / 8.6 秒顺序切换五个内部 `.pxs` scene 并自动循环，不需要交互、拆卡、MP4 或外部素材。
+   画廊包含 `indexed_profile.pxs` 的 4 张卡片，并排除重复的独立 `3d_blackhole.pxs` 卡片。`windsong.pxs` 以一张名为 `windsong` 的宽卡片实时播放连续原创沙海闯关：在《风之旅人》式金色沙海像素美术中自动奔跑、跳坑、顶符石、踩沙虫、弹风花、收集光粒并穿过光门，1600px 世界在 16 秒内无切场循环；不需要交互、拆卡、MP4 或外部素材。
 4. 使用分类与搜索框过滤卡片；当前状态通过 `replaceState` 写入 `?category=<id>&q=<text>`。卡片标题都是 `#<card-id>` 深链接，打开后会显示、滚动并加载目标；过滤操作会清除失效的卡片 hash。每张卡片的控件来自 `.pxs` 的 `describe` 元数据，可播放 / 暂停、重启、定位并调整参数。控制器只负责 UI 状态、`setParams`、`render` 与 `putImageData`。
 5. VFX 画廊与检查器仍通过选片联动：
    - 点击画廊卡片选中效果，并把该效果时间重置到 0；检查器显示名称、类别、时长、fps、loop / one-shot 与事件时间。
@@ -298,7 +298,7 @@ scene demo 160x90 space=2d {
 }
 ```
 
-`demo/scenes/` 共 25 个 `.pxs` 文件：23 个场景源文件（74 个场景）与 2 个资产库。画廊选取
+`demo/scenes/` 共 25 个 `.pxs` 文件：23 个场景源文件（70 个场景）与 2 个资产库。画廊选取
 69 张唯一卡片，包含 `indexed_profile.pxs` 的 4 张卡片，并排除重复的独立
 `3d_blackhole.pxs` 卡片。主要场景族：
 
@@ -454,7 +454,7 @@ Indexed Art 的内部回归 / benchmark oracle，不是浏览器画廊的实现�
 | MoonBit WASM 白盒套件 | **270 / 270 passed，0 failed** |
 | 唯一 WASM 产物 | **2,229,202 bytes**；SHA-256 `ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957` |
 | raw ABI | **429 functions / 1 memory export / 351 `.mbti` signatures / 420 documented-JS names**；零 import |
-| `.pxs` preflight | 历史记录：**18 文件、21 场景、2 资产库**全部通过；当前语料为 **25 文件、74 场景、2 资产库** |
+| `.pxs` preflight | 历史记录：**18 文件、21 场景、2 资产库**全部通过；当前语料为 **25 文件、70 场景、2 资产库** |
 | `.pxs` 画廊清单验收 | **69 张唯一卡片 / 235 次冻结黄金比较** |
 | 主 VFX 回归 | 244 effects / 21 categories / 2054 frames；policy `vfx-raw-frame-v2@2`；baseline `e4620f937dc1bd90d439b6d1fa70a0a473347758bacddb3a7352d37bb4c3ad7b`；manifest `2c44d3f41924ecb89a3b25ac813e6ec3b039e23bd78eff3a6cba225e2ee50968` |
 | raw VFX 不变量 | 同 244 / 21 / 2054；baseline `6c640962ff7c96c3cdb378410cd6ad0776c6a593c76664fd7bf2cee61301624c`；manifest `42865b8c01eceb3d5b1a3f06cb389829fa5a6b0cb013add27e932c00136bb99a` |

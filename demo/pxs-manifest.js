@@ -99,8 +99,8 @@ window.PFPxsManifest = {
     { id: 'vfxGallery', canvas: 'vfxGallery', file: './scenes/vfx_foundry.pxs', sceneIndex: 0, width: 960, height: 540, category: 'effects', family: 'vfx', title: 'VFX Registry Gallery', summary: '244 个程序化效果的分页缩略图画廊。', layout: 'wide', transport: 'timeline', seekMax: 10000, fps: 30, quantize: false, legacyPanel: 'vfx', goldenGroup: 'vfx', goldenKey: 'gallery', behavior: 'vfx-gallery', clock: 'exact' },
     { id: 'vfxStage', canvas: 'vfxStage', file: './scenes/vfx_foundry.pxs', sceneIndex: 1, width: 480, height: 300, category: 'effects', family: 'vfx', title: 'VFX Inspector', summary: '所选效果的颜色、emission 与事件时间轴。', layout: 'standard', transport: 'timeline', seekMax: 10000, fps: 30, quantize: false, legacyPanel: 'vfx', goldenGroup: 'vfx', goldenKey: 'lab', behavior: 'vfx-inspector', clock: 'exact' },
 
-    // WINDSONG: one continuous 27-second pilgrim film, played live from five
-    // .pxs scenes by the gallery controller. Legacy RGBA keeps the frame rate.
-    { id: 'windsong', canvas: 'windsong', file: './scenes/windsong.pxs', sceneIndex: 0, width: 480, height: 270, category: 'worlds', family: 'windsong', title: 'Windsong · 金色风中的朝圣', summary: '连续 27 秒高清像素朝圣：日出沙海、沙丘滑行、遗迹回响、风起之门与光门之巅。', layout: 'wide', transport: 'none', loopMs: 27000, fps: 30, quantize: true, sequence: [{ sceneIndex: 0, durationMs: 3000 }, { sceneIndex: 1, durationMs: 5000 }, { sceneIndex: 2, durationMs: 5200 }, { sceneIndex: 3, durationMs: 5200 }, { sceneIndex: 4, durationMs: 8600 }], legacyPanel: 'dsl', goldenGroup: null, goldenKey: null, behavior: 'default', clock: 'quantized-30fps' },
+    // WINDSONG: one continuous, cut-free 16s auto-platforming loop; Journey-style desert art
+    // meets Mario-style running, gap jumps, stomps, rune blocks, a wind-bloom spring and light collecting.
+    { id: 'windsong', canvas: 'windsong', file: './scenes/windsong.pxs', sceneIndex: 0, width: 480, height: 270, category: 'worlds', family: 'windsong', title: 'Windsong · 金色风中的无尽闯关', summary: '风之旅人式金色沙海中的马里奥式自动闯关：奔跑、跳坑、顶符石、踩沙虫、弹风花、收集光粒，16 秒连续循环不切场。', layout: 'wide', transport: 'none', loopMs: 16000, fps: 30, quantize: true, legacyPanel: 'dsl', goldenGroup: null, goldenKey: null, behavior: 'default', clock: 'quantized-30fps' },
   ],
 };

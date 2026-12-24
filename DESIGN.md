@@ -239,7 +239,7 @@ node engine/scripts/preflight.mjs --all --times=3  # 递归库依赖 + 全 .pxs 
 | MoonBit WASM 白盒套件 | **270 / 270 passed，0 failed** |
 | WASM | **2,229,202 bytes**；SHA-256 `ea8e7f80384fe387390f63e44fed8934d18124a33e6052f30d5afb490fdea957` |
 | raw ABI | **429 functions / 1 memory export / 351 `.mbti` signatures / 420 documented-JS names**；零 import |
-| `.pxs` preflight | 历史记录：**18 文件 / 21 场景 / 2 资产库**全部通过；当前语料为 **25 文件 / 74 场景 / 2 资产库** |
+| `.pxs` preflight | 历史记录：**18 文件 / 21 场景 / 2 资产库**全部通过；当前语料为 **25 文件 / 70 场景 / 2 资产库** |
 | `.pxs` 画廊清单验收 | **69 张唯一卡片 / 235 次冻结黄金比较** |
 | 主 VFX 回归 | 244 effects / 21 categories / 2054 frames；policy `vfx-raw-frame-v2@2`；baseline `e4620f937dc1bd90d439b6d1fa70a0a473347758bacddb3a7352d37bb4c3ad7b`；manifest `2c44d3f41924ecb89a3b25ac813e6ec3b039e23bd78eff3a6cba225e2ee50968` |
 | raw VFX 不变量 | baseline `6c640962ff7c96c3cdb378410cd6ad0776c6a593c76664fd7bf2cee61301624c`；manifest `42865b8c01eceb3d5b1a3f06cb389829fa5a6b0cb013add27e932c00136bb99a` |
@@ -314,9 +314,10 @@ Holy 辅助报告比较的最终统计为 **total=42、improve=41、regress=0**�
 卡片来源族与数量：Labs 22、经典 DSL 17、原生 Showcase 8、Indexed Art 9、输出 profile 4、
 Creature Foundry 6、VFX Foundry 2、Windsong 1。画廊包含 `indexed_profile.pxs` 的 4 张卡片，并排除重复的
 独立 `3d_blackhole.pxs` 卡片；manifest 中的 legacy 字段只用于冻结黄金映射。Windsong 只有一张宽卡片
-`windsong`，通过 manifest 的 `sequence` 在同一画布上连续播放 `windsong.pxs` 的五个 2D scene
-（3.0 / 5.0 / 5.2 / 5.2 / 8.6 秒，总计 27 秒）并循环；`legacyPanel: 'dsl'` 保持其无冻结黄金身份，
-`windsong.pxs` 有意采用无索引量化的 legacy RGBA 色板以保留实时帧率。
+`windsong`，由**单个 2D scene** 同时承担《风之旅人》式沙海像素美术与马里奥式自动闯关：1600px 世界以
+100px/s 线性滚动，所有地形/对象用首尾周期的双副本、状态窗口与整除 16 秒的粒子/剪辑周期实现
+16 秒无切场循环；循环内含 2 处断崖、3 只可踩的沙虫、4 个可顶符石、1 个风花弹簧、23 个光粒、waypoint 光门
+与 LIGHT 计。`legacyPanel: 'dsl'` 保持其无冻结黄金身份，legacy RGBA 色板替代昂贵的索引量化以保留实时帧率。
 
 **Indexed Art** 使用 `art_sand_ruins.pxs` 中的 typed `art` 资产与普通 2D 实体，不再使用
 `generator indexed_art`。七个 stage `field/material/palette/ramp/animation/dither/output`

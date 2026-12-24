@@ -49,18 +49,13 @@ VFX `clarity` 只改变 VFX 画廊布局与 VFX 显示模式，不改变其它�
 `common` / 嵌套 library 场景重复加载同一个库名。可见性刷新与首帧绘制不再只依赖
 `requestAnimationFrame`；hash 深链、过滤、滚动和场景加载也会同步或通过定时器兜底刷新。
 
-## WINDSONG：实时连续沙海朝圣
+## WINDSONG：单场景连续沙海闯关
 
-`scenes/windsong.pxs` 是自包含的 480×270 `.pxs` 源文件，将原创的《风之旅人》式沙海氛围做成一张实时宽卡片
-`Windsong · 金色风中的朝圣`。清单中的 `sequence` 让通用控制器在同一画布上连续播放五个内部 2D scene：
-`title`（3.0s）、`dune_run`（5.0s）、`ruins`（5.2s）、`gale`（5.2s）、`summit`（8.6s），总计 27 秒并自动循环。
-控制器会为每个 scene 独立加载句柄、换算它的本地时钟并在边界无缝切换；整段不需要交互、不需要拆成多张卡片，
-也不需要预先录制的 MP4。金色沙海、披风旅人、长围巾、布鳐、石拱符文、光门、风沙与光尘全部由引擎的
-sprite、clip、layer、backdrop、particle 与 effect 原语绘制，不使用图片、字体、视频或音频素材。
+`scenes/windsong.pxs` 是自包含的 480×270 单一 2D scene（约 42 KiB，低于 65,536 字节上限）。它以《风之旅人》式金色沙海、披风旅人、长围巾、布鳐与石拱光门的高清像素美术，承载马里奥式自动闯关：旅人奔跑并跳过两处断崖，踩掉三只沙虫，顶亮四块符石，踩风花弹簧腾空收集光粒，最后穿过 waypoint 光门，随后在世界首尾接续，16 秒一轮无止境循环。
 
-卡片按内容归入「世界、建筑与空间」，使用 `layout: wide`、`transport: none`（自动播放，无交互控件）和
-`loopMs: 27000`；所有像素来自公共 `pf.dsl` 的 `windsong.pxs`。源文件约 63.2 KiB，低于 65,536 字节上限；
-它使用 legacy RGBA 渲染色板而非昂贵的索引量化，在 Chromium 与 Firefox 中单卡完整序列均可稳定 60fps 实时播放。
+- 世界宽 1600px，以 100px/s 线性滚动；地形、敌人、符石、光粒、光门与背景视差层用首尾周期副本和整除 16 秒的粒子 / clip 周期衔接，没有 scene 切换、剪辑或黑场。
+- 圆形 `LIGHT` HUD 的 8 个光格随进度点亮，并在循环末淡回初始状态。
+- 入口：`loopMs: 16000`、`layout: wide`、`transport: none` 自动播放且无交互控件；所有像素来自公共 `pf.dsl` 对 `windsong.pxs` 的实时渲染，不需要图片、字体、视频、音频或预先录制的 MP4。
 
 ## 空间几何验证
 
@@ -77,9 +72,9 @@ Rig Lab 的车轮现在站立在车轮的 y/z 平面内：slice z 表示轮高�
 
 画廊已在内置 Chromium 与便携版 Firefox 162.0.1 中实际测试。两者均加载全部 69 张卡片，
 没有场景、控制台、页面或请求错误。Firefox 中 Indexed Art、Creature Stage、VFX 画廊与修正后
-Rig Lab 车轮的 canvas SHA-256 均与预期黄金完全一致。搜索 `Windsong` 只显示一张宽卡片，五个内部
-scene 按 27 秒连续自动播放并循环；Chromium 与 Firefox 无头模式下均采样到六个场景阶段，帧率约 60fps，
-无交互控件且无报错。
+Rig Lab 车轮的 canvas SHA-256 均与预期黄金完全一致。搜索 `Windsong` 只显示一张宽卡片：同一场景内
+旅人自动奔跑、跳坑、顶符石、踩沙虫、弹风花、收集光粒并穿过光门，1600px 世界在 16 秒后首尾接续；
+Chromium 与 Firefox 无头模式下七个闯关阶段采样均不同，帧率约 60fps，无交互控件且无报错。
 
 ![Firefox 162.0.1 中的 Windsong 连续单卡](../screenshots/windsong-gallery.png)
 
